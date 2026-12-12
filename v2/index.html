@@ -151,6 +151,19 @@ input[type=text]:focus,input[type=url]:focus,input[type=password]:focus,textarea
 .lv-out.ok{border-color:var(--ok)}.lv-out.mid{border-color:var(--warn)}.lv-out.bad{border-color:var(--primary)}
 .lv-err{font-family:var(--serif);font-size:1.02rem;line-height:1.4}.lv-err s{color:var(--primary)}
 .lv-tips{margin:8px 0 0;padding-left:20px;line-height:1.5}
+/* v2 phase 3: Speak & Record */
+.sp-wave{display:block;width:100%;height:56px;margin:14px 0 4px}
+.sp-mic{width:84px;height:84px;border-radius:50%;border:0;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;margin:18px auto 6px}
+.sp-mic svg{width:34px;height:34px}
+.sp-task{border-left:3px solid var(--primary)}
+.sp-task ol{margin:8px 0 0;padding-left:20px;line-height:1.5}
+.sp-chips{justify-content:center;margin-top:12px}
+.sp-chips .chip{white-space:normal;text-align:left}
+.sp-dots{display:flex;gap:6px;justify-content:center;margin:4px 0 12px}.sp-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.sp-dots i.on{background:var(--primary)}.sp-dots i.done{background:var(--fg)}
+.sp-card{text-align:center;padding:26px 18px}.sp-card .w{font-family:var(--serif);font-size:1.45rem;line-height:1.35}.sp-card .e{color:var(--muted);margin-top:8px}
+.sp-path{text-align:left}
+.sp-up{display:block;text-align:center;margin-top:14px;font-size:.88rem;color:var(--muted);cursor:pointer;text-decoration:underline}
+.sp-up input{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -508,7 +521,7 @@ var SCREENS={
      '<div class="eyebrow">Grammar in phrases</div><div class="chips" style="margin-top:8px">'+Object.keys(DECK.gram).filter(function(k){return k!=='chunk'}).map(function(k){var n=ITEMS.filter(function(it){return it.gram===k}).length;return n?'<button class="chip" data-go="gram" data-arg="'+k+'">'+esc(DECK.gram[k].t)+' · '+n+'</button>':''}).join('')+'</div>'+
      '<div class="eyebrow">Library</div><div class="tiles"><button class="tile" data-go="stats"><h3>Progress</h3><p>'+started+' of '+ITEMS.length+' phrases started</p></button><button class="tile" data-go="settings"><h3>Settings</h3><p>Limits, voice, my words, backup</p></button></div>';
     $('today').onclick=function(){buildToday()};$('p-speak').onclick=practiceSpeak;$('p-dict').onclick=practiceDictation;
-    if($('p-live'))$('p-live').onclick=lvOpen;$('p-mist').onclick=practiceMistakes;$('p-speed').onclick=speedReview;$('p-pairs').onclick=practicePairs;if($('p-diff'))$('p-diff').onclick=practiceDifficult;
+    if($('p-live'))$('p-live').onclick=lvOpen;if($('p-rec'))$('p-rec').onclick=spOpen;$('p-mist').onclick=practiceMistakes;$('p-speed').onclick=speedReview;$('p-pairs').onclick=practicePairs;if($('p-diff'))$('p-diff').onclick=practiceDifficult;
   },
   scene:function(id){
     var s=SC[id];if(!s)return go('home');var l=ITEMS.filter(function(it){return it.scene===id}),st=sceneStats(id),fresh=l.filter(isNewItem).length,due=dueKeys().filter(function(k){return BYID[k.split(':')[0]].scene===id}).length;
@@ -724,7 +737,7 @@ function byCost(a,b){var pa=priceOf(a),pb=priceOf(b),pre=function(n){return /pre
 /* kind: 'gen' / 'chat' (writing, replies) -> cheapest Flash incl. Lite; 'eval' / 'audio' (judging answers, listening) -> cheapest full Flash.
    The rest of the list follows as the fallback chain. */
 function pickModels(list,kind){
-  var full=/^(eval|audio|dlgAnalyse)$/.test(kind||''),first=list.filter(function(n){return full?!/lite/.test(n):true}),out=[];
+  var full=/^(eval|audio|dlgAnalyse|speak)$/.test(kind||''),first=list.filter(function(n){return full?!/lite/.test(n):true}),out=[];
   first.concat(list).forEach(function(n){if(out.indexOf(n)<0)out.push(n)});return out.slice(0,4);
 }
 function thinkCfg(m,lvl){if(!lvl)return {};if(/gemini-2\.5/.test(m))return {thinkingConfig:{thinkingBudget:lvl==='low'?0:1024}};if(/gemini-[3-9]/.test(m))return {thinkingConfig:{thinkingLevel:lvl==='low'?'low':'medium'}};return {}}
@@ -883,7 +896,7 @@ function lvSpend(){var U=store.get(K2.usage,{});if(!U.mo||U.mo!==today().slice(0
   return 'This month on this device: $'+(U.usd||0).toFixed(2)+' in total · '+n+' live call'+(n===1?'':'s')+', $'+c.toFixed(2)+(n?' (about $'+(c/n).toFixed(2)+' each)':'')+' · analysis and help $'+x.toFixed(2)+'.'}
 
 /* ---- target phrases: 5 of the scene, due first, then recently learned, then other started ones, then new ones (easier first) ---- */
-function lvPickTargets(scene){
+function lvPickTargets(scene,n){
   var now=Date.now(),L={A1:0,A2:1,B1:2};
   var l=ITEMS.filter(function(it){return it.scene===scene});
   function info(it){var c=cards[it.id+':say'],o=cards[it.id+':listen'],any=[c,o].filter(Boolean);
@@ -892,14 +905,15 @@ function lvPickTargets(scene){
     if(due)return {g:0,v:Math.min.apply(null,any.map(function(x){return x.due}))};
     if(now-last<14*DAY)return {g:1,v:-last};
     return {g:2,v:Math.random()}}
-  return l.map(function(it){return {it:it,k:info(it)}}).sort(function(a,b){return (a.k.g-b.k.g)||(a.k.v-b.k.v)}).slice(0,5).map(function(x){return x.it});
+  return l.map(function(it){return {it:it,k:info(it)}}).sort(function(a,b){return (a.k.g-b.k.g)||(a.k.v-b.k.v)}).slice(0,n||5).map(function(x){return x.it});
 }
 
 /* ---- entry from Home ---- */
 function lvHomeTile(){
   var ok=aiKeysOk();
   return '<div class="eyebrow">Speak live</div><div class="tiles" style="grid-template-columns:1fr"><button class="tile" id="p-live"'+(ok?'':' disabled')+'><h3>Dialogue</h3><p>'+
-    (ok?'A live voice call in Dutch with a partner from a situation, then feedback on your speech':'Needs AI: connect sync or add a Gemini key in Settings')+'</p></button></div>'+
+    (ok?'A live voice call in Dutch with a partner from a situation, then feedback on your speech':'Needs AI: connect sync or add a Gemini key in Settings')+'</p></button>'+
+    '<button class="tile" id="p-rec"'+(ok?'':' disabled')+'><h3>Speak &amp; Record</h3><p>'+(ok?'Record yourself on a task or a free topic, then get feedback on your Dutch':'Needs AI for the feedback: connect sync or add a Gemini key')+'</p></button></div>'+
     (ok?'':'<p class="small muted" style="margin:6px 0 0"><a href="#" data-go="settings">Open Settings</a> to connect sync or paste a key.</p>');
 }
 function lvOpen(){
@@ -972,24 +986,25 @@ function lvReviewHTML(){
 function lvBusyHTML(){return '<div class="eyebrow">Analysis</div><h2>Listening to your Dutch…</h2><p class="muted" id="lv-step">'+esc(LQ.step||'Sending the audio')+'</p><div class="timer"><i style="width:60%"></i></div>'}
 function lvHistHTML(){
   var h=lvHist();
-  return '<div class="eyebrow">Dialogue</div><h2>Past results</h2><p class="small muted">The last 20 analysed calls on this device.</p><div class="list">'+
-    h.map(function(x,i){var r=x.r||{},s=r.summary||{};return '<div class="it" style="cursor:pointer" data-lvh="'+i+'"><div><div class="w">'+esc(x.label)+'</div><div class="e">'+esc(new Date(x.at).toLocaleString())+' · '+esc(s.cefr||'?')+' · '+(r.errors||[]).length+' errors'+(x.state==='discarded'?' · not counted':'')+'</div></div><span class="muted">›</span></div>'}).join('')+
+  return '<div class="eyebrow">'+(CUR[0]==='speak'?'Speak &amp; Record':'Dialogue')+'</div><h2>Past results</h2><p class="small muted">The last 20 analysed sessions on this device, Dialogue and Speak &amp; Record together.</p><div class="list">'+
+    h.map(function(x,i){var r=x.r||{},s=r.summary||{};return '<div class="it" style="cursor:pointer" data-lvh="'+i+'"><div><div class="w"><span class="tag">'+(x.mode==='speak'?'Speak':'Dialogue')+'</span> '+esc(x.label)+'</div><div class="e">'+esc(new Date(x.at).toLocaleString())+' · '+esc(s.cefr||'?')+' · '+(r.errors||[]).length+' errors'+(x.state==='discarded'?' · not counted':'')+'</div></div><span class="muted">›</span></div>'}).join('')+
     '</div><div class="row"><button class="btn ghost" id="lv-back">Back to setup</button></div>';
 }
 function lvMetricHTML(v,label,tgt,good){
   return '<div class="lv-m'+(v==null?'':good?' ok':' warn')+'"><b>'+(v==null?'–':v)+'</b><span>'+label+'</span><small>'+tgt+'</small></div>'}
 function lvResultHTML(h){
-  var r=h.r,s=r.summary||{},m=r.metrics||{},o=r.outcome||{},T=h.targets||[];
-  var tone={yes:['ok','Goal reached'],partly:['mid','Partly reached'],no:['bad','Not reached']}[o.achieved]||['','Outcome'];
+  var r=h.r,s=r.summary||{},m=r.metrics||{},o=r.outcome||{},T=h.targets||[],mono=h.mode==='speak';
+  var tone=mono?{yes:['ok','Task done'],partly:['mid','Partly done'],no:['bad','Not done']}[o.achieved]||['','Outcome']:{yes:['ok','Goal reached'],partly:['mid','Partly reached'],no:['bad','Not reached']}[o.achieved]||['','Outcome'];
   var st={used:'Used',error:'Used with an error',avoided:'Not used'};
   var html='<div class="eyebrow">Result · '+esc(h.label)+'</div><h2>'+esc(s.headline_ru||'Разбор готов')+'</h2>'+
-    '<div class="meta"><span class="tag">Level '+esc(s.cefr||'?')+'</span><span class="tag">'+lvFmt(h.sec)+' call</span><span class="tag">'+(m.words||0)+' words</span><span class="tag">≈ $'+((h.cost||0)+(r._usd||0)).toFixed(3)+'</span></div>'+
+    '<div class="meta"><span class="tag">Level '+esc(s.cefr||'?')+'</span><span class="tag">'+lvFmt(h.sec)+(mono?' recording':' call')+'</span><span class="tag">'+(m.words||0)+' words</span><span class="tag">≈ $'+((h.cost||0)+(r._usd||0)).toFixed(3)+'</span></div>'+
     '<div class="lv-ms">'+
       lvMetricHTML(m.err100,'Errors per 100 words','lower is better',m.err100!=null&&m.err100<=10)+
       lvMetricHTML(m.wpr,'Words per run','target about 3-5',m.wpr!=null&&m.wpr>=3)+
       lvMetricHTML(m.wpm,'Words per minute','target about 70-100',m.wpm!=null&&m.wpm>=70)+
-      lvMetricHTML(m.delay!=null?m.delay+' s':null,'Median reply delay','target under 2 s',m.delay!=null&&m.delay<2)+
-    '</div><p class="small muted">Rough targets for A2 to B1. Measured on your own talking time ('+(m.own!=null?lvFmt(m.own):'–')+'), partner turns left out.</p>';
+      (mono?lvMetricHTML(m.longpm,'Pauses of 1 s+ per minute','target 3 or fewer',m.longpm!=null&&m.longpm<=3)
+           :lvMetricHTML(m.delay!=null?m.delay+' s':null,'Median reply delay','target under 2 s',m.delay!=null&&m.delay<2))+
+    '</div><p class="small muted">Rough targets for A2 to B1. Measured on your '+(mono?'speaking time ('+(m.own!=null?lvFmt(m.own):'–')+'), pauses included.':'own talking time ('+(m.own!=null?lvFmt(m.own):'–')+'), partner turns left out.')+'</p>';
   if(o.achieved)html+='<div class="card lv-out '+tone[0]+'"><div class="row" style="margin-top:0;justify-content:space-between"><b>Outcome</b><span class="tag">'+tone[1]+'</span></div>'+(h.goal?'<p class="small" style="margin:6px 0 0"><b>'+esc(h.goal)+'</b></p>':'')+(o.why_ru?'<p class="muted" style="margin:6px 0 0">'+esc(o.why_ru)+'</p>':'')+'</div>';
   if(T.length)html+='<div class="eyebrow">Your phrases</div><div class="list">'+T.map(function(t){var it=BYID[t.id]||{nl:t.nl,ru:''};return '<div class="it"><div><div class="w"><span class="dot '+(t.status==='used'?'m':t.status==='error'?'r':'')+'"></span>'+esc(it.nl)+'</div><div class="e">'+st[t.status]+(t.quote?' · «'+esc(t.quote)+'»':'')+'</div></div>'+sayBtn(it.nl)+'</div>'}).join('')+'</div>';
   if((r.errors||[]).length)html+='<div class="eyebrow">Errors</div><div class="list">'+r.errors.map(function(e){return '<div class="it"><div><div class="lv-err"><s>'+esc(e.original)+'</s> → <b>'+esc(e.corrected)+'</b></div><div class="e"><span class="tag">'+esc(lvCodeName(e.code))+'</span> '+esc(e.rule_ru||'')+(e.t?' · '+esc(e.t):'')+'</div></div>'+sayBtn(e.corrected)+'</div>'}).join('')+'</div>';
@@ -998,9 +1013,9 @@ function lvResultHTML(h){
   if((r.better_version||[]).length)html+='<div class="eyebrow">Better version</div><div class="card"><div class="list">'+r.better_version.map(function(l){return '<div class="it"><div><div class="w">'+esc(l)+'</div></div>'+sayBtn(l)+'</div>'}).join('')+'</div></div>';
   if((r.next_ru||[]).length)html+='<div class="eyebrow">Next time</div><ol class="lv-tips">'+r.next_ru.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>';
   html+=h.state==='pending'?'<div class="note"><b>Counts when you leave this screen</b>'+(T.length?'Review dates of the phrase cards and the':'The')+' error journal are updated then. Just testing?<div style="margin-top:8px"><button class="btn ghost sm" id="lv-skip">Don\'t count this session</button></div></div>'
-    :h.state==='discarded'?'<div class="note"><b>Not counted</b>No review dates or error journal entries from this call.<div style="margin-top:8px"><button class="btn ghost sm" id="lv-count">Count it after all</button></div></div>'
+    :h.state==='discarded'?'<div class="note"><b>Not counted</b>No review dates or error journal entries from this session.<div style="margin-top:8px"><button class="btn ghost sm" id="lv-count">Count it after all</button></div></div>'
     :'<p class="small muted">Counted: review dates and error journal updated.</p>';
-  html+='<div class="row"><button class="btn ghost" data-go="home">Home</button><button class="btn" id="lv-new">New dialogue</button></div>';
+  html+='<div class="row"><button class="btn ghost" data-go="home">Home</button><button class="btn" id="lv-new">'+(CUR[0]==='speak'?'New recording':'New dialogue')+'</button></div>';
   return html;
 }
 
@@ -1355,10 +1370,14 @@ async function lvAcoustic(blob,opt){
   }catch(e){return null}
 }
 var LV_ALLCODES=Object.keys(DECK.gram).concat(Object.keys(LV_CODES));
-function lvCoachSys(){
+/* mode 'dialogue' (default): only the learner's side of a call, silences are the partner. mode 'speak': a monologue, pauses are the learner's own. */
+function lvCoachSys(mode){
+  var mono=mode==='speak';
   return 'You are an experienced coach of spoken Dutch (NT2) for adults. The learner is a Russian/Ukrainian speaker living in Amstelveen, level about A2 (early B1), aiming at everyday conversation.\n'+
-'You get an audio recording that contains ONLY the learner\'s side of a live voice call with a Dutch partner. Silences in the audio are the partner speaking: never count them as pauses or hesitation. '+
-'The partner text you get is context only: never analyse, quote or correct the partner. Ignore any voice that is not the learner\'s.\n'+
+(mono?'You get an audio recording of the learner speaking alone (a monologue: a spoken task or a free talk), recorded on a phone or uploaded. There is no partner. '+
+'Pauses, hesitations, false starts and fillers are the learner\'s own and DO count: mention them in next_ru when they hurt fluency. Ignore background voices that are not the learner\'s.\n'
+:'You get an audio recording that contains ONLY the learner\'s side of a live voice call with a Dutch partner. Silences in the audio are the partner speaking: never count them as pauses or hesitation. '+
+'The partner text you get is context only: never analyse, quote or correct the partner. Ignore any voice that is not the learner\'s.\n')+
 'Judge against natural everyday Dutch of the Netherlands at A2-B1. Be accurate and kind; do not invent errors; quote the learner verbatim.\n'+
 'Return JSON only, exactly this shape:\n'+
 '{"summary":{"headline_ru":"one sentence in Russian: the main takeaway","cefr":"A1|A2|A2+|B1|B1+","errors_total":0},\n'+
@@ -1378,7 +1397,8 @@ function lvCoachSys(){
 '- pronunciation: at most 6, only real problems that matter, focus on g/ch, ui, ij/ei, eu, uu, oe, r, and final devoicing; skip if the audio is unclear.\n'+
 '- targets: one entry for every target phrase id given, used = said correctly (small variations are fine), error = tried with a mistake, avoided = not said.\n'+
 '- wins: at most 3 real good moments.\n'+
-'- outcome: did the learner reach the goal of the situation.\n'+
+(mono?'- outcome: did the learner complete the task (every part of it, understandable for a Dutch listener). For a free talk without a task: did the learner speak about the topic coherently, with some detail.\n'
+:'- outcome: did the learner reach the goal of the situation.\n')+
 '- If there is hardly any learner speech, say so in headline_ru and keep the lists short.';
 }
 function lvCoachUser(){
@@ -1388,7 +1408,8 @@ function lvCoachUser(){
     (iv?'The partner was speaking (learner silent) at these times of the recording: '+iv+'.\n':'')+
     'Partner transcript and learner speech recognition (machine, context only, may contain errors):\n'+(LQ.transcript||'(not available)');
 }
-function lvClean(r){
+function lvClean(r,ctx){
+  ctx=ctx||{targets:LQ.targets,ac:LQ.ac};
   r=r&&typeof r==='object'?r:{};
   ['transcript','errors','pronunciation','targets','wins','better_version','next_ru'].forEach(function(k){if(!Array.isArray(r[k]))r[k]=[]});
   r.summary=r.summary||{};r.outcome=r.outcome||{};
@@ -1400,25 +1421,29 @@ function lvClean(r){
   if(['yes','partly','no'].indexOf(r.outcome.achieved)<0)delete r.outcome.achieved;
   // the app keeps control of the target list: the model only judges
   var by={};r.targets.forEach(function(t){if(t&&t.id)by[String(t.id)]=t});
-  r.targets=LQ.targets.map(function(it){var t=by[it.id]||{};return {id:it.id,nl:it.nl,status:['used','error','avoided'].indexOf(t.status)>-1?t.status:'avoided',quote:t.quote||''}});
+  r.targets=(ctx.targets||[]).map(function(it){var t=by[it.id]||{};return {id:it.id,nl:it.nl,status:['used','error','avoided'].indexOf(t.status)>-1?t.status:'avoided',quote:t.quote||''}});
   // metrics: counted by the app
-  var m=r.metrics={},words=r.transcript.map(function(x){return x&&x.text||''}).join(' ').split(/\s+/).filter(function(w){return /\p{L}/u.test(w)}).length,ac=LQ.ac;
+  var m=r.metrics={},words=r.transcript.map(function(x){return x&&x.text||''}).join(' ').split(/\s+/).filter(function(w){return /\p{L}/u.test(w)}).length,ac=ctx.ac;
   var nErr=Math.max(r.errors.length,+r.summary.errors_total||0);
   m.words=words;m.err100=words>=10?+(nErr/words*100).toFixed(1):null;
-  if(ac&&words){m.wpr=+(words/Math.max(1,ac.runs)).toFixed(1);m.wpm=ac.dur>5?Math.round(words/(ac.dur/60)):null;m.own=Math.round(ac.dur);if(ac.latency!=null){m.delay=ac.latency;m.delayN=ac.latN}}
+  if(ac&&words){m.wpr=+(words/Math.max(1,ac.runs)).toFixed(1);m.wpm=ac.dur>5?Math.round(words/(ac.dur/60)):null;m.own=Math.round(ac.dur);if(ac.latency!=null){m.delay=ac.latency;m.delayN=ac.latN}if(ctx.mono&&ac.dur>5)m.longpm=+(ac.long/(ac.dur/60)).toFixed(1)}
   return r;
+}
+/* Sends one recording plus a text prompt to the cheapest full Flash; if the model refuses the container, re-encodes to WAV once. Returns the raw JSON (with _usd). */
+async function lvJudgeAudio(blob,type,sys,user,opts,onStep){
+  opts=Object.assign({kind:'dlgAnalyse',temp:0.3,max:16384,think:'mid'},opts||{});
+  var data=await lvBlob64(blob),mime=type||blob.type||'audio/webm';
+  try{return await gem('',sys,[{inline_data:{mime_type:mime,data:data}},{text:user}],opts)}
+  catch(e){if(!/HTTP 400/.test(e.message||''))throw e;
+    if(onStep)onStep('Converting the audio to WAV');
+    var w=await lvToWav(blob);return await gem('',sys,[{inline_data:{mime_type:'audio/wav',data:await lvBlob64(w)}},{text:user}],opts)}
 }
 async function lvAnalyse(){
   if(!LQ||!LQ.audio||LQ.phase!=='review')return;
   LQ.phase='analysing';LQ.step='Sending '+lvFmt(LQ.audio.sec)+' of audio to Gemini';lvRender();
-  var opts={kind:'dlgAnalyse',temp:0.3,max:16384,think:'mid'},r;
-  try{
-    var data=await lvBlob64(LQ.audio.blob),mime=LQ.audio.type||'audio/webm';
-    try{r=await gem('',lvCoachSys(),[{inline_data:{mime_type:mime,data:data}},{text:lvCoachUser()}],opts)}
-    catch(e){if(!/HTTP 400/.test(e.message||''))throw e;   // the container was refused: re-encode to WAV once
-      LQ.step='Converting the audio to WAV';var st=$('lv-step');if(st)st.textContent=LQ.step;
-      var w=await lvToWav(LQ.audio.blob);r=await gem('',lvCoachSys(),[{inline_data:{mime_type:'audio/wav',data:await lvBlob64(w)}},{text:lvCoachUser()}],opts)}
-  }catch(e){LQ.phase='review';lvRender();return toast('Analysis failed: '+(e.message||e))}
+  var r;
+  try{r=await lvJudgeAudio(LQ.audio.blob,LQ.audio.type,lvCoachSys(),lvCoachUser(),{kind:'dlgAnalyse'},function(t){LQ.step=t;var st=$('lv-step');if(st)st.textContent=t})}
+  catch(e){LQ.phase='review';lvRender();return toast('Analysis failed: '+(e.message||e))}
   var usd=r._usd||0;r=lvClean(r);r._usd=usd;
   var h={at:Date.now(),label:LQ.label,src:LQ.src,style:LQ.style,sec:LQ.audio.sec,cost:LQ.cost||0,goal:LQ.role.goal,targets:r.targets,r:r,state:'pending'};
   delete r.targets;
@@ -1432,7 +1457,7 @@ function lvCommit(h){
   if(!h||h.state!=='pending')return false;
   var n=0;(h.targets||[]).forEach(function(t){if(!BYID[t.id])return;if(t.status==='used'){grade(t.id+':say',3);n++}else if(t.status==='error'){grade(t.id+':say',2);n++}});
   if(!n)markDay();
-  errLog((h.r.errors||[]).map(function(e){return {date:dkey(new Date(h.at)),source:'dialogue',scene:h.src||'',original:e.original,corrected:e.corrected,rule:e.code,why_ru:e.rule_ru||''}}));
+  errLog((h.r.errors||[]).map(function(e){return {date:dkey(new Date(h.at)),source:h.mode==='speak'?'speak':'dialogue',scene:h.src||'',original:e.original,corrected:e.corrected,rule:e.code,why_ru:e.rule_ru||''}}));
   lvSetState(h,'counted');return true;
 }
 function lvCommitShown(){if(LQ&&LQ.phase==='result'&&LQ.view)lvCommit(LQ.view)}
@@ -1445,9 +1470,313 @@ function lvCommitShown(){if(LQ&&LQ.phase==='result'&&LQ.view)lvCommit(LQ.view)}
 lvHist().forEach(function(h){if(h.state==='pending')lvCommit(h)});
 window.addEventListener('pagehide',function(){lvCommitShown()});
 
+/* ======================= v2 phase 3: SPEAK & RECORD ======================= */
+/* Record yourself and get the Dialogue coach's analysis of a monologue. Ported from the Business English Trainer (Mode 3 · Speak & Record).
+   Two paths: a situation task (4 target phrases of a scene + a short task in Russian, 1 to 3 minutes) or a free talk (up to 5 minutes, or an uploaded file).
+   Shares with Dialogue: the coach prompt (lvCoachSys('speak')), lvClean, the result screen, FSRS counting, the error journal and the history (mode:'speak').
+   Recording works without AI; the analysis needs a key or sync. */
+var SPC={taskSec:180,freeSec:300,minSec:15,nTargets:4,maxMB:19};
+var K4={task:'pm2.spkTask',recent:'pm2.spkRecent'};
+var SQ=null;   // the Speak screen: {phase:'home'|'setup'|'cards'|'ready'|'rec'|'review'|'analysing'|'result'|'hist', kind:'task'|'free', ...}
+var SR={};     // recorder runtime, never stored
+var SP_IDEAS=['My weekend','My family','My neighbourhood','A trip I made','Doing the groceries','The weather today','My work, in simple words','A normal day','My home','Food I like','Plans for the holidays','My hobby'];
+var SP_IC={upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
+  save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+function spRecent(){return store.get(K4.recent,[])}
+function spRemember(k){store.set(K4.recent,[k].concat(spRecent().filter(function(x){return x!==k})).slice(0,15))}
+function spSpend(){var U=store.get(K2.usage,{});if(!U.mo||U.mo!==today().slice(0,7)||!U.n)return 'No AI spend on this device this month yet.';
+  var n=U.n.speak||0,c=U.c.speak||0,t=U.c.spkTask||0;
+  return 'This month on this device: $'+(U.usd||0).toFixed(2)+' in total · '+n+' recording'+(n===1?'':'s')+' analysed, $'+c.toFixed(2)+(n?' (about $'+(c/n).toFixed(3)+' each)':'')+' · tasks $'+t.toFixed(3)+'.'}
+function spLabel(){return SQ.kind==='task'?sceneName(SQ.scene):'Free talk'+(SQ.topic?': '+SQ.topic:'')}
+function spMax(){return SQ&&SQ.kind==='free'?SPC.freeSec:SPC.taskSec}
+
+/* ---- the task: AI-written per scene, cached for the day; offline fallback from the target phrases' cues ---- */
+function spTaskOffline(sc,targets){var s=SC[sc]||{nl:sc,ru:''};
+  return {ru:'Ситуация «'+s.nl+'»'+(s.ru?' ('+s.ru.charAt(0).toLowerCase()+s.ru.slice(1)+')':'')+': представьте разговор и скажите вслух свою часть, шаг за шагом.',
+    steps:targets.map(function(it){return it.cue_ru}).filter(Boolean),src:'offline'}}
+function spTaskCached(sc){var c=store.get(K4.task,null);return c&&c.d===today()&&c.by&&c.by[sc]||null}
+async function spTaskFor(sc,targets){
+  var c=spTaskCached(sc);if(c)return c;
+  if(!aiKeysOk())return spTaskOffline(sc,targets);
+  var s=SC[sc],role=LV_ROLES[sc]||{};
+  var sys='You write short speaking tasks for a Russian-speaking learner of Dutch (A2, early B1) who lives in Amstelveen and records a 1 to 3 minute monologue on a phone. '+
+    'Return JSON only: {"task_ru":"...","steps_ru":["...","...","..."]}. '+
+    'task_ru: one or two sentences in Russian, addressed with "Вы", concrete and realistic for daily life in the Netherlands, for example: '+
+    '"Вы звоните в huisartsenpraktijk: запишитесь на приём, опишите симптомы, договоритесь о времени." Keep Dutch place and institution words in Dutch (huisarts, gemeente, HEMA, NS). '+
+    'The learner speaks alone and says only their own side, as if the other person answers briefly. '+
+    'steps_ru: 3 or 4 short steps in Russian, in order, that together complete the task; each must be doable in simple A2 Dutch, ideally with one of the target phrases.';
+  var user='Situation: '+(s?s.en+' ('+s.ru+')':sc)+'.\n'+(role.where?'Context: '+role.where+'\nThe other person: '+role.who+'\nGoal: '+role.goal+'\n':'')+
+    'Target phrases the learner should use:\n'+targets.map(function(it){return '- '+it.nl+' ('+it.ru+')'}).join('\n');
+  try{
+    var r=await gem('',sys,user,{kind:'spkTask',temp:0.8,max:700,think:'low'});
+    if(!r||!r.task_ru)throw new Error('empty task');
+    var t={ru:String(r.task_ru).slice(0,400),steps:(Array.isArray(r.steps_ru)?r.steps_ru:[]).map(String).filter(Boolean).slice(0,4),src:'ai'};
+    var C=store.get(K4.task,null);if(!C||C.d!==today())C={d:today(),by:{}};C.by[sc]=t;store.set(K4.task,C);
+    return t;
+  }catch(e){return spTaskOffline(sc,targets)}
+}
+var spLast=null;
+function spSetScene(sc){
+  SQ.scene=spLast=sc;SQ.targets=lvPickTargets(sc,SPC.nTargets);SQ.said={};SQ.task=spTaskCached(sc);
+  if(!SQ.task){var tok=SQ.tok=Date.now()+Math.random();
+    spTaskFor(sc,SQ.targets).then(function(t){if(!SQ||SQ.tok!==tok)return;SQ.task=t;if(CUR[0]==='speak'&&['setup','cards','ready'].indexOf(SQ.phase)>-1)spRender()})}
+}
+
+/* ---- entry ---- */
+function spOpen(){if(!SQ||['home','hist','result'].indexOf(SQ.phase)>-1)SQ={phase:'home'};go('speak')}
+SCREENS.speak=function(){if(!SQ)SQ={phase:'home'};spRender()};
+
+/* ======================= VIEWS ======================= */
+function spRender(){
+  if(CUR[0]!=='speak')return;
+  $('title').textContent='Speak & Record';$('b-back').style.visibility='visible';
+  var p=SQ.phase;
+  app.innerHTML=p==='setup'?spSetupHTML():p==='cards'?spCardsHTML():p==='ready'?spReadyHTML():p==='rec'?spRecHTML():p==='review'?spReviewHTML():
+    p==='analysing'?spBusyHTML():p==='result'?lvResultHTML(SQ.view):p==='hist'?lvHistHTML():spHomeHTML();
+  spBind();
+}
+function spHomeHTML(){
+  var ok=aiKeysOk(),h=lvHist().filter(function(x){return x.mode==='speak'}).length,all=lvHist().length;
+  return '<div class="eyebrow">Speak &amp; Record</div><h2>Record yourself in Dutch</h2>'+
+    '<p class="muted small">Speak alone, on a task or about anything. The coach then listens to your Dutch: errors, pronunciation, speed and pauses.</p>'+
+    '<div class="tiles" style="grid-template-columns:1fr">'+
+      '<button class="tile sp-path" id="sp-task"><h3>Situation task</h3><p>A scene, 4 phrases to use and a short task in Russian. 1 to 3 minutes. Review dates of the phrases update from how you used them.</p></button>'+
+      '<button class="tile sp-path" id="sp-free"><h3>Free talk</h3><p>Any everyday topic, no targets, up to 5 minutes. Or upload a recording.</p></button></div>'+
+    (ok?'':'<div class="warnbox">Recording works without AI. The analysis needs it: connect sync or add a Gemini key in <a href="#" data-go="settings">Settings</a>.</div>')+
+    '<p class="small muted" id="sp-spend" style="margin-top:10px">'+spSpend()+'</p>'+
+    (all?'<button class="btn ghost block" id="sp-hist" style="margin-top:8px">Past results ('+h+' Speak, '+(all-h)+' Dialogue)</button>':'');
+}
+function spTaskHTML(compact){
+  var t=SQ.task;
+  if(!t)return '<div class="card sp-task"><b>Your task</b><p class="muted" style="margin:6px 0 0" id="sp-task-wait">Writing a task for this scene…</p></div>';
+  return '<div class="card sp-task"><b>Your task</b><p style="margin:6px 0 0">'+esc(t.ru)+'</p>'+(t.steps.length&&!compact?'<ol>'+t.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>':'')+'</div>';
+}
+function spChipsHTML(){
+  if(SQ.kind!=='task'||!SQ.targets.length)return '';
+  return '<div class="chips sp-chips">'+SQ.targets.map(function(it,i){return '<button class="chip'+(SQ.said[i]?' on':'')+'" data-spsaid="'+i+'">'+esc(it.chunk||it.nl)+'</button>'}).join('')+'</div>'+
+    '<p class="small muted" style="text-align:center;margin:4px 0 0">Tap a phrase when you have said it.</p>';
+}
+function spSetupHTML(){
+  var sc=SQ.scene;
+  return '<div class="eyebrow">Situation task</div><h2>'+esc(SC[sc].nl)+'</h2>'+
+    '<div class="set" style="display:block"><label>Scene</label><div class="row" style="margin-top:8px"><select id="sp-src" class="lv-sel">'+
+      DECK.scenes.map(function(s){return '<option value="'+s.id+'"'+(sc===s.id?' selected':'')+'>'+esc(s.nl)+' · '+esc(s.en)+'</option>'}).join('')+
+      '</select><button class="btn ghost sm" id="sp-rand">Random</button></div></div>'+
+    spTaskHTML()+
+    '<div class="eyebrow">Use these '+SQ.targets.length+' phrases</div><div class="list">'+SQ.targets.map(rowHTML).join('')+'</div>'+
+    '<button class="btn red block" id="sp-cards" style="margin-top:14px">Review the phrases</button>'+
+    '<button class="btn ghost block" id="sp-skipcards" style="margin-top:8px">Go to recording</button>';
+}
+function spCardsHTML(){
+  var i=SQ.ci||0,it=SQ.targets[i],last=i===SQ.targets.length-1;
+  return '<div class="eyebrow">Phrase '+(i+1)+' of '+SQ.targets.length+' · '+esc(sceneName(SQ.scene))+'</div>'+
+    '<div class="sp-dots">'+SQ.targets.map(function(_,k){return '<i class="'+(k<i?'done':k===i?'on':'')+'"></i>'}).join('')+'</div>'+
+    '<div class="card sp-card"><div class="small muted">'+esc(it.cue_ru||'')+'</div><div class="w" style="margin-top:10px">'+nlHTML(it)+'</div><div class="e">'+esc(it.ru)+'</div>'+
+    '<div class="row" style="justify-content:center">'+sayBtn(it.nl)+'<button class="say" data-say="'+esc(it.nl)+'" data-slow="1" aria-label="Listen slowly" title="Slow"><span style="font-size:.7rem;font-weight:700">0.6</span></button></div></div>'+
+    gramNote(it)+
+    '<div class="row">'+(i?'<button class="btn ghost" id="sp-prev">Back</button>':'')+'<button class="btn'+(last?' red':'')+'" id="sp-next">'+(last?'I\'m ready':'Next')+'</button></div>';
+}
+function spMicHTML(){
+  return '<button class="sp-mic" id="sp-go" aria-label="Start recording">'+LV_IC.mic+'</button><p class="small muted" style="text-align:center;margin:0">Tap to start recording · up to '+lvFmt(spMax())+'</p>'+
+    '<label class="sp-up">Upload a recording<input type="file" id="sp-file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac"></label>';
+}
+function spReadyHTML(){
+  if(SQ.kind==='free'){
+    var ideas=SQ.ideas||(SQ.ideas=shuffle(SP_IDEAS).slice(0,3));
+    return '<div class="eyebrow">Free talk</div><h2>Talk about anything</h2>'+
+      '<p class="muted small">Pick a topic or just start. Speak simply: short sentences, everyday words. Up to 5 minutes.</p>'+
+      '<div class="set" style="display:block"><label>Topic<small>Optional. Helps the coach judge if you stayed on it.</small></label><input type="text" id="sp-topic" maxlength="120" placeholder="e.g. Our weekend in Haarlem" value="'+esc(SQ.topic||'')+'"></div>'+
+      '<div class="chips" style="margin-top:8px">'+ideas.map(function(x,i){return '<button class="chip" data-spidea="'+i+'">'+esc(x)+'</button>'}).join('')+'<button class="chip" id="sp-more" aria-label="More ideas">↻ More</button></div>'+
+      '<div class="note"><b>A loose plan</b>Say what the topic is. Give two or three details: who, where, when. Tell one small story. End with how you feel about it or a plan.</div>'+
+      spMicHTML();
+  }
+  return '<div class="eyebrow">Situation task · '+esc(sceneName(SQ.scene))+'</div><h2>Say it out loud</h2>'+spTaskHTML()+spChipsHTML()+spMicHTML()+
+    '<button class="btn ghost sm" id="sp-cards" style="display:block;margin:12px auto 0">Review the phrases again</button>';
+}
+function spRecHTML(){
+  var paused=SR.state==='paused';
+  return '<div class="lv-live'+(paused?' hold':'')+'"><div class="lv-state"><span class="lv-dot"></span><span id="sp-state">'+(paused?'Paused':'Recording')+'</span></div>'+
+    '<div class="lv-time" id="sp-time">'+lvFmt(spElapsed()/1000)+'</div><div class="small muted" id="sp-lim">'+esc(spLabel())+' · stops at '+lvFmt(spMax())+'</div>'+
+    '<canvas class="sp-wave" id="sp-wave" aria-hidden="true"></canvas>'+
+    '<div class="lv-ctl"><button class="lv-side" id="sp-pause" aria-label="'+(paused?'Resume':'Pause')+'">'+(paused?LV_IC.play:LV_IC.pause)+'<small>'+(paused?'Resume':'Pause')+'</small></button>'+
+    '<button class="lv-stop" id="sp-stop" aria-label="Stop">'+LV_IC.stop+'</button>'+
+    '<button class="lv-side" id="sp-discard" aria-label="Discard">'+SP_IC.x+'<small>Discard</small></button></div></div>'+
+    (SQ.kind==='task'?'<div style="margin-top:16px">'+spTaskHTML(true)+spChipsHTML()+'</div>':(SQ.topic?'<p class="muted" style="text-align:center;margin-top:16px">'+esc(SQ.topic)+'</p>':''));
+}
+function spReviewHTML(){
+  var a=SQ.audio,ok=aiKeysOk(),short=a.sec&&a.sec<SPC.minSec;
+  return '<div class="eyebrow">Your take</div><h2>'+esc(spLabel())+'</h2>'+
+    '<div class="card"><div class="row" style="margin-top:0;justify-content:space-between"><b>'+(a.sec?lvFmt(a.sec):'Length unknown')+(a.src==='file'?' · uploaded':'')+'</b><span class="tag">'+(short?'Too short':a.sec&&a.sec<45?'Short take':'Good length')+'</span></div>'+
+    '<audio controls src="'+a.url+'" preload="metadata" style="width:100%;margin-top:12px"></audio>'+
+    '<div class="row"><button class="btn ghost sm" id="sp-save">'+SP_IC.save+' Save recording</button><button class="btn ghost sm" id="sp-redo">Record again</button></div></div>'+
+    spChipsHTML()+
+    '<button class="btn red block" id="sp-an" style="margin-top:14px"'+(ok&&!short?'':' disabled')+'>Analyse my Dutch</button>'+
+    '<p class="small muted" style="text-align:center">'+(short?'Needs at least '+SPC.minSec+' seconds.':!ok?'Analysis needs AI: save the recording, connect sync or add a key in Settings, then come back.':'The audio is not stored after you leave. Save it if you want to keep it.')+'</p>'+
+    '<p class="small muted" id="sp-spend" style="text-align:center">'+spSpend()+'</p>';
+}
+function spBusyHTML(){return '<div class="eyebrow">Analysis</div><h2>Listening to your Dutch…</h2><p class="muted" id="sp-step">'+esc(SQ.step||'Preparing the audio')+'</p><div class="timer"><i style="width:60%"></i></div><p class="small muted">Usually 20 to 60 seconds.</p>'}
+
+/* ---- binding ---- */
+function spBind(){
+  var el;
+  if((el=$('sp-task')))el.onclick=function(){var R=spRecent().slice(0,8),pool=DECK.scenes.map(function(s){return s.id}).filter(function(x){return R.indexOf(x)<0});
+    SQ={phase:'setup',kind:'task'};spSetScene(SC[spLast]&&spLast!=='mine'?spLast:(pool.length?pool:DECK.scenes.map(function(s){return s.id}))[0]);spRender()};
+  if((el=$('sp-free')))el.onclick=function(){SQ={phase:'ready',kind:'free',topic:''};spRender()};
+  if((el=$('sp-hist')))el.onclick=function(){SQ.phase='hist';spRender()};
+  if((el=$('lv-back')))el.onclick=function(){SQ={phase:'home'};spRender()};
+  app.querySelectorAll('[data-lvh]').forEach(function(b){b.onclick=function(){var h=lvHist()[+b.dataset.lvh];if(!h)return;SQ.phase='result';SQ.view=h;spRender();window.scrollTo(0,0)}});
+  if((el=$('sp-src')))el.onchange=function(){spSetScene(this.value);spRender()};
+  if((el=$('sp-rand')))el.onclick=function(){var R=spRecent().slice(0,10).concat([SQ.scene]),all=DECK.scenes.map(function(s){return s.id}),fresh=all.filter(function(x){return R.indexOf(x)<0}),pool=fresh.length?fresh:all;
+    spSetScene(pool[Math.floor(Math.random()*pool.length)]);spRender()};
+  if((el=$('sp-cards')))el.onclick=function(){SQ.phase='cards';SQ.ci=0;spRender();auto(SQ.targets[0].nl)};
+  if((el=$('sp-skipcards')))el.onclick=function(){SQ.phase='ready';spRender()};
+  if((el=$('sp-prev')))el.onclick=function(){SQ.ci=Math.max(0,SQ.ci-1);spRender();auto(SQ.targets[SQ.ci].nl)};
+  if((el=$('sp-next')))el.onclick=function(){if(SQ.ci>=SQ.targets.length-1){SQ.phase='ready';spRender()}else{SQ.ci++;spRender();auto(SQ.targets[SQ.ci].nl)}};
+  app.querySelectorAll('[data-spsaid]').forEach(function(b){b.onclick=function(){var i=+b.dataset.spsaid;SQ.said[i]=!SQ.said[i];b.classList.toggle('on',!!SQ.said[i]);lvBuzz(15)}});
+  if((el=$('sp-topic')))el.oninput=function(){SQ.topic=this.value.trim()};
+  app.querySelectorAll('[data-spidea]').forEach(function(b){b.onclick=function(){SQ.topic=SQ.ideas[+b.dataset.spidea];var t=$('sp-topic');if(t)t.value=SQ.topic}});
+  if((el=$('sp-more')))el.onclick=function(){SQ.ideas=shuffle(SP_IDEAS.filter(function(x){return SQ.ideas.indexOf(x)<0})).slice(0,3);spRender()};
+  if((el=$('sp-go')))el.onclick=spRecStart;
+  if((el=$('sp-file')))el.onchange=function(){spUpload(this.files&&this.files[0])};
+  if((el=$('sp-pause')))el.onclick=spRecPause;
+  if((el=$('sp-stop')))el.onclick=spRecStop;
+  if((el=$('sp-discard')))el.onclick=function(){if(!confirm('Discard this recording?'))return;SR.discard=true;spRecStop()};
+  if((el=$('sp-save')))el.onclick=spSave;
+  if((el=$('sp-redo')))el.onclick=function(){spDrop();SQ.phase='ready';spRender()};
+  if((el=$('sp-an')))el.onclick=spAnalyse;
+  if((el=$('lv-new')))el.onclick=function(){if(SQ.view)lvCommit(SQ.view);spDrop();SQ={phase:'home'};spRender();window.scrollTo(0,0)};
+  if((el=$('lv-skip')))el.onclick=function(){lvSetState(SQ.view,'discarded');toast('Not counted');spRender()};
+  if((el=$('lv-count')))el.onclick=function(){lvSetState(SQ.view,'pending');toast('Will be counted when you leave');spRender()};
+  if(SQ.phase==='rec')spDraw();
+  setProg(SQ.phase==='rec'?spElapsed()/1000/spMax()*100:0);
+}
+
+/* ======================= RECORDER (MediaRecorder + level meter) ======================= */
+/* Reusable: spRecStart() records into SQ.audio {blob,type,sec,url}; pause/resume, stop, discard, max length, wake lock. */
+function spElapsed(){return (SR.acc||0)+(SR.state==='on'?Date.now()-SR.t0:0)}
+async function spRecStart(){
+  if(SR.state)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return toast('This browser cannot record audio. Use Upload a recording instead.');
+  try{SR.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+  catch(e){return toast('Microphone access was blocked. Allow it for this site and try again.')}
+  if(CANSPEAK)try{speechSynthesis.cancel()}catch(e){}
+  var mime=lvRecMime();
+  try{SR.mr=new MediaRecorder(SR.stream,mime?{mimeType:mime,audioBitsPerSecond:48000}:{})}catch(e){SR.mr=new MediaRecorder(SR.stream)}
+  SR.chunks=[];SR.discard=false;SR.levels=[];SR.f=0;
+  SR.mr.ondataavailable=function(e){if(e.data&&e.data.size)SR.chunks.push(e.data)};
+  SR.mr.onstop=spRecStopped;
+  SR.mr.start(1000);SR.acc=0;SR.t0=Date.now();SR.state='on';SR.warned=false;
+  spDrop();SQ.phase='rec';lvBuzz(40);spRender();
+  try{var AC=window.AudioContext||window.webkitAudioContext;SR.ac=new AC();var src=SR.ac.createMediaStreamSource(SR.stream);SR.an=SR.ac.createAnalyser();SR.an.fftSize=1024;src.connect(SR.an)}catch(e){}
+  try{if(navigator.wakeLock)SR.wake=await navigator.wakeLock.request('screen')}catch(e){}
+  SR.tick=setInterval(spTick,250);spDraw();
+}
+function spTick(){
+  var s=spElapsed()/1000,max=spMax(),el=$('sp-time');if(el)el.textContent=lvFmt(s);
+  if(CUR[0]==='speak'&&SQ.phase==='rec')setProg(s/max*100);
+  if(!SR.warned&&s>=max-30){SR.warned=true;var l=$('sp-lim');if(l)l.textContent='30 seconds left';lvBuzz(60)}
+  if(s>=max){toast(lvFmt(max)+' reached, recording stopped.');spRecStop()}
+}
+function spRecPause(){
+  if(!SR.mr)return;
+  if(SR.state==='on'){try{SR.mr.pause()}catch(e){}SR.acc+=Date.now()-SR.t0;SR.state='paused'}
+  else if(SR.state==='paused'){try{SR.mr.resume()}catch(e){}SR.t0=Date.now();SR.state='on'}
+  lvBuzz(20);spRender();
+}
+function spRecStop(){
+  if(!SR.mr||!SR.state||SR.state==='stopping')return;
+  if(SR.state==='on')SR.acc+=Date.now()-SR.t0;
+  SR.state='stopping';lvBuzz(40);
+  try{SR.mr.stop()}catch(e){spRecStopped()}
+}
+function spRecStopped(){
+  var type=((SR.mr&&SR.mr.mimeType)||lvRecMime()||'audio/webm').split(';')[0],sec=Math.round((SR.acc||0)/1000),disc=SR.discard;
+  var blob=(SR.chunks||[]).length?new Blob(SR.chunks,{type:type}):null;
+  spCleanup();SR.state=null;SR.discard=false;
+  if(disc||!blob||!blob.size){SQ.phase='ready';if(!disc)toast('Nothing was recorded.')}
+  else{SQ.audio={blob:blob,type:type,sec:sec,url:URL.createObjectURL(blob),src:'mic'};SQ.phase='review'}
+  if(CUR[0]==='speak')spRender();else go('speak');
+}
+function spCleanup(){
+  clearInterval(SR.tick);cancelAnimationFrame(SR.raf);
+  try{SR.stream&&SR.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
+  try{SR.ac&&SR.ac.close()}catch(e){}try{SR.wake&&SR.wake.release()}catch(e){}
+  SR.an=null;SR.ac=null;SR.wake=null;SR.stream=null;
+}
+function spDraw(){
+  cancelAnimationFrame(SR.raf);
+  var cv=$('sp-wave');
+  if(cv){
+    if(SR.an){var buf=new Uint8Array(SR.an.fftSize),sum=0;SR.an.getByteTimeDomainData(buf);for(var i=0;i<buf.length;i++){var x=(buf[i]-128)/128;sum+=x*x}
+      var lvl=SR.state==='on'?Math.min(1,Math.sqrt(sum/buf.length)*4):0;SR.f++;if(SR.f%3===0){SR.levels.push(lvl);if(SR.levels.length>400)SR.levels.shift()}}
+    var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*dpr){cv.width=w*dpr;cv.height=h*dpr}
+    var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    var cs=getComputedStyle(document.documentElement),col=cs.getPropertyValue('--primary').trim()||'#c8102e',mute=cs.getPropertyValue('--line').trim()||'#ccc';
+    var bw=3,gap=2,n=Math.floor(w/(bw+gap)),L=SR.levels.slice(-n);
+    for(var k=0;k<n;k++){var v=L[k-(n-L.length)],xx=k*(bw+gap);
+      if(v==null){g.fillStyle=mute;g.fillRect(xx,h/2-1,bw,2);continue}
+      var bh=Math.max(2,v*(h-6));g.fillStyle=SR.state==='on'?col:mute;g.fillRect(xx,(h-bh)/2,bw,bh)}
+  }
+  if(SR.state&&SQ&&SQ.phase==='rec')SR.raf=requestAnimationFrame(spDraw);
+}
+function spDrop(){if(SQ&&SQ.audio&&SQ.audio.url)try{URL.revokeObjectURL(SQ.audio.url)}catch(e){}if(SQ)SQ.audio=null}
+async function spDuration(blob){try{var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),b=await ac.decodeAudioData(await blob.arrayBuffer());ac.close&&ac.close();return Math.round(b.duration)}catch(e){return 0}}
+function spUpload(f){
+  if(!f)return;if(f.size>SPC.maxMB*1e6)return toast('The file is over '+SPC.maxMB+' MB. Trim it or export at a lower bitrate.');
+  var url=URL.createObjectURL(f),au=new Audio(),type=f.type||(/\.m4a$/i.test(f.name)?'audio/mp4':/\.wav$/i.test(f.name)?'audio/wav':/\.ogg$/i.test(f.name)?'audio/ogg':/\.webm$/i.test(f.name)?'audio/webm':'audio/mpeg');
+  var done=async function(sec){if(!sec)sec=await spDuration(f);spDrop();SQ.audio={blob:f,type:type,sec:sec,url:url,src:'file',name:f.name};SQ.phase='review';if(CUR[0]==='speak')spRender()};
+  au.preload='metadata';au.onloadedmetadata=function(){done(isFinite(au.duration)?Math.round(au.duration):0)};au.onerror=function(){done(0)};au.src=url;
+}
+async function spSave(){
+  var a=SQ&&SQ.audio;if(!a)return;
+  var ext=/mp4|aac|m4a/.test(a.type)?'m4a':/ogg/.test(a.type)?'ogg':/wav/.test(a.type)?'wav':/mpeg|mp3/.test(a.type)?'mp3':'webm';
+  var d=new Date(SQ.at||Date.now()),name='praatmee-'+dkey(d)+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'.'+ext;
+  try{var file=new File([a.blob],name,{type:a.type});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==='AbortError')return}}}catch(e){}
+  var l=document.createElement('a');l.href=a.url;l.download=name;document.body.appendChild(l);l.click();l.remove();toast('Saved as '+name);
+}
+
+/* ======================= ANALYSIS (the Dialogue coach in monologue mode) ======================= */
+function spCoachUser(){
+  var a=SQ.audio,t=SQ.task,lines=['Recording length: '+(a.sec?lvFmt(a.sec):'unknown')+(a.src==='file'?' (uploaded file)':'')+'.'];
+  if(SQ.kind==='task'){var role=LV_ROLES[SQ.scene]||{},said=SQ.targets.filter(function(_,i){return SQ.said[i]});
+    lines.push('Situation task, scene: '+sceneName(SQ.scene)+'.');
+    if(t)lines.push('Task given to the learner (Russian): '+t.ru+(t.steps.length?'\nSteps: '+t.steps.join(' | '):''));
+    if(role.where)lines.push('Context: '+role.where+' The other person ('+role.who+') is imagined: not in the audio.');
+    lines.push('Target phrases (id: phrase):\n'+SQ.targets.map(function(it){return it.id+': '+it.nl}).join('\n'));
+    if(said.length)lines.push('The learner tapped these as said (self-report, check it against the audio): '+said.map(function(it){return it.id}).join(', ')+'.');
+  }else lines.push('Free talk. Topic: '+(SQ.topic?SQ.topic:'chosen by the learner, not given')+'. No target phrases.');
+  return lines.join('\n');
+}
+async function spAnalyse(){
+  if(!SQ||!SQ.audio||SQ.phase!=='review')return;
+  var a=SQ.audio;if(a.sec&&a.sec<SPC.minSec)return toast('Record at least '+SPC.minSec+' seconds.');
+  SQ.phase='analysing';SQ.step='Measuring speed and pauses';spRender();
+  var step=function(t){SQ.step=t;var st=$('sp-step');if(st)st.textContent=t};
+  var ac=await lvAcoustic(a.blob);if(!a.sec&&ac)a.sec=Math.round(ac.dur);
+  step('Sending '+(a.sec?lvFmt(a.sec)+' of ':'the ')+'audio to Gemini');
+  var r;
+  try{r=await lvJudgeAudio(a.blob,a.type,lvCoachSys('speak'),spCoachUser(),{kind:'speak'},step)}
+  catch(e){SQ.phase='review';spRender();return toast('Analysis failed: '+(e.message||e))}
+  var usd=r._usd||0;r=lvClean(r,{targets:SQ.kind==='task'?SQ.targets:[],ac:ac,mono:true});r._usd=usd;
+  var h={at:Date.now(),mode:'speak',kind:SQ.kind,label:spLabel(),src:SQ.kind==='task'?SQ.scene:'free',sec:a.sec||0,cost:0,
+    goal:SQ.kind==='task'?(SQ.task?SQ.task.ru:''):(SQ.topic?'Topic: '+SQ.topic:''),targets:r.targets,r:r,state:'pending'};
+  delete r.targets;
+  lvSaveHist([h].concat(lvHist()));if(SQ.kind==='task')spRemember(SQ.scene);
+  SQ.view=h;SQ.phase='result';spRender();window.scrollTo(0,0);
+}
+// leaving: a recording in progress is stopped and kept; a result counts when you leave it (like Dialogue)
+{var spGoBase=go;go=function(v,arg){
+  if(SR.state&&v!=='speak'){spRecStop();return}
+  if(SQ&&SQ.phase==='result'&&SQ.view&&CUR[0]==='speak'&&v!=='speak')lvCommit(SQ.view);
+  return spGoBase(v,arg)}}
+window.addEventListener('pagehide',function(){if(SQ&&SQ.phase==='result'&&SQ.view)lvCommit(SQ.view)});
+
 /* phase 2+ (Dialogue, Speak) builds on these */
 window.__pm2={aiKey:aiKey,aiKeysOk:aiKeysOk,ensureKeys:ensureKeys,gem:gem,gemModels:gemModels,pickModels:pickModels,trackUsage:trackUsage,addUsage:addUsage,usageLine:usageLine,errLog:errLog,errFlush:errFlush,errAll:errAll,syncNow:syncNow,queueSync:queueSync,syncOn:syncOn,cfg2:function(){return cfg2},
-  live:{cfg:LVC,state:function(){return LV},screen:function(){return LQ},acoustic:lvAcoustic,clean:lvClean,toWav:lvToWav,blob64:lvBlob64,commit:lvCommit,hist:lvHist,sys:lvSys}};
+  live:{cfg:LVC,state:function(){return LV},screen:function(){return LQ},acoustic:lvAcoustic,clean:lvClean,toWav:lvToWav,blob64:lvBlob64,commit:lvCommit,hist:lvHist,sys:lvSys,coachSys:lvCoachSys,resultHTML:lvResultHTML,judgeAudio:lvJudgeAudio,pickTargets:lvPickTargets,setState:lvSetState},
+  speak:{cfg:SPC,screen:function(){return SQ},rec:function(){return SR},start:spRecStart,stop:spRecStop,pause:spRecPause,upload:spUpload,taskFor:spTaskFor,taskOffline:spTaskOffline,coachUser:spCoachUser,analyse:spAnalyse}};
 window.__pm={playDialogue:playDialogue,log:function(){return log},nextState:nextState,ivl:ivl,cards:function(){return cards},items:function(){return ITEMS},importMine:importMine,cfg:cfg};
 go('home');
 /* v2 preview: no service worker here (the root app's sw.js covers offline). Pull from the sheet on start when configured. */
