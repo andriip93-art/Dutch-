@@ -1,7 +1,7 @@
 // Praat Mee: offline shell. Network first for every same-origin GET (so updates arrive at once), cache as the fallback.
 // Cross-origin calls (Google Apps Script sync, Gemini API, anything on googleapis.com) are never intercepted or cached.
 // After changing index.html, bump VERSION so phones drop the old cache.
-const VERSION = 'praat-mee-v4';
+const VERSION = 'praat-mee-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 const NEVER = /(^|\.)script\.google\.com$|(^|\.)script\.googleusercontent\.com$|(^|\.)googleapis\.com$/;
 
