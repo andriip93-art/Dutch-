@@ -6,13 +6,14 @@ Spoken Dutch (A2-B1) for daily life: 309 phrases in 19 situations, 19 short dial
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole app, phrase data embedded |
+| `index.html` | The whole app (v2: sync, AI, Dialogue, Speak & Record, My mistakes), phrase data embedded |
 | `manifest.webmanifest` | Home-screen install (name, icons, standalone mode) |
 | `sw.js` | Offline cache |
 | `icon-*.png`, `apple-touch-icon.png` | App icons |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
-| `v2/index.html` | Preview of the next version: optional sync and AI foundation (see below) |
-| `apps-script/Code.gs` | Backend for v2 sync, error journal and key vault (runs in your own Google Sheet) |
+| `v1/index.html` | Archive of the first version (same progress, no sync or AI) |
+| `v2/index.html` | Redirect: old `/v2/` links open the main app |
+| `apps-script/Code.gs` | Backend for sync, error journal and key vault (runs in your own Google Sheet) |
 
 ## Publish on GitHub Pages
 
@@ -31,7 +32,7 @@ Spoken Dutch (A2-B1) for daily life: 309 phrases in 19 situations, 19 short dial
 ## Updating
 
 1. Replace `index.html` in the repository.
-2. In `sw.js` change `VERSION` (e.g. `praat-mee-v4`) so phones fetch the new version.
+2. In `sw.js` change `VERSION` (e.g. `praat-mee-v6`) so phones fetch the new version.
 3. Progress is kept: it lives in the phone's browser storage, not in the repository.
 4. If you change icons or the manifest, remove the home-screen icon and add it again (iOS caches icons).
 
@@ -39,9 +40,9 @@ Spoken Dutch (A2-B1) for daily life: 309 phrases in 19 situations, 19 short dial
 
 Settings → Backup → *Export progress* saves a JSON file. Do this before clearing Safari data or switching phones.
 
-## v2 preview: sync and AI (optional)
+## Sync and AI (optional)
 
-Open `https://<username>.github.io/<repo>/v2/` to try the next version. It shares progress with the main app (same browser storage) and works fully offline without any setup. Sync and AI switch on only after the steps below.
+Since December 2026 the former v2 preview is the main app at the root URL; `/v2/` redirects there and the first version is kept at `/v1/`. Progress carries over (same browser storage). The app works fully offline without any setup. Sync and AI switch on only after the steps below. The Apps Script URL and token are entered in the app, never stored in this public repository.
 
 ### Sync and AI setup
 
@@ -58,9 +59,9 @@ The script creates two tabs: **Progress** (one row per card, per day of activity
 
 Keys never go into the repository or the sheet. A key pasted in the app stays in that browser only; a key from Script Properties is handed only to devices that know the token.
 
-### What the v2 preview adds
+### What v2 adds
 
-The preview lives in `/v2/` until it is promoted to the main app; the root `index.html` stays unchanged until then. The AI parts (last column) work only after the setup above: sync with `GEMINI_KEY`, or a key pasted in Settings.
+The AI parts (last column) work only after the setup above: sync with `GEMINI_KEY`, or a key pasted in Settings.
 
 | Feature | What it does | Needs AI |
 |---|---|---|
