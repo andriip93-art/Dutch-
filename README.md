@@ -57,3 +57,19 @@ Open `https://<username>.github.io/<repo>/v2/` to try the next version. It share
 The script creates two tabs: **Progress** (one row per card, per day of activity and per setting; newest change wins, daily counters merge) and **Errors** (one row per mistake: date, source, scene, original, corrected, rule, explanation in Russian). After editing the script later, use Deploy > Manage deployments > Edit > Version: *New version* so the URL stays the same.
 
 Keys never go into the repository or the sheet. A key pasted in the app stays in that browser only; a key from Script Properties is handed only to devices that know the token.
+
+### What the v2 preview adds
+
+The preview lives in `/v2/` until it is promoted to the main app; the root `index.html` stays unchanged until then. The AI parts (last column) work only after the setup above: sync with `GEMINI_KEY`, or a key pasted in Settings.
+
+| Feature | What it does | Needs AI |
+|---|---|---|
+| Sync & AI | Progress, settings, "My words", dialogue progress and Fix it lessons go to the Progress tab; mistakes go to the Errors tab. AI spend per feature is shown in Settings. | Sync only |
+| Dialogue | A live voice call in Dutch with a partner from one of the situations, a Help button during the call, then an analysis of your own audio (errors, pronunciation, outcome). | Yes |
+| Speak & Record | Record yourself on a situation task or a free topic (or upload a file) and get the same analysis. | Yes |
+| Dialogues in 3 passes | Read and listen, fill the gaps, then say your lines from memory. Every dialogue has a fork with two routes. | No |
+| My mistakes | All your mistakes from Dialogue, Speak & Record, Dialogues and AI practice, grouped by rule, with examples, the rule in Russian and audio of the corrected sentence. Filter by source. | No |
+| Fix it lessons | One lesson per rule, written from your own mistakes: a Russian explanation with RU vs NL contrast and examples, then 10 to 12 drills (choose, build the sentence, fill the gap, transform, translate). Saved on the device and synced; a fresh lesson is written once 5 new mistakes of that rule have come in. A saved lesson works offline. | To write a lesson and to check translations |
+| AI practice | Pick a situation (or Random) and get 6 short tasks: translate from Russian, answer a Dutch question, complete a sentence. Type or dictate the answer; each one is checked and mistakes go to My mistakes. Tasks are kept per situation per day; the cost of each session is shown. | Yes |
+
+Setup for the new features: none beyond "Sync and AI setup" above. If you used an older `Code.gs`, nothing changes for the lessons (they are ordinary Progress rows `fx|<rule>`).

@@ -142,6 +142,9 @@ input[type=text]:focus,input[type=url]:focus,input[type=password]:focus,textarea
 .bub.me .dgap{color:color-mix(in srgb,var(--bg) 80%,var(--warn))}
 /* v2 phase 2: live Dialogue */
 .tile:disabled{opacity:.5;cursor:default}
+/* v2 phase 5: My mistakes, Fix it, AI practice */
+.fx-rule p{margin:0 0 8px;line-height:1.5}.fx-rule p:last-child{margin-bottom:0}
+textarea.fx-in{font-family:var(--serif);font-size:1.08rem;min-height:72px;resize:vertical}
 .lv-sel{flex:1;min-width:0;font:inherit;font-size:1rem;border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:6px;padding:11px 10px}
 .lv-live{text-align:center;padding-top:18px}
 .lv-state{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;color:var(--muted)}
@@ -522,7 +525,7 @@ var SCREENS={
      '<button class="btn red block" id="today" style="margin-top:12px">'+(due+nl?'Start lesson · '+nl+' new'+(due?' + '+due+' review':''):'Everything learned · try Practice')+'</button>'+
      '<p class="small muted" style="margin:8px 0 0">'+newToday()+' new today · '+master+' mastered · no daily limit, run as many lessons as you like</p>'+
      (!HASVOICE&&CANSPEAK?'<div class="warnbox">No Dutch voice found on this device. Audio exercises will use the default voice. On iPhone: Settings → Accessibility → Spoken Content → Voices → Dutch.</div>':'')+
-     lvHomeTile()+
+     lvHomeTile()+fxHomeTile()+
      '<div class="eyebrow">Practice</div><div class="tiles">'+
        '<button class="tile" data-go="dialogues"><h3>Dialogues</h3><p>'+DECK.dialogues.length+' conversations · read, fill, recall · '+DECK.dialogues.reduce(function(a,d){return a+dlgStars(d.id)},0)+' ★</p></button>'+
        '<button class="tile" id="p-mist">'+(mist?'<span class="badge">'+mist+'</span>':'')+'<h3>Mistakes</h3><p>Fix what went wrong recently</p></button>'+
@@ -666,6 +669,7 @@ async function syncNow(o){
     logDates().forEach(function(d){if(!since||d>=since)items.push({k:'d|'+d,j:JSON.stringify(dayRow(d)),u:started})});
     items.push({k:'x',j:JSON.stringify({dlg:log.dlg||{},best:log.best||{}}),u:started});
     items.push({k:'dl',j:JSON.stringify(DP),u:started});
+    fxSyncItems(prev,full).forEach(function(x){items.push(x)});
     if(full||M2.logU>prev)items.push({k:'miss',j:JSON.stringify(log.miss||{}),u:M2.logU||started});
     if(full||M2.cfgU>prev){var g={aiLevel:cfg2.aiLevel};SYNC_CFG_KEYS.forEach(function(x){if(cfg[x]!==undefined)g[x]=cfg[x]});items.push({k:'g',j:JSON.stringify(g),u:M2.cfgU||1})}
     var have={};mine.forEach(function(m){have[m.id]=1;if(full||!sent[m.id])items.push({k:'m|'+m.id,j:JSON.stringify(m),u:started})});
@@ -678,6 +682,7 @@ async function syncNow(o){
       else if(k.indexOf('d|')===0){var d=k.slice(2);LOG_DAY.forEach(function(f){if(v[f]===undefined)return;log[f]=log[f]||{};var m=mergeDeep(log[f][d],v[f]);if(JSON.stringify(m)!==JSON.stringify(log[f][d])){log[f][d]=m;n++}})}
       else if(k==='x'){['dlg','best'].forEach(function(f){var m=mergeDeep(log[f]||{},v[f]||{});if(JSON.stringify(m)!==JSON.stringify(log[f])){log[f]=m;n++}})}
       else if(k==='dl'){var md=mergeDeep(DP,v||{});if(JSON.stringify(md)!==JSON.stringify(DP)){DP=md;store.set(K2.dlg,DP);n++}}
+      else if(k.indexOf('fx|')===0){if(fxSyncIn(k.slice(3),v,r.u))n++}
       else if(k==='miss'){if(r.u>(M2.logU||0)){log.miss=v||{};M2.logU=r.u;n++}}
       else if(k==='g'){if(r.u>(M2.cfgU||0)){SYNC_CFG_KEYS.forEach(function(x){if(v[x]!==undefined)cfg[x]=v[x]});if(v.aiLevel)cfg2.aiLevel=v.aiLevel;M2.cfgU=r.u;
         if(cfg.theme)document.documentElement.dataset.theme=cfg.theme;else delete document.documentElement.dataset.theme;n++}}
@@ -754,7 +759,7 @@ function byCost(a,b){var pa=priceOf(a),pb=priceOf(b),pre=function(n){return /pre
 /* kind: 'gen' / 'chat' (writing, replies) -> cheapest Flash incl. Lite; 'eval' / 'audio' (judging answers, listening) -> cheapest full Flash.
    The rest of the list follows as the fallback chain. */
 function pickModels(list,kind){
-  var full=/^(eval|audio|dlgAnalyse|speak)$/.test(kind||''),first=list.filter(function(n){return full?!/lite/.test(n):true}),out=[];
+  var full=/^(eval|audio|dlgAnalyse|speak|fixLesson|drillGen|drillCheck)$/.test(kind||''),first=list.filter(function(n){return full?!/lite/.test(n):true}),out=[];
   first.concat(list).forEach(function(n){if(out.indexOf(n)<0)out.push(n)});return out.slice(0,4);
 }
 function thinkCfg(m,lvl){if(!lvl)return {};if(/gemini-2\.5/.test(m))return {thinkingConfig:{thinkingBudget:lvl==='low'?0:1024}};if(/gemini-[3-9]/.test(m))return {thinkingConfig:{thinkingLevel:lvl==='low'?'low':'medium'}};return {}}
@@ -1024,7 +1029,7 @@ function lvResultHTML(h){
     '</div><p class="small muted">Rough targets for A2 to B1. Measured on your '+(mono?'speaking time ('+(m.own!=null?lvFmt(m.own):'–')+'), pauses included.':'own talking time ('+(m.own!=null?lvFmt(m.own):'–')+'), partner turns left out.')+'</p>';
   if(o.achieved)html+='<div class="card lv-out '+tone[0]+'"><div class="row" style="margin-top:0;justify-content:space-between"><b>Outcome</b><span class="tag">'+tone[1]+'</span></div>'+(h.goal?'<p class="small" style="margin:6px 0 0"><b>'+esc(h.goal)+'</b></p>':'')+(o.why_ru?'<p class="muted" style="margin:6px 0 0">'+esc(o.why_ru)+'</p>':'')+'</div>';
   if(T.length)html+='<div class="eyebrow">Your phrases</div><div class="list">'+T.map(function(t){var it=BYID[t.id]||{nl:t.nl,ru:''};return '<div class="it"><div><div class="w"><span class="dot '+(t.status==='used'?'m':t.status==='error'?'r':'')+'"></span>'+esc(it.nl)+'</div><div class="e">'+st[t.status]+(t.quote?' · «'+esc(t.quote)+'»':'')+'</div></div>'+sayBtn(it.nl)+'</div>'}).join('')+'</div>';
-  if((r.errors||[]).length)html+='<div class="eyebrow">Errors</div><div class="list">'+r.errors.map(function(e){return '<div class="it"><div><div class="lv-err"><s>'+esc(e.original)+'</s> → <b>'+esc(e.corrected)+'</b></div><div class="e"><span class="tag">'+esc(lvCodeName(e.code))+'</span> '+esc(e.rule_ru||'')+(e.t?' · '+esc(e.t):'')+'</div></div>'+sayBtn(e.corrected)+'</div>'}).join('')+'</div>';
+  if((r.errors||[]).length)html+='<div class="eyebrow">Errors</div><div class="list">'+r.errors.map(function(e){return '<div class="it"><div><div class="lv-err"><s>'+esc(e.original)+'</s> → <b>'+esc(e.corrected)+'</b></div><div class="e"><span class="tag">'+esc(lvCodeName(e.code))+'</span> '+esc(e.rule_ru||'')+(e.t?' · '+esc(e.t):'')+'</div></div>'+sayBtn(e.corrected)+'</div>'}).join('')+'</div><p class="small" style="margin:8px 0 0"><a href="#" data-go="mist">My mistakes: all errors by rule, with Fix it lessons</a></p>';
   if((r.pronunciation||[]).length)html+='<div class="eyebrow">Pronunciation</div><div class="list">'+r.pronunciation.map(function(p){return '<div class="it"><div><div class="w">'+esc(p.word)+'</div><div class="e">'+esc(p.issue_ru||'')+(p.tip_ru?'<br><i>'+esc(p.tip_ru)+'</i>':'')+'</div></div>'+sayBtn(p.word)+'</div>'}).join('')+'</div>';
   if((r.wins||[]).length)html+='<div class="eyebrow">What went well</div><div class="list">'+r.wins.map(function(w){return '<div class="it"><div><div class="w">«'+esc(w.quote)+'»</div><div class="e">'+esc(w.why_ru||'')+'</div></div></div>'}).join('')+'</div>';
   if((r.better_version||[]).length)html+='<div class="eyebrow">Better version</div><div class="card"><div class="list">'+r.better_version.map(function(l){return '<div class="it"><div><div class="w">'+esc(l)+'</div></div>'+sayBtn(l)+'</div>'}).join('')+'</div></div>';
@@ -1931,7 +1936,7 @@ function dlgEndHTML(){
     '<div class="card"><div class="list"><div class="it"><div>1 Read &amp; listen</div><b>'+(x.r?'✓':'·')+'</b></div><div class="it"><div>2 Fill the gaps<div class="e">best '+(x.fs||0)+'%</div></div><b>'+(x.f?'✓':'·')+'</b></div><div class="it"><div>3 Recall<div class="e">best '+(x.cs||0)+'% Good</div></div><b>'+(x.c?'✓':'·')+'</b></div></div></div>'+
     (ph.length?'<div class="eyebrow">Phrases in this dialogue</div><div class="list">'+ph.map(function(id){return rowHTML(BYID[id])}).join('')+'</div>':'')+
     '<div class="row"><button class="btn ghost" id="d-other2">Try: '+esc(f[other].label_ru)+'</button><button class="btn red" id="d-next">Next: '+esc(nx.title)+'</button></div>'+
-    '<div class="row"><button class="btn ghost" data-go="dialogues">All dialogues</button></div><p class="small muted" style="margin-top:12px">Today: '+xpToday()+' / '+cfg.dailyGoal+' XP</p>'}
+    '<div class="row"><button class="btn ghost" data-go="dialogues">All dialogues</button><button class="btn ghost" data-go="mist">My mistakes</button></div><p class="small muted" style="margin-top:12px">Today: '+xpToday()+' / '+cfg.dailyGoal+' XP</p>'}
 function dlgBind(){
   var A=function(id,fn){var e=$(id);if(e)e.onclick=function(ev){ev.preventDefault();fn(ev)}};
   app.querySelectorAll('[data-dp]').forEach(function(b){b.onclick=function(){dlgPass(b.dataset.dp)}});
@@ -1985,10 +1990,386 @@ SCREENS.dialogues=function(){
 };
 {var dlgGoBase=go;go=function(v,arg){if(v!=='dlg')dlgStop();if(v!=='dlg'&&CUR[0]==='dlg')DQ=null;return dlgGoBase(v,arg)}}
 
+/* ======================= v2 phase 5: MY MISTAKES, FIX IT LESSONS, AI PRACTICE ======================= */
+/* Ported from the Business English Trainer (error journal, Fix My Errors, AI drill mode), rebuilt for spoken Dutch at A2.
+   1. My mistakes: the local error journal (pm2.errs, plus pm2.dlgerr rows kept while no sync or key was set), grouped by code. Works offline.
+   2. Fix it: one AI lesson per code (rule card + 10 to 12 drills), cached in pm2.fx and synced as rows fx|<code>.
+      Regenerated when 5 or more new mistakes of that code arrived since the lesson was written.
+   3. AI practice: 6 short written tasks for a situation (cached per scene per day in pm2.drill), each answer checked by AI.
+      Errors go to the journal with source 'drill'. Every call is counted in pm2.usage by its kind. */
+K2.fx='pm2.fx';K2.drill='pm2.drill';K2.mistF='pm2.mistf';
+var FX_REGEN=5;
+var FX_RU={DEHET:'de / het и окончание -e',WORDORD:'Порядок слов',VOCAB:'Выбор слова',PREP:'Предлоги',PRON:'Местоимения',OTHER:'Другое'};
+var FX_SRC=[['all','All'],['dialogue','Dialogue'],['speak','Speak'],['dialogues','Dialogues'],['drill','AI practice']];
+var FXS=store.get(K2.fx,{});
+function fxSave(){store.set(K2.fx,FXS)}
+function fxCode(c){var s=String(c||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(!s)return 'OTHER';
+  return LV_ALLCODES.filter(function(x){return x.toLowerCase().replace(/[^a-z0-9]/g,'')===s})[0]||'OTHER'}
+function fxName(c){return c==='OTHER'?'Other':lvCodeName(c)}
+function fxRuleRu(c){return (DECK.gram[c]&&DECK.gram[c].ru)||FX_RU[c]||''}
+/* every mistake on this device, newest first, one shape: {key,date,source,scene,original,corrected,code,why_ru} */
+function fxErrors(){
+  var seen={},out=[];
+  errAll().concat(store.get(K2.dlgErr,[])).forEach(function(r){if(!r||!r.original||!r.corrected)return;
+    var key=r.key||hashStr([r.date,r.source,r.scene,r.original,r.corrected].join('|'));if(seen[key])return;seen[key]=1;
+    out.push({key:key,date:r.date||'',source:r.source||'',scene:r.scene||'',original:String(r.original),corrected:String(r.corrected),code:fxCode(r.rule||r.code),why_ru:r.why_ru||r.rule_ru||''})});
+  return out.map(function(r,i){r._i=i;return r}).sort(function(a,b){return (b.date>a.date?1:b.date<a.date?-1:0)||(b._i-a._i)});
+}
+function fxGroups(src){
+  var by={};fxErrors().forEach(function(r){if(src&&src!=='all'&&r.source!==src)return;(by[r.code]=by[r.code]||[]).push(r)});
+  return Object.keys(by).map(function(c){return {code:c,rows:by[c],n:by[c].length,last:by[c][0].date}}).sort(function(a,b){return (b.n-a.n)||(b.last>a.last?1:-1)});
+}
+function fxCount(code){return fxErrors().filter(function(r){return r.code===code}).length}
+function fxNewSince(code){var e=FXS[code];return e?Math.max(0,fxCount(code)-(e.n||0)):0}
+function fxSrcName(s){var x=FX_SRC.filter(function(p){return p[0]===s})[0];return x?x[1]:(s||'Other')}
+/* sync rows fx|<code>: last write wins by u */
+function fxSyncItems(prev,full){return Object.keys(FXS).filter(function(c){return full||(FXS[c].u||0)>prev}).map(function(c){return {k:'fx|'+c,j:JSON.stringify(FXS[c]),u:FXS[c].u||1}})}
+function fxSyncIn(code,v,u){if(!v||typeof v!=='object'||!v.L)return false;var e=FXS[code];if(e&&(e.u||0)>=u)return false;v.u=u;FXS[code]=v;fxSave();return true}
+function fxHomeTile(){
+  var g=fxGroups('all'),n=g.reduce(function(a,x){return a+x.n},0);
+  return '<div class="eyebrow">Fix my errors</div><div class="tiles">'+
+    '<button class="tile" data-go="mist" id="p-myerr">'+(n?'<span class="badge">'+n+'</span>':'')+'<h3>My mistakes</h3><p>'+(n?g.length+' rule'+(g.length===1?'':'s')+' · Fix it lessons from your own errors':'Collected from Dialogue, Speak and Dialogues')+'</p></button>'+
+    '<button class="tile" data-go="drill" id="p-drill"><h3>AI practice</h3><p>'+(aiKeysOk()?'6 short tasks for a situation, checked by AI':'Needs AI: connect sync or add a Gemini key')+'</p></button></div>';
+}
+
+/* ---- My mistakes ---- */
+function fxErrRow(r){return '<div class="it"><div><div class="lv-err"><s>'+esc(r.original)+'</s> → <b>'+esc(r.corrected)+'</b></div><div class="e"><span class="tag">'+esc(fxSrcName(r.source))+'</span> '+esc(r.date)+(r.scene&&SC[r.scene]?' · '+esc(SC[r.scene].nl):'')+(r.why_ru?'<br>'+esc(r.why_ru):'')+'</div></div>'+sayBtn(r.corrected)+'</div>'}
+function fxLessonBtn(code){
+  var e=FXS[code],nw=fxNewSince(code),ok=aiKeysOk();
+  if(e&&nw<FX_REGEN)return '<button class="btn red" data-fx="'+esc(code)+'">'+(e.p?'Repeat lesson':'Open lesson')+'</button>';
+  if(e)return ok?'<button class="btn red" data-fx="'+esc(code)+'">New lesson · '+nw+' new mistakes</button>':'<button class="btn red" data-fx="'+esc(code)+'">Open lesson</button>';
+  return '<button class="btn red" data-fx="'+esc(code)+'"'+(ok?'':' disabled')+'>Fix it: lesson</button>';
+}
+SCREENS.mist=function(code){
+  var src=store.get(K2.mistF,'all'),all=fxErrors();$('title').textContent='My mistakes';
+  if(code){
+    var rows=all.filter(function(r){return r.code===code&&(src==='all'||r.source===src)}),e=FXS[code],g=DECK.gram[code],more=CUR[2]==='all';
+    if(!rows.length)rows=all.filter(function(r){return r.code===code});
+    app.innerHTML='<div class="eyebrow">My mistakes</div><h2>'+esc(fxName(code))+'</h2><p class="muted small">'+rows.length+' mistake'+(rows.length===1?'':'s')+(src!=='all'?' in '+esc(fxSrcName(src)):'')+(e&&e.p?' · practised '+esc(e.p.date)+', '+e.p.score+'%':'')+'</p>'+
+      (fxRuleRu(code)?'<div class="note"><b>Rule</b>'+esc(fxRuleRu(code))+(g&&g.ex?'<br><i>'+esc(g.ex)+'</i> '+sayBtn(g.ex.split('→')[0].trim()):'')+'</div>':'')+
+      '<div class="row">'+fxLessonBtn(code)+'</div>'+
+      (aiKeysOk()?'':'<p class="small muted">'+(e?'The saved lesson works offline; the translation drills are checked by you then.':'Lessons need AI: connect sync or add a Gemini key in <a href="#" data-go="settings">Settings</a>.')+'</p>')+
+      (e&&fxNewSince(code)>=FX_REGEN&&aiKeysOk()?'<p class="small muted">'+fxNewSince(code)+' new mistakes since the lesson was written, so a fresh one is made from them. <a href="#" id="fx-old">Open the saved one</a></p>':'')+
+      '<div class="eyebrow">Recent examples</div><div class="list">'+rows.slice(0,more?rows.length:10).map(fxErrRow).join('')+'</div>'+
+      (rows.length>10&&!more?'<div class="row"><button class="btn ghost sm" id="fx-more">Show all '+rows.length+'</button></div>':'')+
+      '<div class="row"><button class="btn ghost" data-go="mist">All rules</button></div>';
+    var m=$('fx-more');if(m)m.onclick=function(){CUR[2]='all';SCREENS.mist(code)};
+    var o=$('fx-old');if(o)o.onclick=function(ev){ev.preventDefault();fxOpen(code,{cached:true})};
+  }else{
+    var gs=fxGroups(src),tot=gs.reduce(function(a,x){return a+x.n},0),max=Math.max.apply(null,[1].concat(gs.map(function(x){return x.n})));
+    var cnt={};all.forEach(function(r){cnt[r.source]=(cnt[r.source]||0)+1});
+    app.innerHTML='<div class="eyebrow">Fix my errors</div><h2>My mistakes</h2><p class="muted small">Your own mistakes from Dialogue, Speak &amp; Record, Dialogues and AI practice, grouped by rule. Tap a rule for examples and a Fix it lesson.</p>'+
+      '<div class="chips" id="fx-src">'+FX_SRC.map(function(s){var n=s[0]==='all'?all.length:(cnt[s[0]]||0);return '<button class="chip'+(src===s[0]?' on':'')+'" data-src="'+s[0]+'">'+s[1]+' <span class="muted">'+n+'</span></button>'}).join('')+'</div>'+
+      (!all.length?'<div class="empty">No mistakes yet.<br><span class="small">They are collected after a Dialogue call, a Speak &amp; Record analysis, wrong gaps in Dialogues and AI practice. Then each rule gets its own Fix it lesson.</span></div><div class="row"><button class="btn" data-go="drill">Try AI practice</button><button class="btn ghost" data-go="dialogues">Dialogues</button></div>'
+      :!gs.length?'<div class="empty">No mistakes from this source yet.</div>'
+      :'<p class="small muted">'+tot+' mistake'+(tot===1?'':'s')+' in '+gs.length+' rule'+(gs.length===1?'':'s')+'.</p><div class="list">'+gs.map(function(x){var e=FXS[x.code],nw=fxNewSince(x.code);
+        return '<div class="it" style="cursor:pointer" data-code="'+esc(x.code)+'"><div><div class="w">'+esc(fxName(x.code))+' <span class="muted" style="font-family:var(--sans);font-size:.85rem">'+x.n+'</span></div><div class="e">'+esc(x.rows[0].original)+' → '+esc(x.rows[0].corrected)+'</div><div class="e">last '+esc(x.last)+(e&&e.p?' · practised '+esc(e.p.date)+', '+e.p.score+'%':e?' · lesson ready':'')+(e&&nw>=FX_REGEN?' · '+nw+' new':'')+'</div><div class="bar" style="height:3px;background:var(--line);margin-top:6px;border-radius:2px;overflow:hidden"><i style="display:block;height:100%;width:'+(100*x.n/max)+'%;background:var(--primary)"></i></div></div><span class="muted">›</span></div>'}).join('')+'</div>')+
+      (all.length?'<p class="small muted" style="margin-top:12px">'+errLine()+'</p>':'');
+    app.querySelectorAll('[data-src]').forEach(function(b){b.onclick=function(){store.set(K2.mistF,b.dataset.src);SCREENS.mist()}});
+    app.querySelectorAll('[data-code]').forEach(function(b){b.onclick=function(){go('mist',b.dataset.code)}});
+  }
+  app.querySelectorAll('[data-fx]').forEach(function(b){b.onclick=function(){fxOpen(b.dataset.fx)}});
+};
+
+/* ---- Fix it lesson: generation ---- */
+var FX=null;   // {code, e (cache entry), phase:'gen'|'fail'|'rule'|'drill'|'end', i, res:[], D (current drill state), msg}
+function fxPrompt(code,rows){
+  var g=DECK.gram[code];
+  return {sys:'You are a Dutch grammar coach for an adult Russian speaker (also speaks Ukrainian) who lives in the Netherlands near Amsterdam with a family and a young child. Level A2, early B1. '+
+'Everyday life only: neighbours, shops, café, train and tram, the child at home and at school, the doctor, colleagues at the coffee machine, birthday parties. '+
+'From the learner\'s real mistakes below (category '+code+': '+fxName(code)+(fxRuleRu(code)?', '+fxRuleRu(code):'')+'), find the ONE rule behind most of them and teach it clearly. '+
+'Explanations in Russian, examples in Dutch, no linguistics jargon. Return ONLY JSON:\n'+
+'{"title":"short name of the rule in Russian, max 7 words",\n'+
+'"rule_ru":"clear, detailed explanation in Russian for A2: what the rule is, how Dutch differs from Russian here (RU vs NL contrast), when it applies, 5 to 9 short sentences; line breaks with \\n",\n'+
+'"examples":[{"nl":"Dutch example, everyday, 4 to 10 words","ru":"Russian translation"}],\n'+
+'"your_errors":[{"original":"the learner\'s wrong text, as given","corrected":"corrected Dutch","why_ru":"why, in Russian, one sentence"}],\n'+
+'"pattern_tip_ru":"one memorable pattern or trick in Russian, with a Dutch formula if useful",\n'+
+'"drills":[...]}\n'+
+'RULES\n'+
+'- examples: 3 to 5, each one shows the rule.\n'+
+'- your_errors: 3 to 5 of the learner\'s mistakes below that follow this rule, copied from the list (original exactly as given).\n'+
+'- drills: 11 items, mixed types in this order: choose, reorder, fill, choose, reorder, transform, fill, reorder, translate, choose, transform, translate (use the same mix if you write 10 or 12). '+
+'Short everyday Dutch sentences of 4 to 10 words with common A2 words; the only difficulty is the rule. Vary the situations. Never reuse the learner\'s own sentences.\n'+
+'- choose: {"type":"choose","q_ru":"short instruction or situation in Russian","q":"Dutch sentence with ___ where the options go, or empty","options":["a","b","c"],"answer":0,"why_ru":"..."}; exactly 3 options, exactly one is correct, the others break the rule the way Russian speakers do.\n'+
+'- reorder: {"type":"reorder","ru":"Russian meaning","answer":"one Dutch sentence of 4 to 9 words","alts":["other correct word orders of the same words, if any"],"why_ru":"..."}; the learner builds it from the shuffled words, so it trains word order (V2, verb at the end in a bijzin, separable verbs, modal + infinitive).\n'+
+'- fill: {"type":"fill","q":"Dutch sentence with ___ for 1 or 2 missing words","ru":"Russian translation","answers":["accepted fill","other accepted fill"],"why_ru":"..."}\n'+
+'- transform: {"type":"transform","instr_ru":"what to change, in Russian (for example: поставьте в perfectum; начните с Morgen; соедините через omdat)","q":"Dutch sentence or two short sentences","answers":["the full new sentence","another correct version"],"why_ru":"..."}\n'+
+'- translate: {"type":"translate","ru":"short everyday Russian sentence, 4 to 9 words","answers":["natural Dutch translation","another natural version"],"why_ru":"..."}\n'+
+'why_ru: one short sentence in Russian that explains the right answer with the rule.',
+  user:'The learner\'s mistakes (newest first):\n'+rows.map(function(r){return '- wrong: '+r.original+' | fix: '+r.corrected+(r.why_ru?' | note: '+r.why_ru:'')}).join('\n')};
+}
+function fxStr(x){return typeof x==='string'?x.trim():''}
+function fxClean(L){
+  if(!L||typeof L!=='object')return null;
+  var arr=function(a){return Array.isArray(a)?a:[]},strs=function(a){return arr(a).map(fxStr).filter(Boolean)};
+  var out={title:fxStr(L.title)||'Правило',rule_ru:fxStr(L.rule_ru),pattern_tip_ru:fxStr(L.pattern_tip_ru),
+    examples:arr(L.examples).filter(function(x){return x&&fxStr(x.nl)}).slice(0,6).map(function(x){return {nl:fxStr(x.nl),ru:fxStr(x.ru)}}),
+    your_errors:arr(L.your_errors).filter(function(x){return x&&fxStr(x.original)&&fxStr(x.corrected)}).slice(0,6).map(function(x){return {original:fxStr(x.original),corrected:fxStr(x.corrected),why_ru:fxStr(x.why_ru)}}),drills:[]};
+  arr(L.drills).forEach(function(d){if(!d||typeof d!=='object')return;var t=fxStr(d.type).toLowerCase(),o={type:t,why_ru:fxStr(d.why_ru)};
+    if(t==='choose'){var op=strs(d.options),a=+d.answer;if(op.length<2||op.length>4||!(a>=0&&a<op.length))return;o.q_ru=fxStr(d.q_ru);o.q=fxStr(d.q).replace(/_{2,}/g,'___');o.options=op;o.answer=a;if(!o.q_ru&&!o.q)return}
+    else if(t==='reorder'){o.ru=fxStr(d.ru);o.answer=fxStr(d.answer);o.alts=strs(d.alts);var n=o.answer.split(/\s+/).length;if(!o.answer||n<3||n>14)return}
+    else if(t==='fill'){o.q=fxStr(d.q).replace(/_{2,}/g,'___');o.ru=fxStr(d.ru);o.answers=strs(d.answers);if(o.q.indexOf('___')<0||!o.answers.length)return}
+    else if(t==='transform'){o.instr_ru=fxStr(d.instr_ru);o.q=fxStr(d.q);o.answers=strs(d.answers);if(!o.q||!o.answers.length)return}
+    else if(t==='translate'){o.ru=fxStr(d.ru);o.answers=strs(d.answers);if(!o.ru||!o.answers.length)return}
+    else return;
+    out.drills.push(o)});
+  out.drills=out.drills.slice(0,12);
+  return out.rule_ru&&out.drills.length>=6?out:null;
+}
+async function fxGenerate(code){
+  var rows=fxErrors().filter(function(r){return r.code===code}),seen={},pick=[];
+  rows.forEach(function(r){var k=squash(r.original);if(seen[k]||pick.length>=12)return;seen[k]=1;pick.push(r)});
+  var P=fxPrompt(code,pick),last=null;
+  for(var k=0;k<2;k++){
+    var r=await gem('',P.sys,P.user,{kind:'fixLesson',temp:k?0.7:0.5,max:8192,think:'low'}),L=fxClean(r);
+    if(L){FXS[code]={u:Date.now(),at:today(),n:rows.length,model:r._model||'',usd:r._usd||0,L:L,p:FXS[code]&&FXS[code].p||null};fxSave();queueSync();return FXS[code]}
+    last=r;
+  }
+  throw new Error('The lesson came back incomplete. Try again.');
+}
+/* opens the lesson of a code: the cached one while fewer than 5 new mistakes arrived, else a fresh one (when AI is available) */
+async function fxOpen(code,o){
+  o=o||{};var e=FXS[code],stale=!e||fxNewSince(code)>=FX_REGEN||o.force;
+  if(e&&(!stale||o.cached||!aiKeysOk())){FX={code:code,e:e,phase:'rule'};if(stale&&!o.cached&&!aiKeysOk())toast('Saved lesson. A new one needs AI.');return go('fix',code)}
+  if(!aiKeysOk())return toast('Lessons need AI: connect sync or add a Gemini key');
+  FX={code:code,e:null,phase:'gen'};go('fix',code);
+  var gone=function(){if(FX&&FX.code===code&&FX.phase==='gen'&&CUR[0]!=='fix')FX=null;return !FX||FX.code!==code||CUR[0]!=='fix'};
+  try{var ne=await fxGenerate(code);if(gone())return;FX={code:code,e:ne,phase:'rule',fresh:true};fxRender()}
+  catch(err){if(gone())return;FX.phase='fail';FX.msg=String(err.message||err);if(e)FX.e=e;fxRender()}
+}
+
+/* ---- Fix it lesson: screens ---- */
+SCREENS.fix=function(code){if(!FX||FX.code!==code){var e=FXS[code];if(!e)return go('mist',code);FX={code:code,e:e,phase:'rule'}}fxRender()};
+function fxRender(){
+  if(CUR[0]!=='fix'||!FX)return;var code=FX.code;$('title').textContent='Fix it';$('b-back').style.visibility='visible';
+  if(FX.phase==='gen'){setProg(5);app.innerHTML='<div class="eyebrow">Fix it · '+esc(fxName(code))+'</div><h2>Writing your lesson…</h2><p class="muted">From your '+fxCount(code)+' mistake'+(fxCount(code)===1?'':'s')+' with this rule: an explanation in Russian and 10 to 12 short drills. About 10 to 30 seconds.</p><div class="timer"><i style="width:60%"></i></div>';return}
+  if(FX.phase==='fail'){app.innerHTML='<div class="eyebrow">Fix it · '+esc(fxName(code))+'</div><h2>No lesson this time</h2><div class="warnbox">'+esc(FX.msg||'')+'</div><div class="row"><button class="btn" id="fx-retry">Try again</button>'+(FX.e?'<button class="btn ghost" id="fx-cached">Open the saved lesson</button>':'')+'</div><div class="row"><button class="btn ghost" data-go="mist" data-arg="'+esc(code)+'">Back</button></div>';
+    $('fx-retry').onclick=function(){fxOpen(code,{force:true})};if($('fx-cached'))$('fx-cached').onclick=function(){FX={code:code,e:FX.e,phase:'rule'};fxRender()};return}
+  var L=FX.e.L;
+  if(FX.phase==='rule'){setProg(0);
+    app.innerHTML='<div class="eyebrow">Fix it · '+esc(fxName(code))+'</div><h2>'+esc(L.title)+'</h2>'+
+      '<p class="small muted">Lesson from '+FX.e.n+' mistake'+(FX.e.n===1?'':'s')+' · '+esc(FX.e.at||'')+(FX.e.p?' · last practised '+esc(FX.e.p.date)+', '+FX.e.p.score+'%':'')+'</p>'+
+      '<div class="card fx-rule">'+L.rule_ru.split(/\n+/).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>'+
+      (L.examples.length?'<div class="eyebrow">Examples</div><div class="list">'+L.examples.map(function(x){return '<div class="it"><div><div class="w">'+esc(x.nl)+'</div><div class="e">'+esc(x.ru)+'</div></div>'+sayBtn(x.nl)+'</div>'}).join('')+'</div>':'')+
+      (L.your_errors.length?'<div class="eyebrow">Your mistakes</div><div class="list">'+L.your_errors.map(function(x){return '<div class="it"><div><div class="lv-err"><s>'+esc(x.original)+'</s> → <b>'+esc(x.corrected)+'</b></div><div class="e">'+esc(x.why_ru)+'</div></div>'+sayBtn(x.corrected)+'</div>'}).join('')+'</div>':'')+
+      (L.pattern_tip_ru?'<div class="note"><b>Pattern</b>'+esc(L.pattern_tip_ru)+'</div>':'')+
+      '<button class="btn red block" id="fx-go" style="margin-top:16px">Start drills · '+L.drills.length+'</button>'+
+      '<div class="row"><button class="btn ghost" data-go="mist" data-arg="'+esc(code)+'">Back</button>'+(aiKeysOk()?'<button class="btn ghost" id="fx-new">New lesson</button>':'')+'</div>';
+    $('fx-go').onclick=function(){FX.phase='drill';FX.i=0;FX.res=[];FX.D=null;FX.order=L.drills.map(function(_,i){return i});fxRender()};
+    if($('fx-new'))$('fx-new').onclick=function(){var b=this;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again: new lesson (paid call)';return}fxOpen(code,{force:true})};
+    return}
+  if(FX.phase==='drill')return fxDrill();
+  if(FX.phase==='end')return fxEnd();
+}
+function fxTokens(s){var t=s.split(/\s+/).map(function(w){return w.replace(/^[«"“(]+|[.,!?;:»"”)]+$/g,'')}).filter(Boolean);
+  if(t.length&&/^\p{Lu}\p{Ll}/u.test(t[0])&&!DNAMES.test(t[0]))t[0]=t[0].charAt(0).toLowerCase()+t[0].slice(1);return t}
+function fxMatch(v,list,typo){var a=squash(v);if(!a)return 0;var best=0;list.forEach(function(x){var t=squash(x);if(a===t)best=2;else if(typo&&best<1&&t.length>=6&&lev(a,t)<=1)best=1});return best}
+function fxDrill(){
+  var L=FX.e.L,N=FX.order.length,d=L.drills[FX.order[FX.i]],D=FX.D;
+  if(!D||D.k!==FX.i){D=FX.D={k:FX.i,done:null,busy:false,val:''};if(d.type==='reorder'){var tk=fxTokens(d.answer);D.pool=shuffle(tk.map(function(t,i){return {t:t,i:i}}));if(tk.length>1&&D.pool.every(function(x,k){return x.i===k}))D.pool.reverse();D.picked=[]}
+    if(d.type==='choose')D.ord=shuffle(d.options.map(function(_,i){return i}))}
+  setProg(100*FX.i/N);
+  var lab={choose:'Choose',reorder:'Build the sentence',fill:'Fill the gap',transform:'Transform',translate:'Translate'}[d.type],h='<div class="eyebrow">'+lab+' · '+(FX.i+1)+' of '+N+'</div><div class="card">';
+  if(d.type==='choose'){h+=(d.q_ru?'<div class="cue">'+esc(d.q_ru)+'</div>':'')+(d.q?'<div class="nl" style="font-size:1.3rem;margin-top:10px">'+esc(d.q)+'</div>':'')+
+    '<div class="opts">'+D.ord.map(function(i){var c=D.done?(i===d.answer?' ok':i===D.sel?' bad':''):'';return '<button class="opt'+c+'" style="font-family:var(--serif)" data-ch="'+i+'"'+(D.done?' disabled':'')+'>'+esc(d.options[i])+'</button>'}).join('')+'</div>'}
+  else if(d.type==='reorder'){h+='<div class="cue">'+esc(d.ru)+'</div><div class="zone">'+(D.picked.length?D.picked.map(function(x){return '<button class="tk" data-p="'+x.i+'"'+(D.done?' disabled':'')+'>'+esc(x.t)+'</button>'}).join(''):'<span class="muted small" style="margin:auto">Tap the words in order</span>')+'</div>'+
+    (D.done?'':'<div class="pool">'+D.pool.map(function(x){return '<button class="tk" data-q="'+x.i+'">'+esc(x.t)+'</button>'}).join('')+'</div>')}
+  else if(d.type==='fill'){var p=d.q.split('___');h+='<div class="nl" style="font-size:1.3rem">'+esc(p[0])+'<span class="dgap'+(D.done?D.done.ok?' ok':' bad':'')+'">'+(D.done?esc(D.done.ok?D.val:D.val||'…'):'___')+'</span>'+esc(p.slice(1).join('___'))+'</div>'+(d.ru?'<div class="ru">'+esc(d.ru)+'</div>':'')}
+  else if(d.type==='transform'){h+='<div class="cue">'+esc(d.instr_ru||'Измените предложение')+'</div><div class="nl" style="font-size:1.3rem;margin-top:10px">'+esc(d.q)+' '+sayBtn(d.q)+'</div>'}
+  else if(d.type==='translate'){h+='<div class="cue">Переведите на нидерландский:</div><div class="nl" style="font-size:1.3rem;margin-top:8px">'+esc(d.ru)+'</div>'}
+  if(!D.done&&(d.type==='fill'||d.type==='transform'||d.type==='translate'))h+='<input type="text" id="fx-in" lang="nl" autocomplete="off" autocapitalize="'+(d.type==='fill'?'off':'sentences')+'" spellcheck="false" placeholder="'+(d.type==='fill'?'Missing words':'Your Dutch sentence')+'" value="'+esc(D.val)+'"'+(D.busy?' disabled':'')+'>';
+  if(D.done){var ref=d.type==='choose'?d.options[d.answer]:d.type==='reorder'?d.answer:d.type==='fill'?d.q.replace('___',d.answers[0]):d.answers[0];
+    h+='<div class="note"><b>'+(D.done.ok?(D.done.near?'Correct, small typo':'Correct'):D.done.self?'Model answer':'Not quite')+'</b>'+
+      (D.done.corrected&&!D.done.ok&&squash(D.done.corrected)!==squash(ref)?'<div class="lv-err">Your sentence, fixed: <b>'+esc(D.done.corrected)+'</b></div>':'')+
+      '<span class="nl" style="font-size:1.1rem">'+esc(ref)+'</span> '+sayBtn(ref)+
+      (D.done.note?'<div class="small" style="margin-top:6px">'+esc(D.done.note)+'</div>':'')+(d.why_ru?'<div class="small muted" style="margin-top:6px">'+esc(d.why_ru)+'</div>':'')+'</div>';
+    if(D.done.self)h+='<p class="small muted">AI is not reachable, so compare yourself:</p><div class="row"><button class="btn ghost" id="fx-sw">I had it wrong</button><button class="btn" id="fx-sr">I had it right</button></div>';
+    else h+='<div class="row"><button class="btn" id="fx-next">'+(FX.i>=N-1?'Finish':'Continue')+'</button></div>'}
+  else if(d.type!=='choose')h+='<div class="row">'+(d.type==='reorder'?'<button class="btn ghost" id="fx-clr">Reset</button>':'<button class="btn ghost" id="fx-skip">Show answer</button>')+'<button class="btn" id="fx-chk"'+(D.busy||(d.type==='reorder'&&D.pool.length)?' disabled':'')+'>'+(D.busy?'Checking…':'Check')+'</button></div>';
+  h+='</div><p class="small muted" style="margin-top:10px">'+FX.res.filter(Boolean).length+' correct so far</p>';
+  app.innerHTML=h;fxBindDrill(d);
+}
+function fxBindDrill(d){
+  var D=FX.D,inp=$('fx-in');
+  if(inp){inp.oninput=function(){D.val=inp.value};inp.onkeydown=function(e){if(e.key==='Enter'&&inp.value.trim())fxCheck(d)};if(!('ontouchstart' in window))setTimeout(function(){inp.focus()},60)}
+  app.querySelectorAll('[data-ch]').forEach(function(b){b.onclick=function(){if(D.done)return;D.sel=+b.dataset.ch;fxDone(d,{ok:D.sel===d.answer})}});
+  app.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var k=D.pool.findIndex(function(x){return x.i==b.dataset.q});D.picked.push(D.pool.splice(k,1)[0]);fxDrill()}});
+  app.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){if(D.done)return;var k=D.picked.findIndex(function(x){return x.i==b.dataset.p});D.pool.push(D.picked.splice(k,1)[0]);fxDrill()}});
+  var el;
+  if((el=$('fx-clr')))el.onclick=function(){D.pool=D.pool.concat(D.picked);D.picked=[];fxDrill()};
+  if((el=$('fx-chk')))el.onclick=function(){fxCheck(d)};
+  if((el=$('fx-skip')))el.onclick=function(){fxDone(d,{ok:false})};
+  if((el=$('fx-next')))el.onclick=function(){if(FX.i>=FX.order.length-1){FX.phase='end';fxRender()}else{FX.i++;fxDrill()}window.scrollTo(0,0)};
+  if((el=$('fx-sr')))el.onclick=function(){D.done.self=false;D.done.ok=true;FX.res[FX.i]=true;beep(true);fxDrill()};
+  if((el=$('fx-sw')))el.onclick=function(){D.done.self=false;fxDrill()};
+}
+function fxDone(d,r){var D=FX.D;D.done=r;FX.res[FX.i]=!!r.ok;if(!r.self)beep(!!r.ok);
+  var ref=d.type==='choose'?d.options[d.answer]:d.type==='reorder'?d.answer:d.type==='fill'?d.q.replace('___',d.answers[0]):d.answers[0];
+  if(r.ok&&d.type==='translate')addXP(2);
+  fxDrill();if(cfg.autoSpeak)speak(ref)}
+/* checking: local and tolerant for choose / reorder / fill (and transform when it matches); AI for translate and for other transform answers */
+async function fxCheck(d){
+  var D=FX.D;if(D.done||D.busy)return;
+  if(d.type==='reorder'){var got=D.picked.map(function(x){return x.t}).join(' '),ok=[d.answer].concat(d.alts||[]).some(function(a){return norm(a)===norm(got)});
+    if(!ok&&!D.tried){D.tried=1;toast('Not yet: check where the verb goes');beep(false);D.pool=D.pool.concat(D.picked);D.picked=[];return fxDrill()}
+    return fxDone(d,{ok:ok,note:ok?'':'Ваш порядок: '+got})}
+  var v=($('fx-in')||{}).value||D.val;D.val=v=String(v).trim();if(!v)return;
+  if(d.type==='fill'){var m=fxMatch(v,d.answers,true);return fxDone(d,{ok:m>0,near:m===1})}
+  var lm=fxMatch(v,d.answers,true);
+  if(lm)return fxDone(d,{ok:true,near:lm===1});
+  if(!aiKeysOk()||!navigator.onLine)return fxDone(d,{ok:false,self:true});
+  D.busy=true;fxDrill();
+  try{
+    var r=await gem('','You judge one answer in a Dutch grammar drill for a Russian-speaking A2 learner. Return ONLY JSON.',
+      'Rule being trained: '+FX.e.L.title+' ('+fxName(FX.code)+').\nTask ('+d.type+'): '+(d.type==='translate'?'translate into Dutch: «'+d.ru+'»':(d.instr_ru||'transform')+': '+d.q)+
+      '\nReference answer(s): '+d.answers.join(' | ')+'\nLearner\'s answer: "'+v+'"\n'+
+      'ok = true if the answer is correct, natural Dutch, keeps the meaning and applies the rule correctly. Ignore punctuation, capitals and small wording differences; one small typo that has nothing to do with the rule is fine.\n'+
+      'Return {"ok":true,"corrected":"the learner\'s answer with only the errors fixed (the same text if ok)","note_ru":"one short sentence in Russian; if wrong, name the problem"}',
+      {kind:'fixCheck',temp:0.1,max:600,think:'low'});
+    if(!FX||FX.D!==D)return;D.busy=false;fxDone(d,{ok:r.ok===true,corrected:fxStr(r.corrected),note:fxStr(r.note_ru)});
+  }catch(e){if(!FX||FX.D!==D)return;D.busy=false;fxDone(d,{ok:false,self:true,note:'Проверка недоступна: '+String(e.message||e)})}
+}
+function fxEnd(){
+  var L=FX.e.L,N=FX.order.length,ok=FX.res.filter(Boolean).length,pct=Math.round(100*ok/Math.max(1,N)),code=FX.code;setProg(100);
+  if(!FX.saved){FX.saved=true;var e=FXS[code]||FX.e;e.p={date:today(),score:pct,n:N,best:Math.max(pct,(e.p&&e.p.best)||0),times:((e.p&&e.p.times)||0)+1};e.u=Date.now();FXS[code]=e;FX.e=e;fxSave();markDay();queueSync()}
+  var wrong=FX.order.map(function(k,i){return {d:L.drills[k],ok:FX.res[i]}}).filter(function(x){return !x.ok});
+  app.innerHTML='<div class="eyebrow">Fix it · '+esc(fxName(code))+'</div><h2>'+ok+' of '+N+' correct</h2><p class="muted">'+(pct>=80?'Отлично, правило закрепляется.':pct>=50?'Хорошо. Повторите ошибки ниже.':'Правило пока даётся трудно: прочитайте объяснение ещё раз и повторите.')+' Practised today: '+pct+'%.</p>'+
+    (wrong.length?'<div class="eyebrow">To look at again</div><div class="list">'+wrong.map(function(x){var d=x.d,ref=d.type==='choose'?d.options[d.answer]:d.type==='reorder'?d.answer:d.type==='fill'?d.q.replace('___',d.answers[0]):d.answers[0];
+      return '<div class="it"><div><div class="w">'+esc(ref)+'</div><div class="e">'+esc(d.why_ru||d.ru||'')+'</div></div>'+sayBtn(ref)+'</div>'}).join('')+'</div>':'')+
+    '<div class="row"><button class="btn ghost" id="fx-rule">Rule again</button><button class="btn" id="fx-again">Drills again</button></div>'+
+    '<div class="row"><button class="btn ghost" data-go="mist">My mistakes</button><button class="btn ghost" data-go="drill">AI practice</button></div><p class="small muted" style="margin-top:12px">Today: '+xpToday()+' / '+cfg.dailyGoal+' XP</p>';
+  $('fx-rule').onclick=function(){FX.phase='rule';FX.saved=false;fxRender();window.scrollTo(0,0)};
+  $('fx-again').onclick=function(){FX.phase='drill';FX.saved=false;FX.i=0;FX.res=[];FX.D=null;FX.order=shuffle(L.drills.map(function(_,i){return i}));fxRender()};
+}
+
+/* ---- AI practice: 6 tasks for a situation ---- */
+var DR=null;   // {phase:'setup'|'gen'|'task'|'end'|'fail', scene, tasks, i, res:[], cost, D, msg}
+var DR_TYPES={translate:'Translate',answer:'Answer the question',complete:'Complete the sentence'};
+function drCache(){var c=store.get(K2.drill,{}),t=today(),o={};Object.keys(c).forEach(function(k){if(k.split('|')[1]===t)o[k]=c[k]});return o}
+function drPrompt(scene){
+  var s=SC[scene]||{},role=LV_ROLES[scene]||{},ph=shuffle(ITEMS.filter(function(it){return it.scene===scene})).slice(0,8).map(function(it){return it.nl});
+  return {sys:'You write short Dutch practice tasks for an adult Russian speaker (also speaks Ukrainian) who lives near Amsterdam with a family and a young child. Level '+(cfg2.aiLevel||'A2')+', everyday spoken Dutch. Return ONLY JSON.',
+  user:'Situation: '+(s.en||scene)+' ('+(s.nl||'')+', '+(s.ru||'')+').'+(role.where?' Setting: '+role.where:'')+(role.goal?' Goal: '+role.goal:'')+'\n'+
+    (ph.length?'Useful phrases of this situation: '+ph.join(' | ')+'\n':'')+
+    'Write 6 tasks in this order: translate, answer, complete, translate, answer, complete. Each is one short sentence, 4 to 10 words, common words, natural spoken Dutch as people really say it in the Netherlands. Vary the moments of the situation.\n'+
+    '- translate: {"type":"translate","ru":"Russian sentence the learner would want to say here","ref":"natural Dutch translation"}\n'+
+    '- answer: {"type":"answer","q":"a question a Dutch person would ask the learner here, in Dutch","q_ru":"its Russian translation","ref":"a short natural model answer in Dutch"}\n'+
+    '- complete: {"type":"complete","start":"the beginning of a Dutch sentence, ending with …","ru":"what the whole sentence should say, in Russian","ref":"the full natural Dutch sentence"}\n'+
+    'Use at least one bijzin (omdat, als, dat) and one perfect tense over the 6 tasks.\nReturn {"tasks":[...]}'};
+}
+function drClean(r){var t=(r&&Array.isArray(r.tasks)?r.tasks:[]).map(function(x){if(!x)return null;var o={type:fxStr(x.type).toLowerCase(),ref:fxStr(x.ref),ru:fxStr(x.ru),q:fxStr(x.q),q_ru:fxStr(x.q_ru),start:fxStr(x.start)};
+    if(!o.ref||!DR_TYPES[o.type])return null;if(o.type==='translate'&&!o.ru)return null;if(o.type==='answer'&&!o.q)return null;if(o.type==='complete'&&!o.start)return null;return o}).filter(Boolean).slice(0,6);
+  return t.length>=4?t:null}
+async function drStart(scene,force){
+  if(scene==='random'){var last=store.get('pm2.drillLast',''),pool=SCENES.map(function(s){return s.id}).filter(function(x){return x!=='mine'&&x!==last});scene=pool[Math.floor(Math.random()*pool.length)]}
+  store.set('pm2.drillLast',scene);
+  var key=scene+'|'+today(),c=drCache();
+  DR={phase:'gen',scene:scene,tasks:null,i:0,res:[],cost:0,D:null};
+  if(c[key]&&!force){DR.tasks=c[key].tasks;DR.phase='task';DR.cached=true;return drRender()}
+  if(!aiKeysOk()){DR.phase='setup';toast('AI practice needs AI: connect sync or add a Gemini key');return drRender()}
+  drRender();
+  var gone=function(){if(DR&&DR.scene===scene&&DR.phase==='gen'&&CUR[0]!=='drill')DR=null;return !DR||DR.scene!==scene||CUR[0]!=='drill'};
+  try{var P=drPrompt(scene),t=null;
+    for(var k=0;k<2&&!t;k++){var r=await gem('',P.sys,P.user,{kind:'drillGen',temp:k?0.9:0.7,max:3000,think:'low'});DR.cost+=r._usd||0;t=drClean(r)}
+    if(!t)throw new Error('The tasks came back incomplete. Try again.');
+    c[key]={tasks:t,at:Date.now()};store.set(K2.drill,c);
+    if(gone())return;
+    DR.tasks=t;DR.phase='task';drRender();
+  }catch(e){if(gone())return;DR.phase='fail';DR.msg=String(e.message||e);drRender()}
+}
+SCREENS.drill=function(){if(!DR)DR={phase:'setup'};drRender()};
+function drSpendLine(){var U=store.get(K2.usage,{});if(!U.mo||U.mo!==today().slice(0,7)||!U.n)return 'No AI spend on this device this month yet.';
+  var n=(U.n.drillCheck||0),c=(U.c.drillGen||0)+(U.c.drillCheck||0),f=(U.c.fixLesson||0)+(U.c.fixCheck||0);
+  return 'This month on this device: $'+(U.usd||0).toFixed(3)+' in total · AI practice $'+c.toFixed(4)+' ('+n+' answer'+(n===1?'':'s')+' checked) · Fix it lessons $'+f.toFixed(4)+'.'}
+function drRender(){
+  if(CUR[0]!=='drill'||!DR)return;$('title').textContent='AI practice';var ok=aiKeysOk(),sel=store.get('pm2.drillScene','random');
+  if(DR.phase==='setup'){setProg(0);var c=drCache();
+    app.innerHTML='<div class="eyebrow">AI practice</div><h2>Oefenen met AI</h2><p class="muted small">6 short tasks for one situation: translate from Russian, answer a Dutch question, complete a sentence. Type the answer or use the dictation key of your phone keyboard. Every answer is checked; mistakes go to My mistakes.</p>'+
+      '<div class="set" style="display:block"><label>Situation</label><div class="row" style="margin-top:8px"><select id="dr-src" class="lv-sel"><option value="random"'+(sel==='random'?' selected':'')+'>Random situation</option>'+SCENES.filter(function(s){return SC[s.id]&&s.id!=='mine'}).map(function(s){return '<option value="'+s.id+'"'+(sel===s.id?' selected':'')+'>'+esc(s.nl)+' · '+esc(s.ru)+(c[s.id+'|'+today()]?' · ready':'')+'</option>'}).join('')+'</select></div></div>'+
+      (ok?'':'<div class="warnbox">AI practice needs AI: connect sync or add a Gemini key in <a href="#" data-go="settings">Settings</a>. My mistakes and saved Fix it lessons work without it.</div>')+
+      '<button class="btn red block" id="dr-go" style="margin-top:14px"'+(ok||c[sel+'|'+today()]?'':' disabled')+'>Start</button>'+
+      '<p class="small muted" style="margin-top:12px">Tasks are made once per situation per day and kept on this device. '+drSpendLine()+'</p>';
+    $('dr-src').onchange=function(){store.set('pm2.drillScene',this.value);drRender()};
+    $('dr-go').onclick=function(){drStart($('dr-src').value)};return}
+  var s=SC[DR.scene]||{nl:DR.scene,ru:''};
+  if(DR.phase==='gen'){setProg(5);app.innerHTML='<div class="eyebrow">AI practice · '+esc(s.nl)+'</div><h2>Making 6 tasks…</h2><p class="muted">'+esc(s.ru)+'</p><div class="timer"><i style="width:60%"></i></div>';return}
+  if(DR.phase==='fail'){app.innerHTML='<div class="eyebrow">AI practice · '+esc(s.nl)+'</div><h2>No tasks this time</h2><div class="warnbox">'+esc(DR.msg||'')+'</div><div class="row"><button class="btn" id="dr-retry">Try again</button><button class="btn ghost" id="dr-back">Back</button></div>';
+    $('dr-retry').onclick=function(){drStart(DR.scene,true)};$('dr-back').onclick=function(){DR={phase:'setup'};drRender()};return}
+  if(DR.phase==='end')return drEnd();
+  drTask();
+}
+function drTask(){
+  var N=DR.tasks.length,t=DR.tasks[DR.i],D=DR.D,s=SC[DR.scene]||{nl:DR.scene};
+  if(!D||D.k!==DR.i){D=DR.D={k:DR.i,val:t.type==='complete'?t.start.replace(/\s*(…|\.\.\.)\s*$/,'')+' ':'',busy:false,r:null,ru:false};if(t.type==='answer'&&cfg.autoSpeak)setTimeout(function(){speak(t.q)},250)}
+  setProg(100*DR.i/N);
+  var h='<div class="eyebrow">'+esc(s.nl)+' · '+(DR.i+1)+' of '+N+'</div><div class="card"><div class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.05em">'+DR_TYPES[t.type]+'</div>';
+  if(t.type==='translate')h+='<div class="cue" style="margin-top:6px">'+esc(t.ru)+'</div>';
+  else if(t.type==='answer')h+='<div class="nl" style="font-size:1.3rem;margin-top:6px">'+esc(t.q)+' '+sayBtn(t.q)+'</div>'+(D.ru?'<div class="ru">'+esc(t.q_ru)+'</div>':(t.q_ru?'<button class="btn ghost sm" id="dr-ru" style="margin-top:8px">Show Russian</button>':''));
+  else h+='<div class="nl" style="font-size:1.3rem;margin-top:6px">'+esc(t.start)+'</div>'+(t.ru?'<div class="ru">'+esc(t.ru)+'</div>':'');
+  if(!D.r)h+='<textarea id="dr-in" class="fx-in" lang="nl" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="'+(t.type==='answer'?'Answer in Dutch':'Your Dutch sentence')+'"'+(D.busy?' disabled':'')+'>'+esc(D.val)+'</textarea>'+
+    '<div class="row"><button class="btn ghost" id="dr-skip"'+(D.busy?' disabled':'')+'>Don\'t know</button><button class="btn" id="dr-chk"'+(D.busy?' disabled':'')+'>'+(D.busy?'Checking…':'Check')+'</button></div>';
+  else{var r=D.r,tone=r.score>=2?['ok','Good']:r.score===1?['mid','Almost']:['bad','Not quite'];
+    h+='<div class="card lv-out '+tone[0]+'" style="padding:14px"><div class="row" style="margin-top:0;justify-content:space-between"><b>'+tone[1]+'</b><span class="tag">'+r.score+' / 2</span></div>'+
+      (D.val.trim()?'<div class="small muted" style="margin-top:6px">You: '+esc(D.val.trim())+'</div>':'')+
+      (r.corrected&&squash(r.corrected)!==squash(D.val)?'<div class="lv-err" style="margin-top:6px">Fixed: <b>'+esc(r.corrected)+'</b> '+sayBtn(r.corrected)+'</div>':'')+
+      (r.natural_alt?'<div style="margin-top:6px"><span class="small muted">Natural:</span> <span class="nl" style="font-size:1.05rem">'+esc(r.natural_alt)+'</span> '+sayBtn(r.natural_alt)+'</div>':'')+
+      (r.note_ru?'<p class="small" style="margin:6px 0 0">'+esc(r.note_ru)+'</p>':'')+
+      (r.error?'<p class="small muted" style="margin:6px 0 0"><span class="tag">'+esc(fxName(fxCode(r.error.code)))+'</span> '+esc(r.error.rule_ru||'')+' · saved to My mistakes</p>':'')+'</div>'+
+      '<div class="row"><button class="btn" id="dr-next">'+(DR.i>=N-1?'Finish':'Next task')+'</button></div>'}
+  h+='</div><p class="small muted" style="margin-top:10px">Session cost ≈ $'+DR.cost.toFixed(4)+(DR.cached&&!DR.cost?' · tasks from today\'s cache':'')+'</p>';
+  app.innerHTML=h;
+  var el,inp=$('dr-in');
+  if(inp){inp.oninput=function(){D.val=inp.value};inp.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();drCheck()}};if(!('ontouchstart' in window))setTimeout(function(){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)},60)}
+  if((el=$('dr-ru')))el.onclick=function(){D.ru=true;drTask()};
+  if((el=$('dr-chk')))el.onclick=drCheck;
+  if((el=$('dr-skip')))el.onclick=function(){D.r={score:0,corrected:'',natural_alt:t.ref,note_ru:'Модельный ответ выше. Попробуйте сказать его вслух.',error:null,skip:true};DR.res[DR.i]=D.r;beep(false);drTask();if(cfg.autoSpeak)speak(t.ref)};
+  if((el=$('dr-next')))el.onclick=function(){if(DR.i>=DR.tasks.length-1){DR.phase='end';drRender()}else{DR.i++;drTask()}window.scrollTo(0,0)};
+}
+async function drCheck(){
+  var D=DR.D,t=DR.tasks[DR.i],v=String(($('dr-in')||{}).value||D.val).trim();D.val=v;
+  if(!v||D.busy)return;if(t.type==='complete'&&squash(v)===squash(t.start))return toast('Finish the sentence first');
+  D.busy=true;drTask();
+  var task=t.type==='translate'?'translate into Dutch: «'+t.ru+'»':t.type==='answer'?'answer this Dutch question in Dutch: "'+t.q+'"':'complete this Dutch sentence: "'+t.start+'" (meaning: '+t.ru+')';
+  try{
+    var r=await gem('','You check one short written answer by a Dutch learner (Russian native, level '+(cfg2.aiLevel||'A2')+', everyday spoken Dutch). Return ONLY JSON.\n'+
+      '- score: 2 = correct and natural for the task (a small typo is fine), 1 = understandable but with an error or unnatural, 0 = wrong, off task or not Dutch.\n'+
+      '- For an answer task any sensible answer counts, it does not have to match the model answer.\n'+
+      '- corrected: the learner\'s answer with only the errors fixed (keep their words), or the same text if correct.\n'+
+      '- natural_alt: how a Dutch person would say it, short and simple.\n'+
+      '- note_ru: one short sentence in Russian, the main point; praise briefly if correct.\n'+
+      '- error: the single most important real error as {"original":"learner words","corrected":"fixed words","code":"CODE","rule_ru":"short rule in Russian"}, or null when there is none. '+
+      'code is exactly one of: '+LV_ALLCODES.join(', ')+'. Spelling-only slips are not errors.',
+      'Situation: '+((SC[DR.scene]||{}).en||DR.scene)+'\nTask: '+task+'\nModel answer: '+t.ref+'\nLearner\'s answer: "'+v+'"\n'+
+      'Return {"score":2,"corrected":"...","natural_alt":"...","note_ru":"...","error":null}',
+      {kind:'drillCheck',temp:0.1,max:800,think:'low'});
+    DR.cost+=r._usd||0;if(!DR||DR.D!==D)return;
+    var sc=Math.max(0,Math.min(2,Math.round(+r.score||0))),er=r.error&&typeof r.error==='object'&&fxStr(r.error.original)&&fxStr(r.error.corrected)?{original:fxStr(r.error.original),corrected:fxStr(r.error.corrected),code:fxCode(r.error.code),rule_ru:fxStr(r.error.rule_ru)}:null;
+    D.r={score:sc,corrected:fxStr(r.corrected),natural_alt:fxStr(r.natural_alt)||t.ref,note_ru:fxStr(r.note_ru),error:er};DR.res[DR.i]=D.r;
+    if(er&&!errLog([{date:today(),source:'drill',scene:DR.scene,original:er.original,corrected:er.corrected,rule:er.code,why_ru:er.rule_ru,level:cfg2.aiLevel}]))D.r.error=null;
+    if(sc)addXP(sc);else markDay();beep(sc>=2);
+  }catch(e){if(!DR||DR.D!==D)return;toast('Check failed: '+(e.message||e))}
+  D.busy=false;if(DR&&DR.D===D&&CUR[0]==='drill'&&DR.phase==='task'){drTask();if(D.r&&cfg.autoSpeak)speak(D.r.score>=2?D.val:(D.r.natural_alt||t.ref))}
+}
+function drEnd(){
+  var N=DR.tasks.length,pts=DR.res.reduce(function(a,r){return a+((r&&r.score)||0)},0),errs=DR.res.filter(function(r){return r&&r.error}).length,s=SC[DR.scene]||{nl:DR.scene};setProg(100);
+  app.innerHTML='<div class="eyebrow">AI practice · '+esc(s.nl)+'</div><h2>'+pts+' of '+N*2+' points</h2><p class="muted">'+errs+' mistake'+(errs===1?'':'s')+' saved to My mistakes · session cost ≈ $'+DR.cost.toFixed(4)+'</p>'+
+    '<div class="list">'+DR.tasks.map(function(t,i){var r=DR.res[i]||{score:0};return '<div class="it"><div><div class="e">'+esc(t.type==='translate'?t.ru:t.type==='answer'?t.q:t.start)+'</div><div class="w">'+esc(r.score>=2?r.corrected||t.ref:r.natural_alt||t.ref)+'</div></div><span class="tag">'+(r.score||0)+'/2</span>'+sayBtn(r.score>=2&&r.corrected?r.corrected:r.natural_alt||t.ref)+'</div>'}).join('')+'</div>'+
+    '<div class="row"><button class="btn ghost" id="dr-again">Same tasks again</button><button class="btn red" id="dr-new">New set</button></div>'+
+    '<div class="row"><button class="btn ghost" id="dr-other">Other situation</button><button class="btn ghost" data-go="mist">My mistakes</button></div>'+
+    '<p class="small muted" style="margin-top:12px">Today: '+xpToday()+' / '+cfg.dailyGoal+' XP · '+drSpendLine()+'</p>';
+  $('dr-again').onclick=function(){DR.i=0;DR.res=[];DR.D=null;DR.cost=0;DR.phase='task';drRender()};
+  $('dr-new').onclick=function(){drStart(DR.scene,true)};
+  $('dr-other').onclick=function(){DR={phase:'setup'};drRender()};
+}
+{var fxGoBase=go;go=function(v,arg){if(v!=='fix'&&CUR[0]==='fix'&&FX&&FX.phase!=='gen')FX=null;if(v!=='drill'&&CUR[0]==='drill'&&DR&&DR.phase!=='gen')DR=null;return fxGoBase(v,arg)}}
+{var fxBackBase=$('b-back').onclick;$('b-back').onclick=function(e){if(!S&&CUR[0]==='fix'&&FX)return go('mist',FX.code);if(!S&&CUR[0]==='mist'&&CUR[1])return go('mist');if(!S&&CUR[0]==='drill'&&DR&&DR.phase!=='setup'&&DR.phase!=='gen'){DR={phase:'setup'};return drRender()}return fxBackBase.call(this,e)}}
+
 /* phase 2+ (Dialogue, Speak) builds on these */
 window.__pm2={dlg:{open:dlgOpen,state:function(){return DQ},prog:function(){return DP},flat:dlgFlat,gap:dlgGap,options:dlgOptions,stars:dlgStars,check:dlgCheck,pass:dlgPass},aiKey:aiKey,aiKeysOk:aiKeysOk,ensureKeys:ensureKeys,gem:gem,gemModels:gemModels,pickModels:pickModels,trackUsage:trackUsage,addUsage:addUsage,usageLine:usageLine,errLog:errLog,errFlush:errFlush,errAll:errAll,syncNow:syncNow,queueSync:queueSync,syncOn:syncOn,cfg2:function(){return cfg2},
   live:{cfg:LVC,state:function(){return LV},screen:function(){return LQ},acoustic:lvAcoustic,clean:lvClean,toWav:lvToWav,blob64:lvBlob64,commit:lvCommit,hist:lvHist,sys:lvSys,coachSys:lvCoachSys,resultHTML:lvResultHTML,judgeAudio:lvJudgeAudio,pickTargets:lvPickTargets,setState:lvSetState},
-  speak:{cfg:SPC,screen:function(){return SQ},rec:function(){return SR},start:spRecStart,stop:spRecStop,pause:spRecPause,upload:spUpload,taskFor:spTaskFor,taskOffline:spTaskOffline,coachUser:spCoachUser,analyse:spAnalyse}};
+  speak:{cfg:SPC,screen:function(){return SQ},rec:function(){return SR},start:spRecStart,stop:spRecStop,pause:spRecPause,upload:spUpload,taskFor:spTaskFor,taskOffline:spTaskOffline,coachUser:spCoachUser,analyse:spAnalyse},
+  fx:{render:fxRender,errors:fxErrors,groups:fxGroups,code:fxCode,open:fxOpen,clean:fxClean,prompt:fxPrompt,cache:function(){return FXS},state:function(){return FX},newSince:fxNewSince,regen:FX_REGEN,match:fxMatch,tokens:fxTokens},
+  drill:{start:drStart,state:function(){return DR},clean:drClean,cache:drCache,prompt:drPrompt}};
 window.__pm={playDialogue:playDialogue,log:function(){return log},nextState:nextState,ivl:ivl,cards:function(){return cards},items:function(){return ITEMS},importMine:importMine,cfg:cfg};
 go('home');
 /* v2 preview: no service worker here (the root app's sw.js covers offline). Pull from the sheet on start when configured. */
