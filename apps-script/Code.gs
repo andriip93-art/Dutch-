@@ -147,6 +147,14 @@ function errorsGet_() {
   }) };
 }
 
+// Tab "Bank" (optional): id | kind | unit | json | updated. kind = task (unit = grammar rule id) or story. Written by a scheduled Claude run, only read here.
+function bankGet_() {
+  const s = SpreadsheetApp.getActive().getSheetByName('Bank');
+  const n = s ? s.getLastRow() - 1 : 0;
+  const data = n > 0 ? s.getRange(2, 1, n, 4).getValues() : [];
+  return { ok: true, rows: data.slice(-600).filter(function (r) { return r[0] && r[3]; }).map(function (r) { return { id: String(r[0]), kind: String(r[1]), unit: String(r[2]), json: String(r[3]) }; }) };
+}
+
 function doGet() {
   return json_({ ok: true, service: 'praat-mee-sync' });
 }
@@ -165,6 +173,7 @@ function doPost(e) {
   try {
     if (req.action === 'sync') return json_(sync_(req));
     if (req.action === 'errors') return json_(errors_(req));
+    if (req.action === 'bank') return json_(bankGet_());
     if (req.action === 'errorsGet') return json_(errorsGet_());
     return json_({ error: 'unknown action' });
   } catch (err) {
