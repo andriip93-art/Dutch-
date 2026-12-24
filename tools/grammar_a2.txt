@@ -1,0 +1,442 @@
+# v2 | V2 | A2 | Verb second | Глагол на втором месте
+rule: В обычном предложении глагол всегда стоит на втором месте. Второе место это не второе слово, а второй смысловой блок: «Morgen / werk / ik thuis», «Volgende week / gaan / we naar zee».
+rule: Если фраза начинается с времени или места, подлежащее переезжает за глагол.
+rule: По-русски можно сказать «Завтра я работаю». По-нидерландски получается «Завтра работаю я»: Morgen werk ik.
+rule: Слова en, maar, want, of, dus места не занимают: после них порядок обычный.
+ex: Morgen werk ik thuis. = Завтра я работаю из дома.
+ex: In het weekend slapen we uit. = По выходным мы отсыпаемся.
+ex: Daarom ben ik laat. = Поэтому я опоздал.
+pair: Morgen ik ga naar de markt. > Morgen ga ik naar de markt. = Время стоит первым, значит глагол сразу за ним.
+pair: Vandaag wij eten vroeg. > Vandaag eten wij vroeg. = Подлежащее переезжает за глагол.
+tip: Сделайте паузу после первого блока и сразу скажите глагол.
+c: Вы рассказываете о планах | ___ naar de tandarts. | Morgen ga ik | Morgen ik ga | Ik morgen ga | Morgen занимает первое место, глагол на втором.
+c: Вы объясняете привычку | ___ altijd om half zeven. | Bij ons eten we | Bij ons we eten | We bij ons eten | «Bij ons» это один блок, за ним глагол.
+f: Vanavond ___ ik voor iedereen. (koken) | Сегодня вечером я готовлю на всех. | kook | После vanavond сразу глагол: kook ik.
+f: In de zomer ___ we vaak buiten. (eten) | Летом мы часто едим на улице. | eten | Глагол второй, подлежащее we за ним.
+r: В субботу мы идём в бассейн. | Zaterdag gaan we naar het zwembad | We gaan zaterdag naar het zwembad | Zaterdag первое, gaan второе.
+r: Поэтому я учу нидерландский. | Daarom leer ik Nederlands | | Daarom занимает первое место, глагол сразу за ним.
+r: После школы он играет на улице. | Na school speelt hij buiten | Hij speelt na school buiten;Hij speelt buiten na school | Na school это один блок.
+t: Начните с Gisteren | Ik was ziek gisteren. | Gisteren was ik ziek. | Gisteren на первом месте, was на втором.
+t: Начните с Om acht uur | De film begint om acht uur. | Om acht uur begint de film. | Подлежащее de film уходит за глагол.
+t: Начните с Soms | We fietsen soms naar het strand. | Soms fietsen we naar het strand. | Soms, потом глагол, потом we.
+v: Завтра я дома. | Morgen ben ik thuis.;Ik ben morgen thuis. | Morgen первое, ben второе.
+v: Сейчас у меня нет времени. | Nu heb ik geen tijd.;Ik heb nu geen tijd. | После nu сразу глагол.
+
+# vraag | vraag | A2 | Questions | Вопросы
+rule: В вопросе «да или нет» глагол стоит первым: Woon je hier?
+rule: С вопросительным словом глагол сразу за ним: Waar woon je?
+rule: Если je или jij стоит после глагола, окончание -t пропадает: jij werkt, но werk jij? С u, hij и ze окончание остаётся: Werkt hij?
+rule: Вопросительные слова: wie кто, wat что, waar где, wanneer когда, waarom почему, hoe как, welke и welk какой, hoeveel сколько.
+ex: Kom je morgen ook? = Ты завтра тоже придёшь?
+ex: Hoe laat begint de les? = Во сколько начинается занятие?
+ex: Werkt uw vrouw ook in Amsterdam? = Ваша жена тоже работает в Амстердаме?
+pair: Jij komt morgen? > Kom je morgen? = Одной интонации мало: глагол идёт первым, а -t исчезает.
+pair: Waar jij woont? > Waar woon jij? = После вопросительного слова сразу глагол.
+tip: Глагол впереди и рядом je? Уберите -t.
+c: Вы знакомитесь | ___ je hier al lang? | Woon | Woont | Wonen | Je стоит после глагола, -t пропадает.
+c: Вы спрашиваете о соседе | ___ hij ook in deze straat? | Woont | Woon | Wonen | Правило без -t касается только je и jij.
+c: Вопрос про время | ___ de winkel open? | Hoe laat gaat | Hoe laat de winkel | Hoe gaat laat | После «hoe laat» сразу глагол.
+f: Hoeveel ___ dit brood? (kosten) | Сколько стоит этот хлеб? | kost | Hoeveel, потом глагол.
+f: ___ je koffie of thee? (drinken) | Ты пьёшь кофе или чай? | Drink | Глагол первый, перед je без -t.
+f: ___ kom je vandaan? | Откуда ты родом? | Waar | Waar ... vandaan значит «откуда».
+r: Когда у тебя день рождения? | Wanneer ben je jarig | | Wanneer, потом глагол ben.
+r: Почему он не пришёл? | Waarom is hij niet gekomen | | Waarom, глагол is, потом hij.
+t: Сделайте вопрос | Jij hebt een fiets. | Heb jij een fiets?;Heb je een fiets? | Глагол вперёд, -t исчезает.
+t: Сделайте вопрос | De trein stopt in Amstelveen. | Stopt de trein in Amstelveen? | С существительным -t остаётся.
+v: Где ты живёшь? | Waar woon je?;Waar woon jij? | Перед je глагол без -t.
+v: Во сколько ты начинаешь? | Hoe laat begin je?;Hoe laat begin jij? | Begin без -t, потому что je стоит после.
+
+# tt | TT | A2 | Present tense | Настоящее время
+rule: Основа это глагол без -en. Ik: основа (ik werk). Jij, u, hij, ze: основа + t (hij werkt). Wij, jullie, zij: полная форма (wij werken).
+rule: Звук основы сохраняется. Долгая гласная остаётся долгой: wonen, ik woon; maken, ik maak. Двойная согласная сокращается: pakken, ik pak.
+rule: V и z на конце превращаются в f и s: leven, ik leef; lezen, ik lees.
+rule: Если основа на -d, то -t всё равно пишется: ik word, hij wordt.
+rule: Выучите отдельно: zijn (ben, bent, is, zijn), hebben (heb, hebt, heeft), gaan (ga, gaat), komen (kom, komt).
+ex: Hij woont in Haarlem. = Он живёт в Харлеме.
+ex: Zij leest elke avond. = Она читает каждый вечер.
+ex: Het wordt koud. = Становится холодно.
+pair: Hij werk morgen. > Hij werkt morgen. = С hij нужно -t.
+pair: Ik lez een boek. > Ik lees een boek. = Долгая гласная и s на конце.
+tip: Hij, ze, u, het: проверьте -t.
+c: О соседе | Hij ___ in een ziekenhuis. | werkt | werk | werken | Hij: основа + t.
+c: О себе | Ik ___ elke dag de krant. | lees | lez | leest | Ik: только основа, z превращается в s.
+c: О погоде | Het ___ morgen warm. | wordt | word | worden | Основа word + t.
+f: Mijn zoon ___ op voetbal. (zitten) | Мой сын ходит на футбол. | zit | Основа zit уже кончается на t, второе не нужно.
+f: Zij ___ drie kinderen. (hebben) | У неё трое детей. | heeft | Hij, ze, het: heeft.
+f: Wij ___ morgen naar Utrecht. (gaan) | Мы завтра едем в Утрехт. | gaan | Wij: полная форма.
+f: De juf ___ een verhaal. (vertellen) | Учительница рассказывает историю. | vertelt | Основа vertel + t.
+f: Ik ___ de kinderen naar school. (brengen) | Я отвожу детей в школу. | breng | Ik: только основа.
+t: Замените ik на hij | Ik maak soep. | Hij maakt soep. | Основа maak + t.
+t: Замените wij на zij (она) | Wij wonen in Amstelveen. | Zij woont in Amstelveen.;Ze woont in Amstelveen. | Долгая гласная: woon, woont.
+v: Она работает дома. | Zij werkt thuis.;Ze werkt thuis. | Ze: основа + t.
+v: Он читает книгу. | Hij leest een boek. | Lezen, lees, leest.
+
+# dehet | DEHET | A2 | De or het | De или het
+rule: У каждого существительного свой артикль, и учить слово нужно вместе с ним. Слов с de примерно втрое больше, чем с het.
+rule: Всегда het: уменьшительные на -je (het kopje), языки (het Nederlands), инфинитивы (het zwemmen), большинство слов с be-, ge-, ver-, ont- (het bezoek, het gesprek, het verhaal).
+rule: Всегда de: множественное число (de huizen), люди и профессии (de buurman), слова на -ing, -heid, -tie (de vergadering, de politie), фрукты и деревья.
+rule: Исключения среди людей: het kind, het meisje, het jongetje.
+rule: Een не показывает род, поэтому ошибка слышна в dit и dat, в прилагательном и в het.
+ex: het huis, de huizen = дом, дома
+ex: de kop, het kopje = чашка, чашечка
+ex: de afspraak = встреча
+pair: de huis > het huis = Одно из самых частых het-слов.
+pair: het afspraak > de afspraak = De-слово: deze afspraak, onze afspraak.
+tip: Не уверены? Ставьте de, но сначала проверьте: -je, язык, ge-, be-, ver-.
+c: Дом | ___ huis is te koop. | Het | De | Een de | Huis это het-слово.
+c: Чашечка | Waar staat ___ kopje? | het | de | die | Уменьшительные всегда het.
+c: Много домов | ___ huizen zijn hier duur. | De | Het | Dit | Множественное число всегда de.
+c: Встреча | ___ vergadering begint zo. | De | Het | Dat | Слова на -ing всегда de.
+f: ___ meisje heeft een nieuwe fiets. | У девочки новый велосипед. | Het | Уменьшительное на -je.
+f: Heb je ___ boek al uit? | Ты уже дочитал книгу? | het | Het boek.
+f: ___ trein is weer te laat. | Поезд снова опаздывает. | De | De trein.
+f: Ik vind ___ weer hier wel lekker. | Мне нравится здешняя погода. | het | Het weer.
+f: Waar is ___ sleutel? | Где ключ? | de | De sleutel.
+c: Разговор | ___ gesprek was kort. | Het | De | Die | Слова с ge- обычно het.
+v: Ребёнок болен. | Het kind is ziek. | Het kind, хотя это человек.
+v: Дверь открыта. | De deur is open.;De deur staat open. | De deur.
+
+# adj | ADJ | A2 | Adjective ending -e | Окончание -e у прилагательных
+rule: Перед существительным прилагательное почти всегда получает -e: de grote tuin, het grote huis, grote kinderen.
+rule: Без -e только в одном случае: het-слово, единственное число и перед ним een, geen или нет артикля: een groot huis, geen groot huis, lekker weer.
+rule: После существительного окончания нет: Het huis is groot.
+rule: Орфография: groot, grote; dik, dikke; lief, lieve; vies, vieze.
+ex: een mooie dag = хороший день (de dag)
+ex: een mooi huis = красивый дом (het huis)
+ex: De soep is warm. = Суп тёплый.
+pair: een grote huis > een groot huis = Het huis и een: без -e.
+pair: een mooi dag > een mooie dag = De dag: всегда -e.
+tip: Вопрос один: это het-слово с een? Тогда без -e. Во всех других случаях перед существительным нужно -e.
+c: Het huis | Zij wonen in een ___ huis. | klein | kleine | kleinen | Het huis с een: без -e.
+c: De tuin | Ze hebben een ___ tuin. | grote | groot | groote | De tuin: нужно -e, и одна o.
+c: После глагола | Het eten is ___. | lekker | lekkere | lekkers | После is окончания нет.
+f: Wat een ___ kind! (lief) | Какой милый ребёнок! | lief | Het kind с een: без -e.
+f: Ik zoek een ___ jas. (warm) | Я ищу тёплую куртку. | warme | De jas: нужно -e.
+f: Het ___ raam is kapot. (groot) | Большое окно разбито. | grote | После het всегда -e.
+f: We hebben ___ buren. (aardig) | У нас приятные соседи. | aardige | Множественное число: всегда -e.
+f: Lekker ___ brood, graag. (vers) | Вкусный свежий хлеб, пожалуйста. | vers | Het brood без артикля: без -e.
+t: Поставьте прилагательное перед словом: een ... fiets | De fiets is nieuw. | een nieuwe fiets | De fiets: -e. Одна w.
+t: Поставьте прилагательное перед словом: een ... boek | Het boek is spannend. | een spannend boek | Het boek с een: без -e.
+v: Это хорошая идея. | Dat is een goed idee.;Het is een goed idee. | Het idee с een: goed без -e.
+v: У нас новая машина. | We hebben een nieuwe auto.;Wij hebben een nieuwe auto. | De auto: nieuwe.
+
+# neg | neg | A2 | Geen or niet | Geen или niet
+rule: Geen отрицает существительное, перед которым стояло бы een или ничего: Ik heb een auto, Ik heb geen auto; Ik drink melk, Ik drink geen melk.
+rule: Niet отрицает всё остальное: глагол, прилагательное, место, а также существительное с de, het, mijn, deze.
+rule: По-русски в обоих случаях «не» или «нет», поэтому смотрите на артикль.
+rule: Устойчиво: geen zin, geen tijd, geen idee, geen honger, geen probleem.
+ex: Ik heb geen tijd. = У меня нет времени.
+ex: Ik ken die man niet. = Я не знаю этого мужчину.
+ex: Dat is niet waar. = Это неправда.
+pair: Ik heb niet tijd. > Ik heb geen tijd. = Существительное без артикля: geen.
+pair: Dat is geen duur. > Dat is niet duur. = Прилагательное: niet.
+tip: Geen = niet een. Если вместо отрицания можно поставить een или ничего перед существительным, это geen.
+c: В кафе | Ik wil ___ suiker in mijn koffie. | geen | niet | niets | Suiker без артикля.
+c: О человеке | Ik ken hem ___. | niet | geen | niets | Отрицаем глагол.
+c: О машине | We hebben ___ auto. | geen | niet een | niet | Een auto превращается в geen auto.
+c: О доме | Dit is ___ mijn huis. | niet | geen | niks | Перед существительным стоит mijn: niet.
+f: Ik heb ___ idee. | Понятия не имею. | geen | Устойчиво: geen idee.
+f: Het is vandaag ___ koud. | Сегодня не холодно. | niet | Прилагательное: niet.
+f: Er is ___ melk meer. | Молока больше нет. | geen | Geen ... meer = больше нет.
+f: Hij komt morgen ___. | Он завтра не придёт. | niet | Отрицаем глагол.
+t: Сделайте отрицание | Ik heb een zus. | Ik heb geen zus. | Een превращается в geen.
+t: Сделайте отрицание | De winkel is open. | De winkel is niet open. | Прилагательное: niet перед ним.
+v: У меня нет детей. | Ik heb geen kinderen. | Kinderen без артикля: geen.
+v: Я этого не понимаю. | Ik begrijp het niet.;Ik snap het niet.;Dat begrijp ik niet.;Dat snap ik niet. | Отрицаем глагол: niet.
+
+# niet | NIETPOS | A2 | The place of niet | Место слова niet
+rule: Если отрицается всё действие, niet стоит в конце: Ik ken hem niet. Ik zie de bus niet.
+rule: Но niet встаёт перед: прилагательным (niet duur), местом и предлогом (niet in Amsterdam, niet naar huis), вторым глаголом (niet komen, niet gezien), приставкой (niet mee).
+rule: Время обычно идёт раньше: Ik werk morgen niet.
+rule: Если отрицается одно слово, niet прямо перед ним: Niet vandaag, maar morgen.
+ex: Ik kom morgen niet. = Я завтра не приду.
+ex: Hij woont niet in Amsterdam. = Он живёт не в Амстердаме.
+ex: We hebben dat niet gezien. = Мы этого не видели.
+pair: Ik niet kom morgen. > Ik kom morgen niet. = В русском «не» перед глаголом, в нидерландском после.
+pair: Ik heb gezien hem niet. > Ik heb hem niet gezien. = Niet перед причастием.
+tip: Никогда не ставьте niet перед первым глаголом.
+c: Вы не придёте | Ik ___. | kom vanavond niet | niet kom vanavond | kom niet vanavond niet | Время, потом niet в конце.
+c: Не из Амстердама | Ze woont ___. | niet in Amsterdam | in Amsterdam niet ze | in niet Amsterdam | Niet перед предлогом.
+c: Вы не слышали | Ik heb het ___. | niet gehoord | gehoord niet | niet het gehoord | Niet перед причастием.
+r: Я не могу спать. | Ik kan niet slapen | | Niet перед вторым глаголом.
+r: Он не идёт с нами. | Hij gaat niet met ons mee | Hij gaat niet mee met ons | Niet перед предлогом и приставкой.
+r: Мы ещё не поели. | We hebben nog niet gegeten | | Nog niet = ещё не, потом причастие.
+r: Я не знаю этого мужчину. | Ik ken die man niet | | Отрицается всё действие: niet в конце.
+t: Сделайте отрицание | Ik begrijp je. | Ik begrijp je niet. | Niet в конце.
+t: Сделайте отрицание | Hij is naar huis gegaan. | Hij is niet naar huis gegaan. | Niet перед предлогом.
+t: Сделайте отрицание | We gaan morgen zwemmen. | We gaan morgen niet zwemmen. | Время, niet, второй глагол.
+v: Я сегодня не работаю. | Ik werk vandaag niet.;Vandaag werk ik niet. | Время, потом niet.
+v: Я не хочу ждать. | Ik wil niet wachten. | Niet перед вторым глаголом.
+
+# pron | PRON | A2 | Pronouns | Местоимения
+rule: Кто: ik, jij/je, u, hij, zij/ze, het, wij/we, jullie, zij/ze. Кого и кому: mij/me, jou/je, u, hem, haar, het, ons, jullie, hen/hun/ze.
+rule: Чей: mijn, jouw/je, uw, zijn (его), haar (её), ons/onze, jullie, hun.
+rule: Ons перед het-словом (ons huis), onze перед de-словом и множественным числом (onze auto, onze kinderen).
+rule: Предмет с de это hij и hem: Waar is de sleutel? Hij ligt daar. Предмет с het это het.
+rule: В речи чаще короткие формы: je, ze, we, me. Полные нужны для ударения.
+ex: Ik zie hem elke dag. = Я вижу его каждый день.
+ex: Dit is onze buurvrouw. = Это наша соседка.
+ex: De jas? Die hangt daar. = Куртка? Она висит там.
+pair: Ik ken zij. > Ik ken haar. = После глагола «кого»: haar.
+pair: ons auto > onze auto = De auto: onze.
+tip: Перед глаголом hij и ze, после глагола и предлога hem и haar.
+c: О соседке | Ik heb ___ gisteren gezien. | haar | zij | ze's | «Кого» видел: haar.
+c: Наш дом | ___ huis is niet groot. | Ons | Onze | Wij | Het huis: ons.
+c: О велосипеде (de fiets) | Waar is mijn fiets? ___ staat buiten. | Hij | Het | Zij | De-слово: hij.
+f: Kun je ___ helpen? (ik) | Можешь мне помочь? | me;mij | После глагола: me или mij.
+f: ___ kinderen zitten op dezelfde school. (wij) | Наши дети ходят в одну школу. | Onze | Множественное число: onze.
+f: Dat is Tom, ik ken ___ van het werk. | Это Том, я знаю его по работе. | hem | «Кого» знаю: hem.
+f: Anna zoekt ___ sleutels. | Анна ищет свои ключи. | haar | Её: haar. Отдельного слова «свой» нет.
+f: Is dit ___ tas, mevrouw? | Это ваша сумка, мадам? | uw | Вежливо: uw.
+t: Замените имя местоимением | Ik bel Peter morgen. | Ik bel hem morgen. | Кому звоню: hem.
+t: Замените het huis местоимением | Het huis is oud. | Het is oud. | Het-слово: het.
+v: Я иду с ней. | Ik ga met haar.;Ik ga met haar mee. | После предлога: haar.
+v: Это наша дочь. | Dit is onze dochter.;Dat is onze dochter. | De dochter: onze.
+
+# ditdat | DITDAT | A2 | Dit, dat, deze, die | Этот и тот
+rule: Рядом: dit для het-слов, deze для de-слов и множественного числа. Далеко: dat для het-слов, die для de-слов и множественного числа.
+rule: Если вы просто показываете и называете, всегда dit и dat, даже для людей и множественного числа: Dit is mijn vrouw. Dat zijn onze buren.
+rule: В разговоре die и dat часто заменяют «он, она, это» и стоят первыми: Die ken ik. Dat weet ik niet.
+ex: dit boek, deze boeken = эта книга, эти книги
+ex: dat huis, die huizen = тот дом, те дома
+ex: Dat zijn mijn kinderen. = Это мои дети.
+pair: deze huis > dit huis = Het huis: dit.
+pair: Deze is mijn man. > Dit is mijn man. = Представляем: всегда dit.
+tip: D-пара к de: deze, die. T-пара к het: dit, dat. Обе на t.
+c: Книга в руке (het boek) | Heb je ___ boek al gelezen? | dit | deze | die | Het boek рядом: dit.
+c: Куртка вдалеке (de jas) | Is ___ jas daar van jou? | die | dat | dit | De jas далеко: die.
+c: Знакомите жену | ___ is mijn vrouw. | Dit | Deze | Die | Представляем: dit.
+c: Показываете соседей | ___ zijn onze buren. | Dat | Die | Deze | Называем: dat, даже во множественном числе.
+f: ___ schoenen passen niet. (рядом) | Эти ботинки не подходят. | Deze | Множественное число рядом: deze.
+f: ___ meisje daar zit bij hem in de klas. | Та девочка учится с ним в классе. | Dat | Het meisje далеко: dat.
+f: Hoeveel kost ___ kaas hier? | Сколько стоит этот сыр? | deze | De kaas рядом: deze.
+f: ___ weet ik niet. | Этого я не знаю. | Dat | «Это» в целом: dat.
+t: Поставьте во множественное число | dit kind | deze kinderen | Множественное число: deze.
+t: Поставьте во множественное число | dat huis | die huizen | Множественное число: die.
+v: Этот поезд идёт в Утрехт. | Deze trein gaat naar Utrecht. | De trein: deze.
+v: Это моя сестра. | Dit is mijn zus.;Dat is mijn zus. | Представляем: dit или dat.
+
+# modaal | modaal | A2 | Modal verbs | Kunnen, mogen, moeten, willen
+rule: Модальный глагол на втором месте, основной в самом конце и без te: Ik moet morgen vroeg opstaan.
+rule: Kunnen мочь, уметь. Mogen иметь разрешение. Moeten быть должным. Willen хотеть. Hoeven niet + te не нужно.
+rule: Единственное число без -t: ik kan, hij kan; ik mag, hij mag; ik wil, hij wil; ik moet, hij moet. Множественное: kunnen, mogen, willen, moeten.
+rule: «Не нужно» это не moet niet, а hoeft niet te. Moet niet значит «нельзя, не стоит».
+rule: Если смысл ясен, второй глагол опускают: Ik moet naar huis.
+ex: Mag ik hier zitten? = Можно здесь сесть?
+ex: Hij kan goed zwemmen. = Он хорошо плавает.
+ex: Je hoeft niet te wachten. = Тебе не нужно ждать.
+pair: Ik wil drinken koffie. > Ik wil koffie drinken. = Второй глагол уходит в конец.
+pair: Hij kant morgen niet. > Hij kan morgen niet. = У модальных нет -t.
+tip: Модальный второй, инфинитив последний, всё остальное между ними.
+c: Разрешение | ___ ik hier parkeren? | Mag | Moet | Wil | Разрешение: mogen.
+c: Нет необходимости | Je ___ niet te betalen, het is gratis. | hoeft | moet | mag | Не нужно: hoeven niet te.
+c: Умение | Mijn dochter ___ al fietsen. | kan | kant | kunnen | Без -t.
+f: Hij ___ morgen werken. (moeten) | Он завтра должен работать. | moet | Moet, без второго t.
+f: ___ jullie iets drinken? (willen) | Хотите что-нибудь выпить? | Willen | Jullie: полная форма.
+r: Я хочу купить новый велосипед. | Ik wil een nieuwe fiets kopen | | Kopen в самом конце.
+r: Можешь забрать детей? | Kun je de kinderen ophalen | | Kun je, а ophalen в конце слитно.
+r: Мы должны завтра рано вставать. | We moeten morgen vroeg opstaan | Morgen moeten we vroeg opstaan | Opstaan в конце слитно.
+t: Добавьте willen | Ik leer Nederlands. | Ik wil Nederlands leren. | Leren уходит в конец.
+t: Добавьте kunnen | Hij komt niet. | Hij kan niet komen. | Niet перед инфинитивом.
+v: Можно войти? | Mag ik binnenkomen?;Mag ik even binnenkomen? | Разрешение: mag, инфинитив слитно.
+v: Мне нужно домой. | Ik moet naar huis.;Ik moet naar huis gaan. | Второй глагол можно опустить.
+
+# scheid | scheid | A2 | Separable verbs | Отделяемые приставки
+rule: Приставка под ударением отделяется и уходит в конец: opstaan, Ik sta om zeven uur op.
+rule: С модальным глаголом слово снова целое: Ik moet vroeg opstaan.
+rule: В причастии ge- встаёт между частями: opgestaan, meegenomen, schoongemaakt.
+rule: С te тоже внутри: Vergeet niet in te checken.
+rule: Не отделяются be-, ge-, ver-, ont-, her-: Ik begrijp het. Ze vertelt een verhaal.
+ex: Ik haal hem om vijf uur op. = Я заберу его в пять.
+ex: Kun je brood meenemen? = Можешь прихватить хлеба?
+ex: Heb je opgeruimd? = Ты прибрался?
+pair: Ik opsta om zeven uur. > Ik sta om zeven uur op. = Приставка отделяется.
+pair: Ik heb gemeenomen koffie. > Ik heb koffie meegenomen. = Ge- внутри, причастие в конце.
+tip: Договорите фразу до конца: приставка ждёт на последнем месте.
+c: Каждое утро | Ik ___. | sta om zes uur op | opsta om zes uur | sta op om zes uur aan | Приставка op в конце.
+c: С модальным | Ik moet mijn moeder ___. | opbellen | bellen op | op te bellen | После moet слитно и без te.
+c: Причастие | Heb je de was al ___? | opgehangen | geophangen | ophangt | Ge- между op и hangen.
+f: De trein komt om tien uur ___. (aankomen) | Поезд прибывает в десять. | aan | Приставка в конце.
+f: Neem je een jas ___? (meenemen) | Берёшь с собой куртку? | mee | Приставка в конце.
+f: Hij heeft zijn kamer ___. (opruimen) | Он убрал свою комнату. | opgeruimd | Op + ge + ruimd.
+r: Я завтра тебе перезвоню. | Ik bel je morgen terug | Morgen bel ik je terug | Terug в конце.
+r: Наденешь куртку? | Doe je je jas aan | | Aandoen: aan в конце.
+t: Уберите модальный глагол | Ik moet hier uitstappen. | Ik stap hier uit. | Без модального приставка отделяется.
+t: Поставьте в perfectum | Ze maakt de keuken schoon. | Ze heeft de keuken schoongemaakt. | Schoon + ge + maakt.
+v: Во сколько ты встаёшь? | Hoe laat sta je op?;Hoe laat sta jij op? | Op в конце.
+v: Я беру торт с собой. | Ik neem een taart mee.;Ik neem taart mee. | Mee в конце.
+
+# perf | perf | A2 | Perfect: the form | Перфект: форма
+rule: В разговоре о прошлом чаще всего нужен perfectum: hebben или zijn на втором месте, причастие в самом конце.
+rule: Правильные глаголы: ge + основа + t или d. Буква t после согласных из слова «’t kofschip» (t, k, f, s, ch, p): gewerkt, gemaakt. После остальных d: gewoond, gehoord.
+rule: Смотрим на инфинитив: leven, поэтому geleefd с d; reizen, поэтому gereisd.
+rule: Без ge-, если глагол начинается с be-, ge-, ver-, ont-, her-: betaald, verteld, gebruikt.
+rule: Неправильные учим: gedaan, gegaan, gezien, gegeten, gekocht, gebracht, gedacht, geschreven, gesproken.
+ex: Ik heb gisteren gewerkt. = Я вчера работал.
+ex: Heb je al betaald? = Ты уже заплатил?
+ex: We hebben pizza gegeten. = Мы ели пиццу.
+pair: Ik heb gewerkt gisteren in Utrecht. > Ik heb gisteren in Utrecht gewerkt. = Причастие в самом конце.
+pair: Ik heb gebetaald. > Ik heb betaald. = С be- нет ge-.
+tip: Скажите heb или ben, потом все подробности, потом причастие.
+c: Werken | Ik heb gisteren niet ___. | gewerkt | gewerkd | werkt | K входит в kofschip: t.
+c: Vertellen | Hij heeft alles ___. | verteld | gevertelt | geverteld | Ver-: без ge-.
+c: Kopen | Wat heb je ___? | gekocht | gekoopt | gekopen | Неправильный глагол.
+f: We hebben een film ___. (kijken) | Мы посмотрели фильм. | gekeken | Kijken, gekeken.
+f: Heb je lekker ___? (slapen) | Ты хорошо спал? | geslapen | Slapen, geslapen.
+f: Ik heb tien jaar in Kyiv ___. (wonen) | Я десять лет жил в Киеве. | gewoond | N не из kofschip: d.
+f: Zij heeft de sleutel ___. (vinden) | Она нашла ключ. | gevonden | Vinden, gevonden.
+r: Мы вчера ели рыбу. | We hebben gisteren vis gegeten | Gisteren hebben we vis gegeten | Gegeten в самом конце.
+t: Поставьте в perfectum | Ik maak soep. | Ik heb soep gemaakt. | Maak + t, причастие в конце.
+t: Поставьте в perfectum | We drinken koffie. | We hebben koffie gedronken. | Drinken, gedronken.
+v: Что ты делал вчера? | Wat heb je gisteren gedaan?;Wat heb jij gisteren gedaan? | Doen, gedaan.
+v: Я его видел. | Ik heb hem gezien. | Zien, gezien; причастие в конце.
+
+# perf2 | HEBZIJN | A2 | Perfect: hebben or zijn | Перфект: hebben или zijn
+rule: Большинство глаголов с hebben: Ik heb gewerkt, gegeten, geslapen.
+rule: Zijn нужен, если меняется место: gaan, komen, vertrekken, aankomen, vallen, verhuizen.
+rule: Zijn нужен, если меняется состояние: worden, beginnen, stoppen, opgroeien, gebeuren, wakker worden.
+rule: Zijn всегда с zijn и blijven: Ik ben thuis geweest. We zijn gebleven.
+rule: Lopen, fietsen, rijden, wandelen: с целью zijn (Ik ben naar huis gelopen), без цели hebben (Ik heb een uur gelopen).
+ex: We zijn naar zee gegaan. = Мы поехали на море.
+ex: Wat is er gebeurd? = Что случилось?
+ex: Ik heb twee uur gefietst. = Я катался два часа.
+pair: Ik heb naar Amsterdam gegaan. > Ik ben naar Amsterdam gegaan. = Меняется место: zijn.
+pair: Ik heb gebleven. > Ik ben gebleven. = Blijven всегда с zijn.
+tip: Спросите: я оказался в другом месте или стал другим? Тогда zijn.
+c: Поездка | We ___ naar Utrecht gereden. | zijn | hebben | worden | Есть цель: zijn.
+c: Без цели | Ik ___ een uur gewandeld. | heb | ben | is | Цели нет: hebben.
+c: Падение | Ze ___ van de fiets gevallen. | is | heeft | wordt | Меняется положение: zijn.
+f: Hoe laat ___ jullie aangekomen? | Во сколько вы приехали? | zijn | Aankomen: zijn.
+f: Ik ___ gisteren thuis gebleven. | Вчера я остался дома. | ben | Blijven: zijn.
+f: Hij ___ de hele dag geslapen. | Он спал весь день. | heeft | Место и состояние не изменились: hebben.
+f: ___ je al met de cursus begonnen? | Ты уже начал курс? | Ben | Beginnen: zijn.
+r: Мы никогда не были в Лондоне. | We zijn nog nooit in Londen geweest | | Zijn, geweest с zijn.
+t: Поставьте в perfectum | Hij gaat naar huis. | Hij is naar huis gegaan. | Есть цель: zijn.
+t: Поставьте в perfectum | We verhuizen naar Amstelveen. | We zijn naar Amstelveen verhuisd.;We zijn verhuisd naar Amstelveen. | Меняется место: zijn.
+v: Я был у врача. | Ik ben bij de dokter geweest.;Ik ben naar de dokter geweest.;Ik ben bij de huisarts geweest.;Ik ben naar de huisarts geweest. | Geweest всегда с zijn.
+v: Она стала мамой. | Ze is moeder geworden.;Zij is moeder geworden. | Worden: zijn.
+
+# imp | imp | A2 | Requests and commands | Просьбы и команды
+rule: Повелительная форма это основа глагола, одна на всех: Kom! Wacht! Kijk!
+rule: Приставка уходит в конец: Doe je jas aan. Neem een stoel mee.
+rule: Одна основа звучит резко. Смягчают even, maar, eens и alsjeblieft: Wacht even. Ga maar zitten. Kijk eens.
+rule: Запрет: Niet doen! Niet rennen! или Je mag hier niet rennen.
+rule: Взрослого незнакомого лучше просить вопросом: Kunt u even helpen?
+ex: Kom maar binnen. = Заходите.
+ex: Ruim je kamer even op. = Прибери свою комнату.
+ex: Niet aankomen! = Не трогай!
+pair: Komt binnen! > Kom maar binnen! = Без -t и мягче с maar.
+pair: Niet ren! > Niet rennen! = Запрет строится с инфинитивом.
+tip: Добавьте even, если просите о мелочи, и maar, если разрешаете.
+c: Разрешаете сесть | Ga ___ zitten. | maar | niet | te | Maar разрешает и смягчает.
+c: Просите подождать | Wacht ___, ik kom eraan. | even | toch | al | Even: на минутку.
+c: Запрет ребёнку | ___ op de bank! | Niet springen | Niet spring | Geen springen je | Niet + инфинитив.
+f: ___ je handen even. (wassen) | Помой руки. | Was | Основа: was.
+f: Doe het licht ___. (uitdoen) | Выключи свет. | uit | Приставка в конце.
+f: Pas ___, het is glad! (oppassen) | Осторожно, скользко! | op | Приставка в конце.
+r: Возьми с собой зонт. | Neem een paraplu mee | | Mee в конце.
+r: Положи телефон на минутку. | Leg je telefoon even weg | | Even смягчает, weg в конце.
+t: Сделайте просьбу мягче с even | Help me. | Help me even. | Even после me.
+t: Сделайте команду | Je moet je schoenen aandoen. | Doe je schoenen aan.;Doe je schoenen maar aan.;Doe je schoenen even aan. | Основа впереди, приставка в конце.
+v: Подожди минутку! | Wacht even!;Wacht eens even! | Even: на минутку.
+v: Иди сюда! | Kom hier!;Kom eens hier!;Kom maar hier!;Kom even hier! | Основа без -t.
+
+# fut | gaan | A2 | Plans and proposals | Планы и предложения
+rule: План: gaan + инфинитив в конце: Ik ga morgen zwemmen.
+rule: Если есть слово времени, хватает настоящего: Morgen werk ik thuis.
+rule: Предложение вместе: Zullen we ...? Предложение помочь: Zal ik ...?
+rule: Обещание: Ik zal het doen. Ik zal je bellen.
+rule: Идём что-то делать прямо сейчас: Ik ga even boodschappen doen.
+ex: Zullen we koffie drinken? = Выпьем кофе?
+ex: Zal ik je helpen? = Помочь тебе?
+ex: Het gaat regenen. = Будет дождь.
+pair: Ik ga te zwemmen. > Ik ga zwemmen. = После gaan нет te.
+pair: Wij zullen gaan naar het park? > Zullen we naar het park gaan? = Предложение это вопрос: глагол первым.
+tip: «Давай» по-нидерландски это zullen we.
+c: Предлагаете вместе | ___ we een ijsje halen? | Zullen | Gaan te | Willen te | Давай: zullen we.
+c: Предлагаете помощь | ___ ik de tafel dekken? | Zal | Zullen | Ga | Помочь: zal ik.
+c: План | We ___ dit weekend verhuizen. | gaan | zal | gaat | План: gaan + инфинитив.
+f: Wat ___ je vanavond doen? (gaan) | Что ты делаешь сегодня вечером? | ga | Перед je без -t, у gaan просто ga.
+f: Ik ___ je morgen bellen, beloofd! (zullen) | Я позвоню тебе завтра, обещаю! | zal | Обещание: zal.
+f: Kijk die wolken, het ___ regenen. (gaan) | Посмотри на тучи, будет дождь. | gaat | Het gaat.
+r: Давай сходим в кино. | Zullen we naar de film gaan | | Gaan в конце.
+r: Мы завтра будем печь торт. | We gaan morgen een taart bakken | Morgen gaan we een taart bakken | Bakken в конце.
+t: Превратите в план с gaan | Ik koop een nieuwe jas. | Ik ga een nieuwe jas kopen. | Kopen уходит в конец.
+t: Предложите это вместе | We eten buiten. | Zullen we buiten eten? | Zullen we, инфинитив в конце.
+v: Открыть окно? (предлагаете) | Zal ik het raam openen?;Zal ik het raam opendoen?;Zal ik het raam open doen?;Zal ik een raam openen? | Zal ik: предложение помочь.
+v: Давай встретимся в субботу. | Zullen we zaterdag afspreken?;Zullen we voor zaterdag afspreken? | Zullen we.
+
+# preptijd | PREP | A2 | Prepositions of time | Предлоги времени
+rule: Om с часом: om acht uur. Op с днём и датой: op maandag, op 5 mei. In с месяцем, сезоном, годом: in mei, in de winter, in 2025.
+rule: Over = через: over een week. Geleden = назад и стоит после: een week geleden.
+rule: Sinds = с какого-то момента и до сих пор, глагол в настоящем: Ik woon hier sinds mei. Al = уже столько: Ik woon hier al een jaar.
+rule: Voor = до, na = после, tijdens = во время, tot = до (предел), van ... tot = с ... до.
+rule: Без предлога: morgen, volgende week, vorig jaar, elke dag. Устойчиво: 's ochtends, 's avonds, in het weekend.
+ex: De les begint om half vijf. = Занятие начинается в половине пятого.
+ex: Over tien minuten ben ik er. = Я буду через десять минут.
+ex: Ik werk hier al drie jaar. = Я работаю здесь уже три года.
+pair: Ik kom in maandag. > Ik kom op maandag. = День недели: op.
+pair: Ik woonde hier sinds twee jaar. > Ik woon hier al twee jaar. = Продолжается сейчас: настоящее время.
+tip: Час om, день op, месяц in.
+c: Час | De film begint ___ acht uur. | om | op | in | Час: om.
+c: День | We zien elkaar ___ zaterdag. | op | in | om | День: op.
+c: Месяц | Mijn verjaardag is ___ mei. | in | op | om | Месяц: in.
+f: Ik ben ___ een kwartier thuis. | Я буду дома через пятнадцать минут. | over | Через: over.
+f: We zijn een jaar ___ verhuisd. | Мы переехали год назад. | geleden | Назад: geleden после срока.
+f: Ik werk van negen ___ vijf. | Я работаю с девяти до пяти. | tot | Предел: tot.
+f: ___ het eten doen we een spelletje. | После еды мы играем. | Na | После: na.
+f: Ik woon hier ___ september. | Я живу здесь с сентября. | sinds | С какого-то момента: sinds.
+c: Долго до сих пор | We wonen hier ___ twee jaar. | al | over | geleden | Уже столько: al.
+c: До прихода | Bel me even ___ je komt eten. | voordat | voor te | na | Перед придаточным: voordat.
+v: Встреча в три часа. | De afspraak is om drie uur. | Час: om.
+v: Я приду через час. | Ik kom over een uur.;Over een uur kom ik. | Через: over.
+
+# prepplek | PREPPLEK | A2 | Prepositions of place | Предлоги места и движения
+rule: Naar = куда: naar school, naar Amsterdam. In = внутри, в городе или стране: in Nederland. Op = на поверхности и в ряде мест: op tafel, op school, op kantoor, op het station.
+rule: Bij = у кого-то, рядом: bij de bakker, bij ons thuis. Aan = у воды, у стены, за столом: aan zee, aan tafel.
+rule: Дом: thuis = дома (где), naar huis = домой (куда), van huis = из дома.
+rule: Транспорт: met de trein, met de auto, met de fiets или op de fiets. Пешком: lopend или te voet.
+rule: Naast рядом, tegenover напротив, achter за, voor перед, tussen между, langs вдоль, uit из, van с и от.
+ex: Ik ga met de bus naar mijn werk. = Я езжу на работу на автобусе.
+ex: We zijn bij oma. = Мы у бабушки.
+ex: De bakker zit naast de kerk. = Пекарня рядом с церковью.
+pair: Ik ga in Amsterdam. > Ik ga naar Amsterdam. = Куда: naar.
+pair: Ik ben naar huis. > Ik ben thuis. = Где: thuis.
+tip: Куда? Naar. У кого? Bij.
+c: Куда | We gaan zondag ___ het strand. | naar | in | op | Куда: naar.
+c: У врача | Ik zit nu ___ de tandarts. | bij | in | naar | У человека: bij.
+c: Транспорт | Hij gaat ___ de trein naar zijn werk. | met | op | in | Транспорт: met.
+f: De kinderen zijn ___ school. | Дети в школе. | op | Устойчиво: op school.
+f: Ik ga nu naar ___. | Я сейчас иду домой. | huis | Куда: naar huis.
+f: Is je man ___? | Твой муж дома? | thuis | Где: thuis.
+f: Zij komt ___ Spanje. | Она из Испании. | uit | Из страны: uit.
+f: De apotheek is ___ de supermarkt. (напротив) | Аптека напротив супермаркета. | tegenover | Напротив: tegenover.
+c: На столе | Je bril ligt ___ tafel. | op | aan | in | На поверхности: op.
+c: За столом | Kom je ___ tafel? | aan | op | bij de | За стол: aan tafel.
+v: Я еду на работу на велосипеде. | Ik ga met de fiets naar mijn werk.;Ik ga op de fiets naar mijn werk.;Ik fiets naar mijn werk.;Ik ga met de fiets naar het werk. | Транспорт: met de fiets или op de fiets.
+v: Мы у друзей. | We zijn bij vrienden.;Wij zijn bij vrienden. | У кого: bij.
+
+# dim | dim | A2 | Diminutives and plurals | Уменьшительные и множественное число
+rule: Уменьшительное: обычно -je (huisje); -tje после гласной, l, n, r (stoeltje, autootje); -etje после короткой гласной и l, n, r, m, ng (balletje, dingetje); -pje после m (boompje).
+rule: Все уменьшительные с het: het tafeltje. Множественное на -s: kopjes.
+rule: В речи они значат не только «маленький»: een biertje, een momentje, een praatje звучат дружелюбно.
+rule: Множественное: чаще -en (boeken); -s после -el, -er, -en, -je и после гласных (tafels, kamers, baby's).
+rule: Орфография: raam, ramen; man, mannen; huis, huizen; brief, brieven. Неправильные: kinderen, steden, eieren, koeien.
+ex: Heb je een momentje? = Есть минутка?
+ex: twee kopjes koffie = две чашки кофе
+ex: de huizen, de ramen = дома, окна
+pair: de meisje > het meisje = Уменьшительное: het.
+pair: twee kinds > twee kinderen = Неправильное множественное.
+tip: Слышите -je? Это het.
+c: Boom | een klein ___ | boompje | boomje | boomtje | После m: -pje.
+c: Stoel | een laag ___ | stoeltje | stoelje | stoeletje | После l с долгой гласной: -tje.
+c: Tafel, много | drie ___ | tafels | tafelen | tafel's | После -el: -s.
+f: Er staan twee ___ in de tuin. (boom) | В саду стоят два дерева. | bomen | Долгая гласная: одна o.
+f: Alle ___ zijn dicht. (raam) | Все окна закрыты. | ramen | Raam, ramen.
+f: Hoeveel ___ hebben jullie? (kind) | Сколько у вас детей? | kinderen | Неправильное.
+f: Amsterdam en Utrecht zijn mooie ___. (stad) | Амстердам и Утрехт красивые города. | steden | Stad, steden.
+f: Wil je een ___ water? (glas) | Хочешь стаканчик воды? | glaasje | Glas, glaasje с долгой гласной.
+f: Ik heb twee ___ gekregen. (brief) | Я получил два письма. | brieven | F превращается в v.
+t: Сделайте уменьшительное с артиклем | de tafel | het tafeltje | Всегда het.
+v: Два пива, пожалуйста. (дружелюбно) | Twee biertjes, alstublieft.;Twee biertjes, graag.;Twee biertjes, alsjeblieft. | В кафе говорят biertje.
+v: Наши дети маленькие. | Onze kinderen zijn klein.;Onze kinderen zijn nog klein. | Kinderen, после zijn без -e.

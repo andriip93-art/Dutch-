@@ -1,0 +1,204 @@
+## mens | People & family | Люди и семья
+het gezin, gezinnen | семья (родители и дети) | Wij zijn een klein *gezin*. | Мы маленькая семья.
+de familie, families | родня, семья в широком смысле | Mijn *familie* woont in Oekraïne. | Моя родня живёт в Украине.
+de ouder, ouders | родитель | Mijn *ouders* komen in mei op bezoek. | Мои родители приедут в гости в мае.
+de zoon, zonen | сын | Onze *zoon* zit nu op school. | Наш сын сейчас в школе.
+de dochter, dochters | дочь | Hun *dochter* is acht jaar. | Их дочери восемь лет.
+het kind, kinderen | ребёнок | Het *kind* speelt in de tuin. | Ребёнок играет в саду.
+de baby, baby's | младенец | De *baby* slaapt eindelijk. | Малыш наконец спит.
+de tweeling, tweelingen | двойня | De buren hebben een *tweeling*. | У соседей двойня.
+het meisje, meisjes | девочка | Dat *meisje* zit bij hem in de klas. | Эта девочка учится с ним в классе.
+de jongen, jongens | мальчик | Die *jongen* woont naast ons. | Тот мальчик живёт рядом с нами.
+de volwassene, volwassenen | взрослый | Twee *volwassenen* en één kind, graag. | Двое взрослых и один ребёнок, пожалуйста.
+de buurvrouw, buurvrouwen | соседка | De *buurvrouw* heeft een sleutel van ons huis. | У соседки есть ключ от нашего дома.
+de vriendin, vriendinnen | подруга | Ze drinkt koffie met een *vriendin*. | Она пьёт кофе с подругой.
+de gast, gasten | гость | We krijgen vanavond *gasten*. | Сегодня вечером у нас гости.
+de verjaardag, verjaardagen | день рождения | Wanneer is jouw *verjaardag*? | Когда у тебя день рождения?
+de leeftijd, leeftijden | возраст | Ze hebben dezelfde *leeftijd*. | Они одного возраста.
+de naam, namen | имя | Hoe schrijf je jouw *naam*? | Как пишется твоё имя?
+trouwen, is getrouwd | вступать в брак | Ze gaan volgend jaar *trouwen*. | Они поженятся в следующем году.
+getrouwd | женат, замужем | We zijn al tien jaar *getrouwd*. | Мы женаты уже десять лет.
+opgroeien, is opgegroeid | расти, вырасти | Hij is in een dorp *opgegroeid*. | Он вырос в деревне.
+lijken op, heeft geleken op | быть похожим на | Hij *lijkt op* zijn vader. | Он похож на своего отца.
+ontmoeten, heeft ontmoet | встречать, знакомиться | Waar hebben jullie elkaar *ontmoet*? | Где вы познакомились?
+kennen, heeft gekend | знать, быть знакомым | *Ken* je onze nieuwe buurman al? | Ты уже знаком с нашим новым соседом?
+het bezoek, bezoeken | визит, гости | We krijgen morgen *bezoek*. | Завтра к нам придут гости.
+de oppas, oppassen | няня | We zoeken een *oppas* voor vrijdagavond. | Мы ищем няню на вечер пятницы.
+zorgen voor, heeft gezorgd voor | заботиться о | Oma *zorgt* vandaag *voor* de kinderen. | Бабушка сегодня присматривает за детьми.
+
+## thuis | At home | Дом и быт
+het huis, huizen | дом | Het *huis* heeft drie slaapkamers. | В доме три спальни.
+de woning, woningen | жильё | We zoeken een grotere *woning*. | Мы ищем жильё побольше.
+het appartement, appartementen | квартира | We huren een *appartement* in Amstelveen. | Мы снимаем квартиру в Амстелвене.
+de huur, huren | аренда, квартплата | De *huur* gaat in juli omhoog. | В июле аренда вырастет.
+huren, heeft gehuurd | снимать, брать напрокат | We *huren* dit huis al twee jaar. | Мы снимаем этот дом уже два года.
+verhuizen, is verhuisd | переезжать | We zijn vorig jaar *verhuisd*. | Мы переехали в прошлом году.
+de keuken, keukens | кухня | De *keuken* is klein maar gezellig. | Кухня маленькая, но уютная.
+de badkamer, badkamers | ванная | De *badkamer* is boven. | Ванная наверху.
+de slaapkamer, slaapkamers | спальня | Zijn *slaapkamer* is een rommeltje. | В его спальне беспорядок.
+de trap, trappen | лестница | Pas op, de *trap* is glad. | Осторожно, лестница скользкая.
+de verdieping, verdiepingen | этаж | Wij wonen op de derde *verdieping*. | Мы живём на четвёртом этаже.
+de zolder, zolders | чердак | De koffers staan op *zolder*. | Чемоданы стоят на чердаке.
+de tuin, tuinen | сад у дома | In de zomer eten we in de *tuin*. | Летом мы едим в саду.
+het raam, ramen | окно | Doe je het *raam* even dicht? | Закроешь окно?
+de deur, deuren | дверь | De *deur* staat nog open. | Дверь ещё открыта.
+de sleutel, sleutels | ключ | Waar ligt mijn *sleutel*? | Где лежит мой ключ?
+de stoel, stoelen | стул | Pak maar een *stoel*. | Бери стул.
+de bank, banken | диван; банк | De kat slaapt op de *bank*. | Кошка спит на диване.
+het bed, bedden | кровать | Hij ligt al in *bed*. | Он уже в постели.
+de kast, kasten | шкаф | De borden staan in de *kast*. | Тарелки стоят в шкафу.
+de koelkast, koelkasten | холодильник | Er staat nog soep in de *koelkast*. | В холодильнике ещё есть суп.
+de wasmachine, wasmachines | стиральная машина | De *wasmachine* is weer kapot. | Стиральная машина опять сломалась.
+de was | стирка, бельё | Ik doe vandaag de *was*. | Я сегодня стираю.
+de afwas | мытьё посуды | Wie doet vanavond de *afwas*? | Кто сегодня вечером моет посуду?
+het afval | мусор | Het *afval* wordt op dinsdag opgehaald. | Мусор забирают по вторникам.
+de vuilnisbak, vuilnisbakken | мусорное ведро | Gooi het maar in de *vuilnisbak*. | Выброси это в мусорное ведро.
+schoonmaken, heeft schoongemaakt | убирать, мыть | Ik moet de badkamer nog *schoonmaken*. | Мне ещё нужно вымыть ванную.
+opruimen, heeft opgeruimd | наводить порядок | Heb je je kamer al *opgeruimd*? | Ты уже убрал свою комнату?
+stofzuigen, heeft gestofzuigd | пылесосить | Kun jij even *stofzuigen*? | Можешь пропылесосить?
+repareren, heeft gerepareerd | чинить | De monteur heeft de lift *gerepareerd*. | Мастер починил лифт.
+kapot | сломанный | Mijn telefoon is *kapot*. | Мой телефон сломан.
+het gereedschap | инструменты | Heb jij *gereedschap* voor mij? | У тебя найдутся для меня инструменты?
+de stroom | электричество, ток | De *stroom* is uitgevallen. | Отключилось электричество.
+
+## eten | Food & drink | Еда и напитки
+het ontbijt | завтрак | Bij het *ontbijt* drink ik thee. | За завтраком я пью чай.
+de lunch, lunches | обед | Ik neem mijn *lunch* mee naar kantoor. | Я беру обед с собой в офис.
+het avondeten | ужин | Het *avondeten* is om zes uur. | Ужин в шесть часов.
+het brood, broden | хлеб | Het *brood* is bijna op. | Хлеб почти закончился.
+de boterham, boterhammen | бутерброд, ломоть хлеба | Hij eet twee *boterhammen* met kaas. | Он ест два бутерброда с сыром.
+de kaas, kazen | сыр | Deze *kaas* is lekker oud. | Этот сыр приятно выдержанный.
+het ei, eieren | яйцо | Wil je een gekookt *ei*? | Хочешь варёное яйцо?
+het vlees | мясо | Ik eet geen *vlees* meer. | Я больше не ем мясо.
+de vis, vissen | рыба | Op vrijdag kopen we *vis* op de markt. | По пятницам мы покупаем рыбу на рынке.
+de kip, kippen | курица | We eten vanavond *kip* met rijst. | Сегодня вечером едим курицу с рисом.
+de groente, groenten | овощи | Eet je *groente* even op. | Доешь овощи.
+het fruit | фрукты | Er ligt vers *fruit* op tafel. | На столе лежат свежие фрукты.
+de aardappel, aardappelen | картофель | Kun jij de *aardappelen* schillen? | Можешь почистить картошку?
+de rijst | рис | De *rijst* is gaar. | Рис готов.
+het toetje, toetjes | десерт | Wat eten we als *toetje*? | Что у нас на десерт?
+het koekje, koekjes | печенье | Wil je een *koekje* bij de koffie? | Хочешь печенье к кофе?
+de suiker | сахар | Ik drink koffie zonder *suiker*. | Я пью кофе без сахара.
+het zout | соль | Er moet nog wat *zout* in. | Сюда нужно ещё немного соли.
+het glas, glazen | стакан, стекло | Mag ik een *glas* water? | Можно стакан воды?
+het bord, borden | тарелка | Zet je *bord* maar op tafel. | Поставь тарелку на стол.
+het mes, messen | нож | Pas op, dat *mes* is scherp. | Осторожно, этот нож острый.
+de vork, vorken | вилка | Ik heb nog geen *vork*. | У меня ещё нет вилки.
+de lepel, lepels | ложка | Mag ik een schone *lepel*? | Можно чистую ложку?
+koken, heeft gekookt | готовить, варить | *Kook* jij vanavond? | Ты готовишь сегодня вечером?
+bakken, heeft gebakken | печь, жарить | We hebben samen een taart *gebakken*. | Мы вместе испекли торт.
+snijden, heeft gesneden | резать | Kun je het brood *snijden*? | Можешь нарезать хлеб?
+proeven, heeft geproefd | пробовать на вкус | Wil je even *proeven*? | Хочешь попробовать?
+bestellen, heeft besteld | заказывать | Hebben jullie al *besteld*? | Вы уже сделали заказ?
+de rekening, rekeningen | счёт | De *rekening* klopt niet. | Счёт неверный.
+het gerecht, gerechten | блюдо | Welk *gerecht* is niet pittig? | Какое блюдо не острое?
+lekker | вкусный, приятный | Dat ruikt *lekker*! | Вкусно пахнет!
+vers | свежий | Is de vis *vers*? | Рыба свежая?
+zoet | сладкий | De thee is te *zoet* voor mij. | Чай для меня слишком сладкий.
+pittig | острый | Deze soep is best *pittig*. | Этот суп довольно острый.
+de honger | голод | Ik heb echt *honger*. | Я правда хочу есть.
+de dorst | жажда | De kinderen hebben *dorst*. | Дети хотят пить.
+
+## winkel | Shopping & money | Покупки и деньги
+de boodschap, boodschappen | покупка (продукты) | Ik doe de *boodschappen* op zaterdag. | Я закупаюсь по субботам.
+de supermarkt, supermarkten | супермаркет | De *supermarkt* is tot tien uur open. | Супермаркет открыт до десяти.
+de markt, markten | рынок | Op de *markt* is fruit goedkoper. | На рынке фрукты дешевле.
+de prijs, prijzen | цена | De *prijs* staat op het kaartje. | Цена указана на ценнике.
+de korting, kortingen | скидка | Vandaag krijg je twintig procent *korting*. | Сегодня скидка двадцать процентов.
+de aanbieding, aanbiedingen | акция, спецпредложение | De luiers zijn deze week in de *aanbieding*. | Подгузники на этой неделе по акции.
+de kassa, kassa's | касса | Je kunt bij de *kassa* betalen. | Можно заплатить на кассе.
+de rij, rijen | очередь, ряд | Er staat een lange *rij*. | Стоит длинная очередь.
+het geld | деньги | Ik heb geen *geld* bij me. | У меня нет с собой денег.
+de portemonnee, portemonnees | кошелёк | Ik ben mijn *portemonnee* vergeten. | Я забыл кошелёк.
+de tas, tassen | сумка, пакет | Heeft u een *tas* nodig? | Вам нужен пакет?
+de maat, maten | размер | Welke *maat* heeft u? | Какой у вас размер?
+de kleur, kleuren | цвет | Heeft u dit in een andere *kleur*? | Есть это в другом цвете?
+de broek, broeken | брюки | Deze *broek* zit te strak. | Эти брюки слишком тесные.
+de jas, jassen | куртка, пальто | Het is koud, doe je *jas* aan. | Холодно, надень куртку.
+de schoen, schoenen | ботинок | Zijn *schoenen* zijn te klein. | Его ботинки малы.
+de trui, truien | свитер | Neem een warme *trui* mee. | Возьми тёплый свитер.
+het overhemd, overhemden | рубашка | Je *overhemd* hangt in de kast. | Твоя рубашка висит в шкафу.
+de jurk, jurken | платье | Wat een mooie *jurk*! | Какое красивое платье!
+het cadeau, cadeaus | подарок | Het *cadeau* is voor mijn zus. | Подарок для моей сестры.
+kopen, heeft gekocht | покупать | Waar heb je die jas *gekocht*? | Где ты купил эту куртку?
+verkopen, heeft verkocht | продавать | Ze *verkopen* hun oude auto. | Они продают свою старую машину.
+betalen, heeft betaald | платить | Heb jij al *betaald*? | Ты уже заплатил?
+kosten, heeft gekost | стоить | Wat *kost* een kaartje? | Сколько стоит билет?
+ruilen, heeft geruild | обменивать | U kunt het binnen dertig dagen *ruilen*. | Вы можете обменять это в течение тридцати дней.
+passen, heeft gepast | примерять, подходить | De schoenen *passen* precies. | Ботинки как раз впору.
+uitgeven, heeft uitgegeven | тратить | We hebben te veel geld *uitgegeven*. | Мы потратили слишком много денег.
+sparen, heeft gespaard | копить | We *sparen* voor een vakantie. | Мы копим на отпуск.
+goedkoop | дешёвый | Tweedehands is vaak *goedkoop*. | Подержанное часто стоит дёшево.
+duur | дорогой | Parkeren is hier erg *duur*. | Парковка здесь очень дорогая.
+gratis | бесплатный | Voor kinderen is het *gratis*. | Для детей это бесплатно.
+tweedehands | подержанный | We hebben een *tweedehands* fiets gekocht. | Мы купили подержанный велосипед.
+
+## kind | Child & school | Ребёнок и школа
+de school, scholen | школа | De *school* begint om half negen. | Школа начинается в половине девятого.
+de opvang | присмотр за детьми, продлёнка | Hij gaat na school naar de *opvang*. | После школы он идёт на продлёнку.
+de crèche, crèches | ясли | Onze dochter gaat drie dagen naar de *crèche*. | Наша дочь ходит в ясли три дня в неделю.
+de klas, klassen | класс | Er zitten twintig kinderen in de *klas*. | В классе двадцать детей.
+de juf, juffen | учительница | De *juf* is vandaag ziek. | Учительница сегодня больна.
+de meester, meesters | учитель (начальная школа) | Onze *meester* is heel streng. | Наш учитель очень строгий.
+de leerling, leerlingen | ученик | Elke *leerling* krijgt een boek. | Каждый ученик получает книгу.
+het huiswerk | домашнее задание | Heb je je *huiswerk* al gemaakt? | Ты уже сделал домашнее задание?
+de speeltuin, speeltuinen | детская площадка | Zullen we naar de *speeltuin* gaan? | Пойдём на площадку?
+het speelgoed | игрушки | Het *speelgoed* ligt overal. | Игрушки лежат повсюду.
+de glijbaan, glijbanen | горка | Hij durft niet van de *glijbaan*. | Он боится съезжать с горки.
+de schommel, schommels | качели | De *schommel* is bezet. | Качели заняты.
+de luier, luiers | подгузник | De *luiers* zijn bijna op. | Подгузники почти закончились.
+het rapport, rapporten | табель, отчёт | Ze heeft een mooi *rapport*. | У неё хороший табель.
+het schoolreisje, schoolreisjes | школьная поездка | Morgen gaat de klas op *schoolreisje*. | Завтра класс едет в школьную поездку.
+de vakantie, vakanties | каникулы, отпуск | De *vakantie* begint vrijdag. | Каникулы начинаются в пятницу.
+spelen, heeft gespeeld | играть | Mag hij bij ons komen *spelen*? | Можно ему прийти к нам поиграть?
+leren, heeft geleerd | учить, учиться | Ze *leert* nu lezen. | Она сейчас учится читать.
+tekenen, heeft getekend | рисовать | Ze *tekent* graag dieren. | Она любит рисовать животных.
+voorlezen, heeft voorgelezen | читать вслух | Papa gaat nog even *voorlezen*. | Папа сейчас ещё почитает вслух.
+huilen, heeft gehuild | плакать | Waarom *huil* je? | Почему ты плачешь?
+lachen, heeft gelachen | смеяться | We hebben zo hard *gelachen*. | Мы так сильно смеялись.
+troosten, heeft getroost | утешать | De juf heeft hem *getroost*. | Учительница его утешила.
+ruzie maken, heeft ruzie gemaakt | ссориться | De kinderen *maken* weer *ruzie*. | Дети опять ссорятся.
+luisteren, heeft geluisterd | слушать | Kun je even *luisteren*? | Можешь послушать?
+ophalen, heeft opgehaald | забирать | Wie gaat hem vandaag *ophalen*? | Кто сегодня его забирает?
+brengen, heeft gebracht | приносить, отводить | Ik *breng* hem elke ochtend naar school. | Я каждое утро отвожу его в школу.
+vergeten, is vergeten | забывать | Hij is zijn tas *vergeten*. | Он забыл сумку.
+braaf | послушный | Ze waren heel *braaf* vandaag. | Они сегодня были очень послушными.
+de beurt, beurten | очередь (чья-то) | Nu is het jouw *beurt*. | Теперь твоя очередь.
+het zwemdiploma, zwemdiploma's | диплом по плаванию | Bijna elk kind haalt hier een *zwemdiploma*. | Почти каждый ребёнок здесь получает диплом по плаванию.
+
+## lichaam | Body & health | Тело и здоровье
+het hoofd, hoofden | голова | Mijn *hoofd* doet pijn. | У меня болит голова.
+de buik, buiken | живот | Hij heeft pijn in zijn *buik*. | У него болит живот.
+de rug, ruggen | спина | Ik heb last van mijn *rug*. | Меня беспокоит спина.
+de arm, armen | рука (до кисти) | Ze heeft haar *arm* gebroken. | Она сломала руку.
+de hand, handen | кисть руки | Geef me even je *hand*. | Дай мне руку.
+het been, benen | нога | Zijn *been* zit in het gips. | Его нога в гипсе.
+de voet, voeten | стопа | Mijn *voeten* zijn koud. | У меня замёрзли ноги.
+de knie, knieën | колено | Hij is op zijn *knie* gevallen. | Он упал на колено.
+het oog, ogen | глаз | Er zit iets in mijn *oog*. | Мне что-то попало в глаз.
+het oor, oren | ухо | Ze heeft pijn aan haar *oor*. | У неё болит ухо.
+de keel, kelen | горло | Mijn *keel* doet pijn. | У меня болит горло.
+de tand, tanden | зуб | Er zit een *tand* los. | Один зуб шатается.
+de huisarts, huisartsen | семейный врач | De *huisarts* heeft morgen tijd. | У семейного врача завтра есть время.
+de tandarts, tandartsen | стоматолог | Ik moet naar de *tandarts*. | Мне нужно к стоматологу.
+het ziekenhuis, ziekenhuizen | больница | Ze ligt in het *ziekenhuis*. | Она лежит в больнице.
+de apotheek, apotheken | аптека | De *apotheek* sluit om zes uur. | Аптека закрывается в шесть.
+het medicijn, medicijnen | лекарство | Dit *medicijn* neem je voor het eten. | Это лекарство принимают до еды.
+de pijn, pijnen | боль | Waar heb je *pijn*? | Где у тебя болит?
+de koorts | температура, жар | Zij heeft al twee dagen *koorts*. | У неё уже два дня температура.
+de griep | грипп | Half de klas heeft *griep*. | У половины класса грипп.
+de verkoudheid, verkoudheden | простуда | Het is gewoon een *verkoudheid*. | Это просто простуда.
+hoesten, heeft gehoest | кашлять | Hij *hoest* de hele nacht. | Он кашляет всю ночь.
+niezen, heeft geniesd | чихать | Ik moet steeds *niezen*. | Я всё время чихаю.
+vallen, is gevallen | падать | Ze is van de trap *gevallen*. | Она упала с лестницы.
+breken, heeft gebroken | ломать | Ik heb mijn teen *gebroken*. | Я сломал палец на ноге.
+bloeden, heeft gebloed | кровоточить | Je vinger *bloedt*. | У тебя палец кровоточит.
+bewegen, heeft bewogen | двигать, двигаться | Je moet meer *bewegen*. | Тебе нужно больше двигаться.
+uitrusten, heeft uitgerust | отдыхать | Ga maar even *uitrusten*. | Иди немного отдохни.
+gezond | здоровый | Fietsen is heel *gezond*. | Ездить на велосипеде очень полезно.
+ziek | больной | Ben je weer *ziek*? | Ты опять болеешь?
+moe | уставший | Ik ben *moe* na het sporten. | Я устал после тренировки.
+misselijk | подташнивает | Ik word *misselijk* in de auto. | Меня укачивает в машине.
+zwanger | беременная | Mijn collega is *zwanger*. | Моя коллега беременна.
+de wond, wonden | рана | De *wond* is schoon. | Рана чистая.
+de pleister, pleisters | пластырь | Wil je een *pleister*? | Хочешь пластырь?

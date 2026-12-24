@@ -1,0 +1,226 @@
+## gevoel | Feelings & character | Чувства и характер
+blij | рад, радостный | Ik ben *blij* dat je er bent. | Я рад, что ты здесь.
+boos | сердитый | Ben je *boos* op mij? | Ты на меня сердишься?
+verdrietig | грустный | Ze is *verdrietig* omdat oma weggaat. | Ей грустно, потому что бабушка уезжает.
+bang | испуганный | Hij is *bang* voor honden. | Он боится собак.
+zenuwachtig | нервный, взволнованный | Ik word *zenuwachtig* van bellen. | Я нервничаю, когда звоню.
+verbaasd | удивлённый | Ik was echt *verbaasd*. | Я был по-настоящему удивлён.
+tevreden | довольный | Bent u *tevreden* met uw nieuwe huis? | Вы довольны новым домом?
+trots | гордый | We zijn *trots* op je. | Мы тобой гордимся.
+eenzaam | одинокий | In het begin voelde ik me *eenzaam*. | Вначале я чувствовал себя одиноко.
+aardig | приятный, любезный | Onze buren zijn heel *aardig*. | Наши соседи очень приятные.
+vriendelijk | дружелюбный | Wat een *vriendelijke* man! | Какой дружелюбный мужчина!
+lief | милый, добрый | Wat *lief* van je! | Как мило с твоей стороны!
+verlegen | застенчивый | Ze is een beetje *verlegen*. | Она немного стесняется.
+eerlijk | честный | *Eerlijk* gezegd weet ik het niet. | Честно говоря, я не знаю.
+streng | строгий | Zijn vader is best *streng*. | Его отец довольно строгий.
+slim | умный | Dat is een *slim* idee. | Это умная идея.
+grappig | забавный | Dat was echt *grappig*. | Это было правда смешно.
+nieuwsgierig | любопытный | Ik ben *nieuwsgierig* naar je verhaal. | Мне любопытно услышать твою историю.
+voelen, heeft gevoeld | чувствовать | Ik *voel* me vandaag beter. | Сегодня я чувствую себя лучше.
+hopen, heeft gehoopt | надеяться | Ik *hoop* dat het lukt. | Надеюсь, что получится.
+houden van, heeft gehouden van | любить | Ik *hou van* de zomer. | Я люблю лето.
+haten, heeft gehaat | ненавидеть | Ik *haat* wachten. | Ненавижу ждать.
+schrikken, is geschrokken | испугаться | Ik ben me rot *geschrokken*. | Я до смерти испугался.
+zich zorgen maken, heeft zich zorgen gemaakt | беспокоиться | *Maak* je geen *zorgen*. | Не беспокойся.
+wennen aan, is gewend aan | привыкать к | Ik moet nog *wennen aan* het weer. | Мне ещё надо привыкнуть к погоде.
+het gevoel, gevoelens | чувство | Ik heb er een goed *gevoel* over. | У меня хорошее предчувствие на этот счёт.
+de verrassing, verrassingen | сюрприз | Wat een leuke *verrassing*! | Какой приятный сюрприз!
+de smaak, smaken | вкус | Dat is een kwestie van *smaak*. | Это дело вкуса.
+
+## praten | Talking & thinking | Говорить и думать
+zeggen, heeft gezegd | сказать | Wat heeft hij *gezegd*? | Что он сказал?
+praten, heeft gepraat | разговаривать | We hebben lang *gepraat*. | Мы долго разговаривали.
+vertellen, heeft verteld | рассказывать | *Vertel* eens, hoe was het? | Расскажи, как всё прошло?
+vragen, heeft gevraagd | спрашивать, просить | Mag ik je iets *vragen*? | Можно тебя кое о чём спросить?
+antwoorden, heeft geantwoord | отвечать | Hij heeft nog niet *geantwoord*. | Он ещё не ответил.
+het antwoord, antwoorden | ответ | Ik wacht nog op *antwoord*. | Я ещё жду ответа.
+de vraag, vragen | вопрос | Ik heb nog één *vraag*. | У меня ещё один вопрос.
+uitleggen, heeft uitgelegd | объяснять | Kunt u dat nog een keer *uitleggen*? | Можете объяснить это ещё раз?
+begrijpen, heeft begrepen | понимать | Ik *begrijp* het niet helemaal. | Я не совсем понимаю.
+bedoelen, heeft bedoeld | иметь в виду | Wat *bedoel* je? | Что ты имеешь в виду?
+betekenen, heeft betekend | означать | Wat *betekent* dit woord? | Что означает это слово?
+herhalen, heeft herhaald | повторять | Kunt u dat *herhalen*? | Можете повторить?
+verstaan, heeft verstaan | расслышать, разобрать речь | Sorry, ik heb je niet *verstaan*. | Извини, я тебя не расслышал.
+denken, heeft gedacht | думать | Ik *denk* dat het morgen kan. | Думаю, завтра получится.
+weten, heeft geweten | знать | *Weet* jij hoe laat het is? | Ты знаешь, который час?
+geloven, heeft geloofd | верить | Ik *geloof* je niet! | Я тебе не верю!
+onthouden, heeft onthouden | запоминать | Ik kan die naam niet *onthouden*. | Не могу запомнить это имя.
+zich herinneren, heeft zich herinnerd | помнить, вспоминать | *Herinner* je je onze oude buren? | Ты помнишь наших старых соседей?
+beslissen, heeft beslist | решать | Jij mag *beslissen*. | Решай ты.
+kiezen, heeft gekozen | выбирать | Ik kan niet *kiezen*. | Не могу выбрать.
+beloven, heeft beloofd | обещать | Dat heb je *beloofd*! | Ты это обещал!
+bedanken, heeft bedankt | благодарить | Ik wil je *bedanken* voor je hulp. | Хочу поблагодарить тебя за помощь.
+feliciteren, heeft gefeliciteerd | поздравлять | We gaan oma *feliciteren*. | Мы идём поздравить бабушку.
+klagen, heeft geklaagd | жаловаться | Hij *klaagt* altijd over het weer. | Он всегда жалуется на погоду.
+discussiëren, heeft gediscussieerd | обсуждать, спорить | We hebben lang *gediscussieerd*. | Мы долго обсуждали.
+het verhaal, verhalen | история, рассказ | Wat een mooi *verhaal*. | Какая красивая история.
+de mening, meningen | мнение | Wat is jouw *mening*? | Каково твоё мнение?
+het nieuws | новости | Heb je het *nieuws* gehoord? | Ты слышал новость?
+de taal, talen | язык | Nederlands is een mooie *taal*. | Нидерландский красивый язык.
+het woord, woorden | слово | Ik ken dit *woord* niet. | Я не знаю этого слова.
+de fout, fouten | ошибка | Ik maak nog veel *fouten*. | Я ещё делаю много ошибок.
+het idee, ideeën | идея | Dat is een goed *idee*. | Это хорошая идея.
+gelijk hebben, heeft gelijk gehad | быть правым | Je *hebt* helemaal *gelijk*. | Ты совершенно прав.
+
+## doen | Everyday verbs | Глаголы на каждый день
+opstaan, is opgestaan | вставать | Ik moet morgen vroeg *opstaan*. | Завтра мне нужно рано встать.
+wakker worden, is wakker geworden | просыпаться | Ik ben om zes uur *wakker geworden*. | Я проснулся в шесть.
+douchen, heeft gedoucht | принимать душ | Ik ga even *douchen*. | Пойду приму душ.
+aankleden, heeft aangekleed | одевать | Ik moet de kinderen nog *aankleden*. | Мне ещё нужно одеть детей.
+aandoen, heeft aangedaan | надевать; включать | Kun je het licht *aandoen*? | Можешь включить свет?
+uitdoen, heeft uitgedaan | снимать; выключать | Heb je het licht *uitgedaan*? | Ты выключил свет?
+slapen, heeft geslapen | спать | Heb je goed *geslapen*? | Ты хорошо спал?
+eten, heeft gegeten | есть | Hebben jullie al *gegeten*? | Вы уже поели?
+drinken, heeft gedronken | пить | Wat wil je *drinken*? | Что будешь пить?
+gebruiken, heeft gebruikt | использовать | Mag ik je telefoon even *gebruiken*? | Можно воспользоваться твоим телефоном?
+krijgen, heeft gekregen | получать | Ik heb een mail *gekregen*. | Я получил письмо.
+geven, heeft gegeven | давать | Kun je me het zout *geven*? | Можешь передать мне соль?
+nemen, heeft genomen | брать | Ik *neem* de soep van de dag. | Я возьму суп дня.
+pakken, heeft gepakt | брать, хватать, собирать | Ik *pak* even mijn jas. | Я сейчас возьму куртку.
+zetten, heeft gezet | ставить | Zal ik koffie *zetten*? | Сварить кофе?
+leggen, heeft gelegd | класть | *Leg* het maar op tafel. | Положи это на стол.
+hangen, heeft gehangen | висеть, вешать | De jassen *hangen* in de gang. | Куртки висят в коридоре.
+staan, heeft gestaan | стоять | De auto *staat* voor de deur. | Машина стоит у двери.
+liggen, heeft gelegen | лежать | Je bril *ligt* op de tafel. | Твои очки лежат на столе.
+zitten, heeft gezeten | сидеть, находиться | Er *zit* melk in de koffie. | В кофе есть молоко.
+openen, heeft geopend | открывать | Ze *openen* morgen een nieuwe winkel. | Завтра они открывают новый магазин.
+sluiten, heeft gesloten | закрывать | De winkel is op zondag *gesloten*. | В воскресенье магазин закрыт.
+kijken, heeft gekeken | смотреть | *Kijk* eens wat ik gevonden heb. | Смотри, что я нашёл.
+zien, heeft gezien | видеть | Heb je mijn sleutels *gezien*? | Ты видел мои ключи?
+horen, heeft gehoord | слышать | Ik *hoor* je niet goed. | Я тебя плохо слышу.
+meenemen, heeft meegenomen | брать с собой | Zal ik iets *meenemen*? | Принести что-нибудь с собой?
+terugkomen, is teruggekomen | возвращаться | Wanneer *kom* je *terug*? | Когда ты вернёшься?
+weggaan, is weggegaan | уходить | We moeten zo *weggaan*. | Нам скоро уходить.
+binnenkomen, is binnengekomen | входить | Mag ik even *binnenkomen*? | Можно войти?
+blijven, is gebleven | оставаться | *Blijf* je eten? | Останешься поесть?
+gebeuren, is gebeurd | происходить | Wat is er *gebeurd*? | Что случилось?
+meedoen, heeft meegedaan | участвовать | Wil je *meedoen*? | Хочешь поучаствовать?
+doorgaan, is doorgegaan | продолжаться, состояться | Het feest kan niet *doorgaan*. | Праздник не состоится.
+lenen, heeft geleend | одалживать, брать взаймы | Mag ik je fiets *lenen*? | Можно одолжить твой велосипед?
+teruggeven, heeft teruggegeven | возвращать | Ik moet dit boek nog *teruggeven*. | Мне ещё нужно вернуть эту книгу.
+nodig hebben, heeft nodig gehad | нуждаться | Ik *heb* je hulp *nodig*. | Мне нужна твоя помощь.
+
+## hoe | Qualities | Какой и как
+groot | большой | Hun tuin is heel *groot*. | У них очень большой сад.
+klein | маленький | Mijn kamer is te *klein*. | Моя комната слишком маленькая.
+nieuw | новый | Is dat een *nieuwe* fiets? | Это новый велосипед?
+oud | старый | Hoe *oud* is je zoon? | Сколько лет твоему сыну?
+mooi | красивый | Wat een *mooi* uitzicht! | Какой красивый вид!
+lelijk | некрасивый | Ik vind dat gebouw *lelijk*. | По-моему, это здание некрасивое.
+moeilijk | трудный | De uitspraak is *moeilijk*. | Произношение трудное.
+makkelijk | лёгкий, простой | Dat is *makkelijk* te onthouden. | Это легко запомнить.
+belangrijk | важный | Slaap is heel *belangrijk*. | Сон очень важен.
+handig | удобный, практичный | Dat is een *handige* app. | Это удобное приложение.
+snel | быстрый | Kun je *snel* komen? | Можешь быстро прийти?
+langzaam | медленный | Kunt u iets *langzamer* praten? | Можете говорить чуть медленнее?
+zwaar | тяжёлый | Die koffer is veel te *zwaar*. | Этот чемодан слишком тяжёлый.
+licht | лёгкий, светлый | Het is al *licht* buiten. | На улице уже светло.
+hard | твёрдый, громкий, сильный | Praat niet zo *hard*. | Не говори так громко.
+zacht | мягкий, тихий | Deze deken is lekker *zacht*. | Это одеяло приятно мягкое.
+schoon | чистый | Zijn je handen *schoon*? | У тебя чистые руки?
+vies | грязный, противный | Je broek is *vies*. | У тебя грязные штаны.
+leeg | пустой | De fles is *leeg*. | Бутылка пустая.
+vol | полный | De trein zit *vol*. | Поезд переполнен.
+hetzelfde | одно и то же | Dat is niet *hetzelfde*. | Это не одно и то же.
+anders | другой, иначе | Ik wil het liever *anders*. | Я бы хотел иначе.
+bijzonder | особенный | Vandaag is een *bijzondere* dag. | Сегодня особенный день.
+gewoon | обычный, просто | Doe maar *gewoon*. | Веди себя просто, без выкрутасов.
+raar | странный | Dat klinkt een beetje *raar*. | Это звучит немного странно.
+fijn | приятный, хороший | Wat *fijn* dat je er bent! | Как хорошо, что ты здесь!
+goed | хороший, хорошо | Dat gaat heel *goed*. | Дела идут очень хорошо.
+slecht | плохой, плохо | Ik heb *slecht* geslapen. | Я плохо спал.
+beter | лучше | Voel je je al *beter*? | Тебе уже лучше?
+genoeg | достаточно | Heb je *genoeg* gegeten? | Ты наелся?
+mogelijk | возможный | Is dat *mogelijk* op vrijdag? | Это возможно в пятницу?
+nodig | нужный | Dat is niet *nodig*. | В этом нет необходимости.
+open | открытый | Is de winkel nog *open*? | Магазин ещё открыт?
+dicht | закрытый | De deur is *dicht*. | Дверь закрыта.
+
+## klein | Small words that matter | Маленькие, но важные слова
+misschien | может быть | *Misschien* kom ik later. | Может быть, я приду позже.
+eigenlijk | вообще-то, собственно | Ik heb *eigenlijk* geen tijd. | Вообще-то у меня нет времени.
+natuurlijk | конечно | *Natuurlijk* mag dat. | Конечно, можно.
+waarschijnlijk | вероятно | Het gaat *waarschijnlijk* regenen. | Вероятно, пойдёт дождь.
+helaas | к сожалению | *Helaas* kan ik niet komen. | К сожалению, я не могу прийти.
+gelukkig | к счастью; счастливый | *Gelukkig* is er niets gebeurd. | К счастью, ничего не случилось.
+trouwens | кстати | *Trouwens*, heb jij zijn nummer? | Кстати, у тебя есть его номер?
+bijvoorbeeld | например | We kunnen *bijvoorbeeld* naar zee gaan. | Можем, например, поехать на море.
+vooral | особенно, прежде всего | Ik lees *vooral* in de trein. | Я читаю в основном в поезде.
+ongeveer | примерно | Het duurt *ongeveer* een uur. | Это занимает примерно час.
+allebei | оба | We werken *allebei*. | Мы оба работаем.
+samen | вместе | Zullen we *samen* gaan? | Пойдём вместе?
+alleen | один; только | Ik ben vanavond *alleen* thuis. | Сегодня вечером я дома один.
+ook | тоже | Ik kom *ook*. | Я тоже приду.
+nog | ещё | Wil je *nog* koffie? | Хочешь ещё кофе?
+weer | снова | Ben je daar *weer*? | Ты снова тут?
+even | на минутку, быстренько | Mag ik *even* kijken? | Можно взглянуть?
+toch | всё-таки; ведь | Je komt *toch* ook? | Ты ведь тоже придёшь?
+wel | всё же, как раз (подтверждает) | Dat kan *wel*. | Это вполне возможно.
+liever | лучше, предпочтительнее | Ik drink *liever* thee. | Я предпочитаю чай.
+graag | охотно, с удовольствием | Ik help je *graag*. | Я с удовольствием тебе помогу.
+want | потому что (порядок слов прямой) | Ik blijf thuis, *want* ik ben ziek. | Я остаюсь дома, потому что болею.
+omdat | потому что (глагол в конец) | Ik blijf thuis *omdat* ik ziek ben. | Я остаюсь дома, потому что болею.
+dus | поэтому, значит | Het regent, *dus* we blijven binnen. | Идёт дождь, поэтому мы остаёмся дома.
+daarom | поэтому | Ik ben moe, *daarom* ga ik naar bed. | Я устал, поэтому иду спать.
+maar | но; давай (смягчает) | Ik wil wel, *maar* ik kan niet. | Я хочу, но не могу.
+als | если, когда | Bel me *als* je thuis bent. | Позвони, когда будешь дома.
+toen | когда (один раз в прошлом); тогда | *Toen* ik klein was, woonde ik in een dorp. | Когда я был маленьким, я жил в деревне.
+voordat | прежде чем | Was je handen *voordat* je eet. | Вымой руки, прежде чем есть.
+iemand | кто-то | Is er *iemand* thuis? | Кто-нибудь дома?
+niemand | никто | Er was *niemand* op kantoor. | В офисе никого не было.
+iets | что-то | Wil je *iets* drinken? | Хочешь что-нибудь выпить?
+niets | ничего | Ik heb *niets* gehoord. | Я ничего не слышал.
+ergens | где-то | Heb je dat *ergens* gelezen? | Ты это где-то прочитал?
+nergens | нигде | Ik kan mijn bril *nergens* vinden. | Нигде не могу найти очки.
+overal | везде | Er liggen *overal* bladeren. | Повсюду лежат листья.
+iedereen | все, каждый | *Iedereen* is welkom. | Приглашаются все.
+elkaar | друг друга | We zien *elkaar* elke week. | Мы видимся каждую неделю.
+
+## regel | Official matters | Документы и дела
+de gemeente, gemeenten | муниципалитет | Ik heb een brief van de *gemeente* gekregen. | Я получил письмо из муниципалитета.
+de brief, brieven | письмо | Deze *brief* is belangrijk. | Это письмо важное.
+het formulier, formulieren | бланк, анкета | Wilt u dit *formulier* invullen? | Заполните, пожалуйста, этот бланк.
+invullen, heeft ingevuld | заполнять | Ik heb alles online *ingevuld*. | Я всё заполнил онлайн.
+de handtekening, handtekeningen | подпись | Hier moet nog een *handtekening*. | Здесь нужна ещё подпись.
+ondertekenen, heeft ondertekend | подписывать | U moet het contract nog *ondertekenen*. | Вам ещё нужно подписать договор.
+het adres, adressen | адрес | Klopt dit *adres* nog? | Этот адрес ещё верный?
+de verzekering, verzekeringen | страховка | De *verzekering* betaalt een deel. | Страховая оплачивает часть.
+de belasting, belastingen | налог | In maart doe ik mijn *belasting*. | В марте я подаю налоговую декларацию.
+de afvalpas, afvalpassen | карта для мусорных контейнеров | Zonder *afvalpas* gaat de container niet open. | Без карты контейнер не откроется.
+de vergunning, vergunningen | разрешение | Heb je een *vergunning* voor de auto? | У тебя есть парковочное разрешение на машину?
+de boete, boetes | штраф | Ik heb een *boete* gekregen. | Я получил штраф.
+het pakket, pakketten | посылка | Er ligt een *pakket* voor u klaar. | Для вас лежит посылка.
+bezorgen, heeft bezorgd | доставлять | Het pakket wordt morgen *bezorgd*. | Посылку доставят завтра.
+de aanvraag, aanvragen | заявление | Uw *aanvraag* is goedgekeurd. | Ваше заявление одобрено.
+aanvragen, heeft aangevraagd | подавать заявление, запрашивать | Ik wil een nieuw paspoort *aanvragen*. | Я хочу подать на новый паспорт.
+de kosten | расходы, стоимость | De *kosten* zijn voor de huurder. | Расходы несёт арендатор.
+opzeggen, heeft opgezegd | расторгать, отказываться от | Ik wil mijn abonnement *opzeggen*. | Я хочу отменить подписку.
+het abonnement, abonnementen | абонемент, подписка | Het *abonnement* loopt een jaar. | Подписка действует год.
+geldig | действительный | Is dit kaartje nog *geldig*? | Этот билет ещё действителен?
+verplicht | обязательный | Een helm is hier niet *verplicht*. | Шлем здесь не обязателен.
+de regel, regels | правило | Dat zijn nu eenmaal de *regels*. | Такие уж правила.
+toestaan, heeft toegestaan | разрешать | Roken is hier niet *toegestaan*. | Курить здесь запрещено.
+
+## digitaal | Phone & internet | Телефон и интернет
+de telefoon, telefoons | телефон | Mijn *telefoon* is bijna leeg. | Мой телефон почти разряжен.
+de oplader, opladers | зарядка | Heb je een *oplader* voor mij? | У тебя есть зарядка для меня?
+opladen, heeft opgeladen | заряжать | Ik moet mijn telefoon *opladen*. | Мне надо зарядить телефон.
+het bericht, berichten | сообщение | Ik stuur je een *bericht*. | Я пришлю тебе сообщение.
+het wachtwoord, wachtwoorden | пароль | Ik ben mijn *wachtwoord* vergeten. | Я забыл пароль.
+de afbeelding, afbeeldingen | изображение | De *afbeelding* is niet scherp. | Изображение нечёткое.
+het scherm, schermen | экран | Het *scherm* is gebarsten. | Экран треснул.
+het bestand, bestanden | файл | Kun je me het *bestand* sturen? | Можешь прислать мне файл?
+bellen, heeft gebeld | звонить | Ik heb je gisteren *gebeld*. | Я звонил тебе вчера.
+opbellen, heeft opgebeld | позвонить кому-то | Ik *bel* je morgen *op*. | Я позвоню тебе завтра.
+sturen, heeft gestuurd | отправлять | Heb je de foto *gestuurd*? | Ты отправил фото?
+ontvangen, heeft ontvangen | получать | Heeft u mijn mail *ontvangen*? | Вы получили моё письмо?
+downloaden, heeft gedownload | скачивать | Ik heb de app *gedownload*. | Я скачал приложение.
+inloggen, heeft ingelogd | входить в систему | Ik kan niet *inloggen*. | Не могу войти в систему.
+opslaan, heeft opgeslagen | сохранять | Vergeet het niet *op te slaan*. | Не забудь сохранить.
+delen, heeft gedeeld | делиться | Kun je de locatie *delen*? | Можешь поделиться геолокацией?
+aanzetten, heeft aangezet | включать | *Zet* de tv maar even *aan*. | Включи телевизор.
+uitzetten, heeft uitgezet | выключать | Kun je het geluid *uitzetten*? | Можешь выключить звук?
+het geluid, geluiden | звук | Ik hoor geen *geluid*. | Я не слышу звука.
+de verbinding, verbindingen | связь, соединение | De *verbinding* is slecht. | Связь плохая.
+de wifi | вайфай | De *wifi* doet het niet. | Вайфай не работает.

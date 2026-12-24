@@ -14,15 +14,21 @@
  * Tab "Errors" (created automatically): one row per mistake, appended by action "errors", deduplicated by key.
  *   key | date | source | scene | original | corrected | rule | why_ru | level | added
  *
- * Key vault: action "keys" returns GEMINI_KEY to a device that knows the TOKEN. Keys live only in Script Properties.
+ *   gs|<unit>              grammar rule: best score and review schedule  (last write wins)
+ *   fx|<rule>, dl          AI lessons and three-pass dialogues
+ *   Word cards are ordinary c| rows: c|w~<word>:rec and c|w~<word>:pro.
+ *
+ * Key vault: action "keys" returns GEMINI_KEY and GEMINI_FREE_KEY to a device that knows the TOKEN. Keys live only in Script Properties.
  *
  * Setup: Project Settings > Script Properties:
  *          TOKEN       a long random string (typed once per device in the app)
- *          GEMINI_KEY  your Gemini API key   (optional)
+ *          GEMINI_KEY       your paid Gemini API key                                  (optional)
+ *          GEMINI_FREE_KEY  key of a free-tier project; the app tries it first        (optional)
  *        Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone. Copy the /exec URL into the app.
  *        After editing this file: Deploy > Manage deployments > Edit > Version: New version (the URL stays the same).
  */
 const TOKEN_FALLBACK = 'CHANGE_ME_TO_A_LONG_RANDOM_STRING';   // never accepted: set the TOKEN script property
+function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k); }
 function token_() { return PropertiesService.getScriptProperties().getProperty('TOKEN') || TOKEN_FALLBACK; }
 const TAB = 'Progress';
 const ERR_TAB = 'Errors';
@@ -151,7 +157,7 @@ function doPost(e) {
   if (!req || token_() === TOKEN_FALLBACK || req.token !== token_()) { Utilities.sleep(800); return json_({ error: 'bad token' }); }
 
   if (req.action === 'keys') {
-    return json_({ ok: true, gemini: PropertiesService.getScriptProperties().getProperty('GEMINI_KEY') || '' });
+    return json_({ ok: true, gemini: prop_('GEMINI_KEY') || '', geminiFree: prop_('GEMINI_FREE_KEY') || '' });
   }
 
   const lock = LockService.getScriptLock();

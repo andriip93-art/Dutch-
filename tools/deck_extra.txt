@@ -1,0 +1,159 @@
+## gesprek | Keep it going | Het gesprek gaande houden | Вопрос в ответ, реакция, смена темы
+gs01 | A2 | chunk | Вернуть вопрос собеседнику | En hoe is dat bij jullie? | А как это у вас? | hoe is dat bij jullie
+gs02 | A2 | imp | Попросить рассказать подробнее | Vertel eens, hoe ging het? | Расскажи, как всё прошло? | Vertel eens
+gs03 | A2 | vraag | Уточнить, что имели в виду | Hoe bedoel je dat precies? | Что именно ты имеешь в виду? | Hoe bedoel je | Hoe bedoel je?
+gs04 | A2 | chunk | Показать, что слушаете и удивлены | O ja? Dat wist ik niet. | Правда? Я этого не знал. | Dat wist ik niet
+gs05 | A2 | chunk | Выиграть секунду на раздумье | Eh, goede vraag, even denken. | Эм, хороший вопрос, дай подумать. | goede vraag
+gs06 | A2 | chunk | Объяснить слово, которое забыли | Het is een soort lamp voor buiten. | Это вроде лампы для улицы. | een soort
+gs07 | B1 | chunk | Сказать другими словами | Met andere woorden: het gaat niet door. | Другими словами: это не состоится. | Met andere woorden
+gs08 | A2 | chunk | Мягко сменить тему | Trouwens, hoe gaat het met je ouders? | Кстати, как твои родители? | Trouwens
+gs09 | B1 | chunk | Вернуться к теме | Waar waren we ook alweer? | На чём мы остановились? | Waar waren we ook alweer
+gs10 | A2 | chunk | Сказать, что с вами то же самое | Dat heb ik ook! | У меня так же! | Dat heb ik ook
+gs11 | A2 | V2 | Сказать, что вы это понимаете | Dat snap ik helemaal. | Прекрасно это понимаю. | Dat snap ik | Dat begrijp ik helemaal.
+gs12 | A2 | perf | Спросить, пробовал ли собеседник | Heb je dat weleens geprobeerd? | Ты это когда-нибудь пробовал? | weleens geprobeerd
+gs13 | A2 | vraag | Спросить о впечатлении | Hoe was het daar? | Как там было? | Hoe was het
+gs14 | A2 | vraag | Попросить совет | Wat zou jij doen? | Что бы ты сделал? | Wat zou jij doen
+gs15 | B1 | chunk | Попросить посоветовать место | Heb je misschien een tip voor een leuk restaurant? | Может, посоветуешь хороший ресторан? | een tip voor
+gs16 | A2 | chunk | Согласиться: я тоже нет | Ik ook niet. | Я тоже нет. | Ik ook niet
+gs17 | A2 | V2 | Начать прощаться | Nou, ik moet weer eens gaan. | Ну, мне пора. | ik moet weer eens gaan
+gs18 | A2 | chunk | Закончить тепло | Leuk om je even te spreken! | Приятно было поговорить! | Leuk om je even te spreken
+gs19 | B1 | bijzin | Попросить остановиться, если говорите непонятно | Zeg het maar als ik niet duidelijk ben. | Скажи, если я непонятно объясняю. | als ik niet duidelijk ben
+gs20 | A2 | chunk | Показать, что следите за рассказом | En toen? | И что потом? | En toen
+## mening | Opinions | Je mening geven | Мнение, согласие, вежливое несогласие
+me01 | A2 | bijzin | Сказать своё мнение | Ik denk dat het een goed plan is. | Думаю, это хороший план. | Ik denk dat
+me02 | A2 | chunk | Начать с «по-моему» | Volgens mij klopt dat niet. | По-моему, это не так. | Volgens mij
+me03 | A2 | vraag | Спросить мнение | Wat vind jij ervan? | Что ты об этом думаешь? | Wat vind jij ervan
+me04 | A2 | chunk | Полностью согласиться | Daar ben ik het mee eens. | Я с этим согласен. | mee eens
+me05 | B1 | neg | Вежливо не согласиться | Daar ben ik het niet helemaal mee eens. | Я не совсем с этим согласен. | niet helemaal mee eens
+me06 | A2 | chunk | Сказать «и да, и нет» | Ja en nee, het hangt ervan af. | И да, и нет, зависит от ситуации. | het hangt ervan af
+me07 | B1 | chunk | Признать правоту и возразить | Je hebt gelijk, maar het kost wel veel tijd. | Ты прав, но это занимает много времени. | Je hebt gelijk, maar
+me08 | A2 | V2 | Назвать предпочтение | Ik ga liever met de trein. | Я лучше поеду на поезде. | Ik ga liever
+me09 | A2 | chunk | Сказать, что что-то кажется хорошим | Dat lijkt me leuk. | По-моему, это звучит здорово. | Dat lijkt me
+me10 | A2 | neg | Сказать, что это не ваше | Dat is niks voor mij. | Это не для меня. | niks voor mij
+me11 | B1 | bijzin | Объяснить причину | Ik vind het fijn omdat het zo rustig is. | Мне нравится, потому что там так спокойно. | omdat het zo rustig is
+me12 | A2 | chunk | Сказать, что вам всё равно | Mij maakt het niet zoveel uit. | Мне не так уж важно. | niet zoveel uit
+me13 | B1 | chunk | Сказать «с одной стороны» | Aan de ene kant is het handig, aan de andere kant duur. | С одной стороны удобно, с другой дорого. | Aan de ene kant
+me14 | A2 | V2 | Сказать, что ещё не решили | Ik moet er nog even over nadenken. | Мне надо ещё об этом подумать. | over nadenken
+me15 | A2 | chunk | Сказать «на твоём месте» | Als ik jou was, zou ik even bellen. | На твоём месте я бы позвонил. | Als ik jou was
+me16 | B1 | chunk | Сказать «честно говоря» | Eerlijk gezegd vond ik het een beetje saai. | Честно говоря, мне было скучновато. | Eerlijk gezegd
+## verhaal | Telling a story | Vertellen wat er gebeurde | Рассказать, что случилось
+ve01 | A2 | perf | Начать историю | Weet je wat ik gisteren heb meegemaakt? | Знаешь, что со мной вчера случилось? | heb meegemaakt
+ve02 | A2 | chunk | Поставить время: на прошлой неделе | Vorige week was ik in Utrecht. | На прошлой неделе я был в Утрехте. | Vorige week
+ve03 | A2 | V2 | Сказать «сначала» | Eerst hebben we koffie gedronken. | Сначала мы попили кофе. | Eerst hebben we
+ve04 | A2 | V2 | Сказать «потом» | Daarna zijn we naar de markt gegaan. | Потом мы пошли на рынок. | Daarna zijn we
+ve05 | A2 | V2 | Ввести неожиданность | Opeens begon het te regenen. | Вдруг начался дождь. | Opeens begon
+ve06 | A2 | chunk | Закончить: в итоге | Uiteindelijk is alles goed gekomen. | В итоге всё закончилось хорошо. | Uiteindelijk
+ve07 | B1 | bijzin | Описать момент | Toen ik thuiskwam, was de deur open. | Когда я пришёл домой, дверь была открыта. | Toen ik thuiskwam
+ve08 | A2 | chunk | Описать обстановку | Er waren heel veel mensen. | Было очень много людей. | Er waren
+ve09 | A2 | chunk | Сказать, что было весело | We hebben zo gelachen! | Мы так смеялись! | zo gelachen
+ve10 | B1 | perf | Сказать, что планы сорвались | Het is helaas niet gelukt. | К сожалению, не получилось. | niet gelukt
+ve11 | A2 | V2 | Рассказать, как было раньше | Vroeger woonden we in een flat. | Раньше мы жили в многоэтажке. | Vroeger woonden we
+ve12 | A2 | perf | Рассказать об ошибке | Ik heb me in de tijd vergist. | Я перепутал время. | me in de tijd vergist
+ve13 | A2 | chunk | Сказать, что это заняло время | Het duurde bijna een uur. | Это заняло почти час. | Het duurde
+ve14 | A2 | vraag | Спросить, случалось ли такое | Is jou dat ook weleens overkomen? | С тобой такое бывало? | weleens overkomen
+## gemeente | Town hall & bank | Gemeente, post en bank | Документы, запись, посылки
+gm01 | A2 | chunk | Сказать, что у вас запись | Ik heb een afspraak om kwart over tien. | У меня запись на четверть одиннадцатого. | een afspraak om
+gm02 | A2 | modaal | Попросить новый паспорт | Ik wil graag een nieuw paspoort aanvragen. | Я хочу подать на новый паспорт. | aanvragen
+gm03 | A2 | vraag | Спросить, что взять с собой | Wat moet ik meenemen? | Что мне нужно взять с собой? | moet ik meenemen
+gm04 | A2 | modaal | Спросить, можно ли онлайн | Kan ik dat ook online regelen? | Это можно уладить онлайн? | online regelen
+gm05 | A2 | chunk | Сказать, что не понимаете письмо | Ik heb deze brief gekregen, maar ik begrijp hem niet. | Я получил это письмо, но не понимаю его. | ik begrijp hem niet
+gm06 | A2 | vraag | Спросить, где подписать | Waar moet ik tekenen? | Где мне подписать? | Waar moet ik tekenen
+gm07 | B1 | vraag | Спросить о сроке | Hoe lang duurt het voordat ik bericht krijg? | Через сколько мне сообщат? | voordat ik bericht krijg
+gm08 | A2 | scheid | Сообщить о переезде | Ik wil een verhuizing doorgeven. | Я хочу сообщить о переезде. | doorgeven
+gm09 | A2 | modaal | Забрать посылку | Ik kom een pakket ophalen. | Я пришёл забрать посылку. | een pakket ophalen
+gm10 | A2 | modaal | Спросить, нужно ли удостоверение | Heeft u mijn paspoort nodig? | Вам нужен мой паспорт? | nodig
+gm11 | A2 | vraag | Спросить о цене услуги | Wat zijn de kosten? | Сколько это стоит? | de kosten
+gm12 | B1 | scheid | Попросить помочь с бланком | Kunt u me helpen met invullen? | Можете помочь мне заполнить? | helpen met invullen
+gm13 | A2 | chunk | Сказать, что карта не работает | Mijn pasje werkt niet meer. | Моя карта больше не работает. | werkt niet meer
+## opvang | Teacher & daycare | Contact met juf en opvang | Учительница, продлёнка, родители
+op01 | A2 | V2 | Сообщить, что ребёнок заболел | Mijn zoon is ziek, hij blijft vandaag thuis. | Мой сын болен, сегодня он остаётся дома. | blijft vandaag thuis | Mijn dochter is ziek, ze blijft vandaag thuis.
+op02 | A2 | chunk | Сказать, что опоздаете забрать | Ik ben iets later bij het ophalen. | Я чуть опоздаю забрать ребёнка. | bij het ophalen
+op03 | A2 | vraag | Спросить, как прошёл день | Hoe ging het vandaag met hem? | Как у него сегодня прошёл день? | Hoe ging het vandaag | Hoe ging het vandaag met haar?
+op04 | A2 | perf | Спросить, поел ли | Heeft hij goed gegeten? | Он хорошо поел? | goed gegeten | Heeft ze goed gegeten?
+op05 | A2 | perf | Спросить, спал ли | Heeft ze lang geslapen? | Она долго спала? | lang geslapen | Heeft hij lang geslapen?
+op06 | A2 | modaal | Попросить поговорить | Mag ik u even spreken? | Можно с вами поговорить? | u even spreken
+op07 | A2 | chunk | Сказать, кто заберёт ребёнка | Mijn vrouw haalt hem vandaag op. | Сегодня его заберёт моя жена. | haalt hem vandaag op | Mijn vrouw haalt haar vandaag op.
+op08 | A2 | vraag | Спросить, есть ли завтра занятия | Is er morgen gewoon school? | Завтра обычный школьный день? | gewoon school
+op09 | A2 | vraag | Спросить про поездку | Hoe laat zijn jullie terug van het schoolreisje? | Во сколько вы вернётесь со школьной поездки? | terug van
+op10 | B1 | bijzin | Сказать о беспокойстве | Ik maak me een beetje zorgen omdat hij weinig vertelt. | Я немного беспокоюсь, потому что он мало рассказывает. | Ik maak me een beetje zorgen
+op11 | A2 | vraag | Спросить, с кем он играет | Met wie speelt hij het meest? | С кем он больше всего играет? | Met wie speelt hij | Met wie speelt ze het meest?
+op12 | A2 | chunk | Пригласить на день рождения ребёнка | Hij wil je graag uitnodigen voor zijn feestje. | Он хочет пригласить тебя на свой праздник. | graag uitnodigen | Ze wil je graag uitnodigen voor haar feestje.
+op13 | A2 | er | Спросить об аллергии | Zijn er kinderen met een allergie? | Есть дети с аллергией? | Zijn er kinderen
+op14 | A2 | chunk | Поблагодарить учительницу | Bedankt voor de goede zorgen! | Спасибо за заботу! | de goede zorgen
+>> d20 | gesprek | Bij de koffie
+A | Hoi! Alles goed met jullie? | Привет! У вас всё хорошо?
+me | Ja hoor, prima. En hoe is dat bij jullie? | Да, отлично. А как у вас? | gs01 | hoe is dat bij jullie
+A | Druk! We gaan volgende maand verhuizen. | Суета! Мы переезжаем в следующем месяце.
+me | O ja? Dat wist ik niet. | Правда? Я этого не знал. | gs04 | Dat wist ik niet
+A | Ja, naar een huis met een tuin, vlak bij het bos. | Да, в дом с садом, прямо у леса.
+me | Wat leuk voor je! Wanneer krijgen jullie de sleutel? | Как здорово! Когда получите ключи? | re02 | Wat leuk
+A | Eind van de maand. Ken jij misschien een goed verhuisbedrijf? | В конце месяца. Ты случайно не знаешь хорошую фирму по переездам?
+? Посоветовать
+me | Ja, wij hadden een heel goed bedrijf. Ik app je het nummer. | Да, у нас была отличная фирма. Скину тебе номер.
+A | Super, daar ben ik blij mee! | Супер, буду рад!
+me | Graag gedaan. Nou, ik moet weer eens gaan. | Не за что. Ну, мне пора. | gs17 | ik moet weer eens gaan
+? Сказать, что не знаете
+me | Eh, goede vraag, even denken. Nee, helaas niet. | Эм, хороший вопрос, дай подумать. Нет, к сожалению. | gs05 | goede vraag
+A | Geen probleem, ik zoek nog even verder. | Ничего страшного, поищу ещё.
+me | Succes! Leuk om je even te spreken! | Удачи! Приятно было поговорить! | gs18 | Leuk om je even te spreken
+>> d21 | mening | Trein of auto?
+A | We gaan zaterdag naar Utrecht. Trein of auto? | В субботу едем в Утрехт. Поезд или машина?
+me | Ik ga liever met de trein. | Я лучше поеду на поезде. | me08 | Ik ga liever
+A | Echt? Met de auto zijn we er sneller. | Правда? На машине мы доберёмся быстрее.
+me | Volgens mij klopt dat niet. Er is altijd file. | По-моему, это не так. Там всегда пробки. | me02 | Volgens mij
+A | Hm, en parkeren is duur. Wat vind jij van zaterdag om tien uur? | Хм, и парковка дорогая. Как тебе суббота, десять часов?
+me | Dat lijkt me leuk. | По-моему, отлично. | me09 | Dat lijkt me
+A | En dan eten we daar in de stad, goed? | И поедим там в городе, хорошо?
+? Согласиться
+me | Daar ben ik het mee eens! Heb je al een restaurant? | Согласен! Уже есть ресторан на примете? | me04 | mee eens
+A | Nee, zoek jij iets leuks uit? | Нет, найдёшь что-нибудь симпатичное?
+me | Prima, dat doe ik vanavond. | Хорошо, сделаю сегодня вечером.
+? Предложить другое
+me | Eerlijk gezegd neem ik liever brood mee. | Честно говоря, я бы лучше взял с собой бутерброды. | me16 | Eerlijk gezegd
+A | Ook goed, dan eten we in het park. | Тоже хорошо, тогда поедим в парке.
+me | Gezellig! Dan maken we er een picknick van. | Здорово! Тогда устроим пикник.
+>> d22 | verhaal | Sleutel kwijt
+me | Weet je wat ik gisteren heb meegemaakt? | Знаешь, что со мной вчера случилось? | ve01 | heb meegemaakt
+A | Nee, vertel! | Нет, рассказывай!
+me | Toen ik thuiskwam, was ik mijn sleutel kwijt. | Когда я пришёл домой, оказалось, что я потерял ключ. | ve07 | Toen ik thuiskwam
+A | O nee! En toen? | О нет! И что потом?
+me | Eerst heb ik overal gezocht, daarna heb ik de buren gebeld. | Сначала я везде искал, потом позвонил соседям.
+A | En hadden zij een sleutel? | И у них был ключ?
+? Всё закончилось хорошо
+me | Ja, gelukkig wel. Uiteindelijk is alles goed gekomen. | Да, к счастью. В итоге всё закончилось хорошо. | ve06 | Uiteindelijk
+A | Wat een geluk! Waar lag jouw sleutel? | Повезло! А где был твой ключ?
+me | In mijn andere jas. We hebben zo gelachen! | В другой куртке. Мы так смеялись! | ve09 | zo gelachen
+? Пришлось ждать
+me | Nee, het is helaas niet gelukt. Ik heb op mijn vrouw gewacht. | Нет, к сожалению, не получилось. Я ждал жену. | ve10 | niet gelukt
+A | Wat vervelend! Hoe lang? | Как неприятно! Долго?
+me | Het duurde bijna een uur. | Почти час. | ve13 | Het duurde
+>> d23 | gemeente | Aan de balie
+A | Goedemorgen, waarmee kan ik u helpen? | Доброе утро, чем могу помочь?
+me | Goedemorgen, ik heb een afspraak om kwart over tien. | Доброе утро, у меня запись на четверть одиннадцатого. | gm01 | een afspraak om
+A | Prima. Waar komt u voor? | Отлично. По какому вопросу?
+me | Ik wil graag een nieuw paspoort aanvragen. | Я хочу подать на новый паспорт. | gm02 | aanvragen
+A | Heeft u een pasfoto bij u? | У вас есть с собой фото на паспорт?
+? Да, фото есть
+me | Ja, alstublieft. Waar moet ik tekenen? | Да, пожалуйста. Где мне подписать? | gm06 | Waar moet ik tekenen
+A | Hier onderaan. Over vijf werkdagen is het klaar. | Здесь внизу. Через пять рабочих дней будет готово.
+me | Dank u wel. Kan ik het zonder afspraak ophalen? | Спасибо. Можно забрать без записи?
+A | Ja hoor, dat kan. | Да, можно.
+? Фото забыли
+me | Sorry, die ben ik vergeten. Kan ik hier een foto maken? | Простите, я его забыл. Можно здесь сфотографироваться?
+A | Ja, er staat een automaat bij de ingang. | Да, у входа стоит автомат.
+me | Fijn, ik ben zo terug. | Отлично, я сейчас вернусь.
+>> d24 | opvang | Bij het ophalen
+me | Hoi! Hoe ging het vandaag met hem? | Привет! Как у него сегодня прошёл день? | op03 | Hoe ging het vandaag
+A | Heel goed! Hij heeft de hele middag buiten gespeeld. | Очень хорошо! Он весь день играл на улице.
+me | Fijn! Heeft hij goed gegeten? | Здорово! Он хорошо поел? | op04 | goed gegeten
+A | Twee boterhammen en een banaan. | Два бутерброда и банан.
+me | Mag ik u even spreken? Het gaat over morgen. | Можно с вами поговорить? Это насчёт завтра. | op06 | u even spreken
+A | Natuurlijk, zeg het maar. | Конечно, говорите.
+? Завтра заберёт другой человек
+me | Mijn vrouw haalt hem morgen op, iets eerder dan normaal. | Завтра его заберёт моя жена, чуть раньше обычного.
+A | Geen probleem. Hoe laat ongeveer? | Без проблем. Примерно во сколько?
+me | Rond vier uur. Bedankt voor de goede zorgen! | Около четырёх. Спасибо за заботу! | op14 | de goede zorgen
+? Завтра ребёнок не придёт
+me | Hij komt morgen niet, we gaan naar opa en oma. | Завтра он не придёт, мы едем к дедушке и бабушке.
+A | Wat leuk! Dan zet ik dat in het systeem. | Как здорово! Тогда я отмечу это в системе.
+me | Dank u wel, tot donderdag! | Спасибо, до четверга!

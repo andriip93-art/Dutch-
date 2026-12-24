@@ -1,0 +1,298 @@
+# bijzin | bijzin | B1 | Sub-clauses | Придаточные: глагол в конец
+rule: После dat, omdat, als, toen, terwijl, voordat, nadat, of (= ли) глагол уходит в самый конец.
+rule: Подлежащее стоит сразу после союза: omdat ik morgen werk.
+rule: Приставка снова слитно: als je opstaat. Два глагола стоят вместе в конце: omdat ik moet werken.
+rule: Если придаточное стоит первым, главное начинается с глагола: Als het regent, blijf ik thuis.
+rule: Вопросительные слова внутри фразы работают так же: Ik weet niet waar hij woont.
+ex: Ik denk dat het gaat regenen. = Думаю, будет дождь.
+ex: Ik bel je als ik thuis ben. = Я позвоню, когда буду дома.
+ex: Weet je hoe laat de les begint? = Знаешь, во сколько начинается занятие?
+pair: Ik denk dat hij is ziek. > Ik denk dat hij ziek is. = Глагол в конец.
+pair: Als het regent, ik blijf thuis. > Als het regent, blijf ik thuis. = После запятой сразу глагол.
+tip: Союз, кто, всё остальное, глагол.
+c: После omdat | Ik blijf thuis omdat ik ___. | ziek ben | ben ziek | ziek zijn | Глагол в конец.
+c: Als впереди | Als je klaar bent, ___. | mag je gaan | je mag gaan | je gaan mag | Главное начинается с глагола.
+c: Косвенный вопрос | Weet u waar ___? | het station is | is het station | het is station | Внутри фразы глагол в конце.
+r: Я надеюсь, что ты придёшь. | Ik hoop dat je komt | | Komt в конце.
+r: Я не знаю, дома ли он. | Ik weet niet of hij thuis is | | Of = ли, глагол в конце.
+r: Мы едем на машине, потому что идёт дождь. | We gaan met de auto omdat het regent | | Regent в конце.
+t: Соедините через omdat | Ik ben moe. Ik heb slecht geslapen. | Ik ben moe omdat ik slecht heb geslapen.;Ik ben moe omdat ik slecht geslapen heb. | Оба глагола в конце, порядок между ними свободный.
+t: Начните с Ik denk dat | Hij komt morgen terug. | Ik denk dat hij morgen terugkomt. | Приставка снова слитно.
+t: Начните с Als het mooi weer is | We gaan naar het strand. | Als het mooi weer is, gaan we naar het strand. | После запятой глагол.
+f: Bel me als je thuis ___. (zijn) | Позвони, когда будешь дома. | bent | Глагол в конце, je bent.
+v: Я думаю, что это слишком дорого. | Ik denk dat het te duur is.;Ik denk dat dat te duur is.;Ik vind dat het te duur is. | Is в конце.
+v: Знаешь, где он живёт? | Weet je waar hij woont?;Weet jij waar hij woont? | Woont в конце.
+
+# conn | CONN | B1 | Linking words | Союзы и связки
+rule: После want, maar, en, of, dus порядок не меняется: ..., want ik ben ziek.
+rule: Omdat значит то же, что want, но глагол уходит в конец: ... omdat ik ziek ben.
+rule: Daarom, dan, daarna, toch, trouwens занимают первое место, и глагол идёт сразу: Daarom blijf ik thuis.
+rule: Dus = поэтому, значит, порядок прямой: Ik ben ziek, dus ik blijf thuis.
+rule: Als про повторяющееся или будущее, toen про один раз в прошлом.
+ex: Ik ga niet mee, want ik ben moe. = Я не пойду, потому что устал.
+ex: Het was laat, daarom gingen we naar huis. = Было поздно, поэтому мы пошли домой.
+ex: Toen ik klein was, woonde ik in een dorp. = Когда я был маленьким, я жил в деревне.
+pair: Ik blijf thuis, want ik ziek ben. > Ik blijf thuis, want ik ben ziek. = После want порядок прямой.
+pair: Ik ben ziek, daarom ik blijf thuis. > Ik ben ziek, daarom blijf ik thuis. = После daarom сразу глагол.
+tip: Want и dus порядок не трогают, omdat отправляет глагол в конец, daarom ставит глагол сразу.
+c: Причина, прямой порядок | Ik neem een jas mee, ___ het is koud. | want | omdat | daarom | Прямой порядок: want.
+c: Причина, глагол в конце | Ik neem een jas mee ___ het koud is. | omdat | want | dus | Глагол в конце: omdat.
+c: Следствие | De bus kwam niet, ___ ben ik gaan lopen. | daarom | omdat | want | Дальше сразу глагол: daarom.
+c: Один раз в прошлом | ___ ik in Nederland kwam, sprak ik geen Nederlands. | Toen | Als | Wanneer je | Один раз в прошлом: toen.
+f: Ik wil wel komen, ___ ik heb geen tijd. | Я бы пришёл, но у меня нет времени. | maar | Но: maar.
+f: ___ ik moe ben, ga ik vroeg naar bed. (каждый раз) | Когда я устаю, я ложусь рано. | Als;Wanneer | Повторяется: als.
+f: Het regent, ___ we blijven binnen. | Идёт дождь, поэтому остаёмся дома. | dus | Прямой порядок: dus.
+r: Сначала едим, потом идём гулять. | Eerst eten we en dan gaan we wandelen | | После dan сразу глагол.
+t: Замените want на omdat | Ik ga naar huis, want het is laat. | Ik ga naar huis omdat het laat is.;Ik ga naar huis, omdat het laat is. | Is уходит в конец.
+t: Замените dus на daarom | Hij is ziek, dus hij komt niet. | Hij is ziek, daarom komt hij niet. | После daarom сразу глагол.
+v: Я учу нидерландский, потому что живу здесь. | Ik leer Nederlands omdat ik hier woon.;Ik leer Nederlands, want ik woon hier.;Ik leer Nederlands want ik woon hier. | Omdat: глагол в конце. Want: прямой порядок.
+v: Я устал, поэтому иду домой. | Ik ben moe, dus ik ga naar huis.;Ik ben moe, daarom ga ik naar huis. | Dus: прямой порядок. Daarom: сразу глагол.
+
+# omte | omte | B1 | Om ... te | Om ... te: чтобы
+rule: Цель: om ... te + инфинитив в конце: Ik ga naar de winkel om brood te kopen.
+rule: У отделяемых глаголов te встаёт внутрь: om op te staan, om mee te nemen.
+rule: После te + прилагательное тоже om ... te: Het is te koud om te zwemmen.
+rule: Просто te без om: proberen te, beginnen te, vergeten te, hoeven niet te, beloven te.
+rule: Без te совсем: после kunnen, mogen, moeten, willen, gaan, laten, blijven.
+ex: Ik bel om een afspraak te maken. = Я звоню, чтобы записаться.
+ex: Het is tijd om naar huis te gaan. = Пора домой.
+ex: Ik probeer meer te bewegen. = Я стараюсь больше двигаться.
+pair: Ik ga naar de winkel voor brood kopen. > Ik ga naar de winkel om brood te kopen. = Чтобы: om ... te.
+pair: Ik wil te slapen. > Ik wil slapen. = После willen нет te.
+tip: Можно сказать по-русски «чтобы»? Начните с om.
+c: Цель | Ik bel ___. | om de afspraak te verzetten | voor de afspraak verzetten | om de afspraak verzetten te | Om, подробности, te + глагол.
+c: После willen | Ze wil ___. | morgen komen | morgen te komen | om morgen te komen | После willen без te.
+c: Отделяемый глагол | Ik vergeet steeds ___. | in te checken | te inchecken | inchecken te | Te внутри: in te checken.
+f: Het is te laat ___ nog te bellen. | Уже слишком поздно звонить. | om | Te laat om te.
+f: Ik probeer elke dag ___ lezen. | Я стараюсь читать каждый день. | te | Proberen te.
+f: Heb je zin ___ mee te gaan? | Хочешь пойти с нами? | om | Zin om ... te.
+r: Мы едем на море, чтобы отдохнуть. | We gaan naar zee om uit te rusten | | Uitrusten: uit te rusten.
+r: Слишком холодно, чтобы есть на улице. | Het is te koud om buiten te eten | | Te koud om ... te.
+t: Соедините через om ... te | Ik ga naar de bibliotheek. Ik wil een boek lenen. | Ik ga naar de bibliotheek om een boek te lenen. | Wil исчезает, te lenen в конце.
+t: Соедините через om ... te | Ik sta vroeg op. Ik wil sporten. | Ik sta vroeg op om te sporten. | Om te sporten.
+v: Пора спать. | Het is tijd om te slapen.;Het is tijd om naar bed te gaan. | Tijd om te.
+v: Я забыл тебе позвонить. | Ik ben vergeten je te bellen.;Ik ben vergeten om je te bellen.;Ik ben vergeten jou te bellen. | Vergeten te.
+
+# er | er | B1 | The word er | Слово er
+rule: Есть, имеется: er is + единственное число, er zijn + множественное: Er zijn nog plaatsen.
+rule: Там, туда без ударения: Ik ben er bijna. Ben je er al geweest?
+rule: Вместо «это» с предлогом: eraan, erop, erover, ermee: Ik denk eraan. Нельзя сказать «aan het».
+rule: С числом: Heb je kinderen? Ja, ik heb er twee.
+rule: В начале, если говорят о чём-то новом: Er staat iemand voor de deur.
+ex: Er is geen melk meer. = Молока больше нет.
+ex: We zijn er! = Мы на месте!
+ex: Wat vind je ervan? = Что ты об этом думаешь?
+pair: Is een bank in de buurt? > Is er een bank in de buurt? = «Есть ли» требует er.
+pair: Ik heb twee. > Ik heb er twee. = Число без существительного: er.
+tip: По-русски слова нет, поэтому его забывают. Проверьте фразы с «есть», «там» и числом.
+c: Есть ли | ___ hier een toilet? | Is er | Is | Er heeft | Есть ли: is er.
+c: Множественное | ___ veel mensen op straat. | Er zijn | Er is | Zijn | Mensen: er zijn.
+c: Об этом | Wat vind je ___? | ervan | van het | van er | Предлог с «это»: ervan.
+f: Hoeveel appels wil je? Ik wil ___ drie. | Сколько яблок? Мне три. | er | Число без существительного.
+f: Wacht even, ik ben ___ bijna. | Подожди, я почти на месте. | er | Там без ударения.
+f: ___ staat een fiets voor de deur. | У двери стоит велосипед. | Er | Новое в разговоре.
+f: Het feest was leuk, ik denk ___ vaak aan. | Праздник был классный, я часто о нём думаю. | er | Eraan разделяется: er ... aan.
+r: Есть ещё кофе? | Is er nog koffie | | Is er, потом nog.
+r: Кто-то звонит в дверь. | Er belt iemand aan | | Er в начале, aan в конце.
+t: Замените существительное, оставьте число | Ik heb twee fietsen. | Ik heb er twee. | Er + число.
+v: В холодильнике нет молока. | Er is geen melk in de koelkast.;Er staat geen melk in de koelkast.;Er zit geen melk in de koelkast. | Er is geen.
+v: Здесь есть аптека? | Is er hier een apotheek?;Is hier een apotheek? | Is er.
+
+# wederk | wederk | B1 | Reflexive verbs | Возвратные глаголы
+rule: Местоимение меняется по лицам: ik ... me, jij ... je, u ... u или zich, hij, ze ... zich, wij ... ons, jullie ... je, zij ... zich.
+rule: Русское «-ся» не всегда возвратное в нидерландском: beginnen, stoppen, lachen без zich.
+rule: И наоборот: zich voelen, zich herinneren, zich vergissen, zich haasten, zich vervelen, zich zorgen maken.
+rule: Местоимение стоит сразу после глагола, а при обратном порядке после подлежащего: Vandaag voel ik me beter.
+ex: Ik voel me niet lekker. = Мне нехорошо.
+ex: Hij heeft zich vergist. = Он ошибся.
+ex: We moeten ons haasten. = Нам надо торопиться.
+pair: Ik voel niet goed. > Ik voel me niet goed. = О самочувствии нужно me.
+pair: De les begint zich om vier uur. > De les begint om vier uur. = Beginnen без zich.
+tip: Учите сразу с ik: ik voel me, ik herinner me, ik vergis me.
+c: О себе | Ik voel ___ vandaag beter. | me | mijn | zich | Ik ... me.
+c: О детях | De kinderen vervelen ___. | zich | ze | hun | Zij ... zich.
+c: Урок | De voorstelling ___ om acht uur. | begint | begint zich | begin | Beginnen не возвратный.
+f: Sorry, ik heb ___ vergist. | Извините, я ошибся. | me | Ik ... me.
+f: Maak je ___ zorgen? | Ты беспокоишься? | je | Je maakt je zorgen.
+f: We moeten ___ haasten. | Нам надо торопиться. | ons | Wij ... ons.
+f: Herinnert u ___ mij nog? | Вы меня ещё помните? | zich;u | U ... zich или u.
+r: Не беспокойся. | Maak je geen zorgen | | Je и geen.
+r: Сегодня я чувствую себя хорошо. | Vandaag voel ik me goed | Ik voel me vandaag goed | Me после подлежащего.
+t: Замените ik на hij | Ik haast me. | Hij haast zich. | Hij ... zich.
+v: Мне нехорошо. | Ik voel me niet lekker.;Ik voel me niet goed. | Zich voelen.
+v: Я не помню. | Ik herinner het me niet.;Ik weet het niet meer.;Dat herinner ik me niet.;Dat weet ik niet meer. | Zich herinneren. Проще: Ik weet het niet meer.
+
+# impf | IMPF | B1 | Simple past | Прошедшее: was, had, ging
+rule: Описание и фон это imperfectum: Het was koud en er waren veel mensen. Отдельное событие чаще perfectum: Ik heb hem gezien.
+rule: Начинайте рассказ с perfectum, а подробности давайте в imperfectum: We zijn naar zee geweest. Het was heerlijk.
+rule: Правильные: основа + te(n) после «’t kofschip», иначе de(n): werkte, woonde.
+rule: Самые нужные: was/waren, had/hadden, ging/gingen, kwam/kwamen, kon/konden, moest/moesten, wilde/wilden, mocht/mochten, zei/zeiden, vond/vonden, wist/wisten, zag/zagen.
+rule: Одна форма для единственного числа, одна для множественного: ik ging, hij ging, wij gingen.
+ex: Vroeger woonde ik in een dorp. = Раньше я жил в деревне.
+ex: Ik kon gisteren niet komen. = Вчера я не мог прийти.
+ex: Dat wist ik niet. = Я этого не знал.
+pair: Het is geweest koud gisteren. > Het was koud gisteren. = Описание: was.
+pair: Ik kon niet kwam. > Ik kon niet komen. = В прошедшем только первый глагол.
+tip: Для was, had, kon, moest, wilde, wist, vond почти всегда берите imperfectum.
+c: Описание | Het ___ gisteren erg druk. | was | is geweest | waren | Описание: was.
+c: Мнение | Ik ___ de film saai. | vond | vind gisteren | gevonden | Vinden, vond.
+c: Не мог | We ___ niet slapen. | konden | konnen | kon | Wij: konden.
+f: Vroeger ___ ik in Kyiv. (wonen) | Раньше я жил в Киеве. | woonde | Woon + de.
+f: Er ___ geen plaats meer. (zijn) | Мест больше не было. | was | Единственное число: was.
+f: Ik ___ gisteren lang werken. (moeten) | Вчера мне пришлось долго работать. | moest | Moeten, moest.
+f: We ___ geen honger. (hebben) | Мы не хотели есть. | hadden | Wij: hadden.
+r: Раньше мы каждый день ходили в парк. | Vroeger gingen we elke dag naar het park | We gingen vroeger elke dag naar het park | После vroeger сразу глагол.
+t: Поставьте в прошедшее | Ik wil je bellen. | Ik wilde je bellen.;Ik wou je bellen. | Меняется только первый глагол.
+t: Поставьте в прошедшее | Het is gezellig. | Het was gezellig. | Описание: was.
+v: Я этого не знал. | Dat wist ik niet.;Ik wist dat niet.;Ik wist het niet.;Dat heb ik niet geweten. | Weten, wist.
+v: Было очень уютно. | Het was erg gezellig.;Het was heel gezellig.;Het was zo gezellig. | Описание: was.
+
+# comp | COMP | B1 | Comparing | Сравнение
+rule: Сравнительная степень: + er: groter, kleiner. После r вставляется d: duurder, lekkerder.
+rule: Превосходная: het + st: het grootst. Перед существительным: de grootste stad, het kleinste huis.
+rule: «Чем» = dan: groter dan. «Такой же, как» = even ... als или net zo ... als.
+rule: Неправильные: goed, beter, best; veel, meer, meest; weinig, minder, minst; graag, liever, liefst.
+rule: «Самый любимый» = het liefst: Ik blijf het liefst thuis.
+ex: Fietsen is sneller dan lopen. = На велосипеде быстрее, чем пешком.
+ex: Ik drink liever thee. = Я предпочитаю чай.
+ex: Hij is even oud als ik. = Он одного возраста со мной.
+pair: meer groot > groter = Не «более», а окончание -er.
+pair: groter als mij > groter dan ik = Чем: dan, потом ik.
+tip: Dan при разнице, als при равенстве.
+c: Разница | Deze tas is ___ die andere. | duurder dan | duurder als | meer duur dan | После r: duurder. Чем: dan.
+c: Равенство | Zij is net zo lang ___ haar broer. | als | dan | zoals dat | Равенство: als.
+c: Предпочтение | Ik ga ___ met de trein. | liever | grager | meer graag | Graag, liever.
+f: Mijn Nederlands wordt elke maand ___. (goed) | Мой нидерландский с каждым месяцем лучше. | beter | Goed, beter.
+f: Dit is de ___ straat van Amstelveen. (druk) | Это самая оживлённая улица Амстелвена. | drukste | Перед существительным: -ste.
+f: Kunt u iets ___ praten? (langzaam) | Можете говорить чуть медленнее? | langzamer | Долгая a: одна буква.
+f: Hij verdient ___ dan zijn baas. (veel) | Он зарабатывает больше начальника. | meer | Veel, meer.
+r: Поезд быстрее автобуса. | De trein is sneller dan de bus | | Sneller dan.
+t: Сравните в одном предложении, начните с Jullie huis | Ons huis is groot. Jullie huis is nog groter. | Jullie huis is groter dan ons huis.;Jullie huis is groter dan dat van ons. | Groter dan.
+t: Скажите «самый ... в городе»: het ... van de stad | Dit is een leuk park. | Dit is het leukste park van de stad. | Het park: het leukste.
+v: Сегодня холоднее, чем вчера. | Vandaag is het kouder dan gisteren.;Het is vandaag kouder dan gisteren. | Koud, kouder, dan.
+v: Мне больше нравится чай. | Ik hou meer van thee.;Ik drink liever thee.;Ik vind thee lekkerder.;Ik heb liever thee. | Liever или meer van.
+
+# rel | REL | B1 | Relative clauses | Который: die и dat
+rule: Который к de-слову и множественному числу = die: de man die hier woont, de boeken die ik lees.
+rule: Который к het-слову = dat: het huis dat we huren.
+rule: Глагол уходит в конец: de buurvrouw die ons helpt.
+rule: С предлогом: о людях met wie, aan wie; о предметах waarmee, waarover, waarop.
+rule: Где = waar: de straat waar ik woon. После alles, iets, niets нужно wat: alles wat ik weet.
+ex: Dat is de man die ik gisteren zag. = Это мужчина, которого я вчера видел.
+ex: het boek dat je me gaf = книга, которую ты мне дал
+ex: de stad waar hij werkt = город, где он работает
+pair: het huis die we huren > het huis dat we huren = Het-слово: dat.
+pair: de vrouw die woont hier > de vrouw die hier woont = Глагол в конец.
+tip: De: die. Het: dat. Глагол последний.
+c: De buurman | De buurman ___ boven ons woont, is aardig. | die | dat | wie | De-слово: die.
+c: Het boek | Het boek ___ ik lees, is spannend. | dat | die | wat | Het-слово: dat.
+c: Место | Dit is de school ___ mijn zoon op zit. | waar | die | wat | Waar ... op.
+f: De kinderen ___ daar spelen, zijn van de buren. | Дети, которые там играют, соседские. | die | Множественное число: die.
+f: Het restaurant ___ we gegeten hebben, is dicht. | Ресторан, где мы ели, закрыт. | waar | Где: waar.
+f: Alles ___ hij zegt, klopt. | Всё, что он говорит, верно. | wat | После alles: wat.
+f: De vrouw met ___ ik praatte, is de juf. | Женщина, с которой я говорил, учительница. | wie | О человеке с предлогом: wie.
+r: Это куртка, которую я ищу. | Dit is de jas die ik zoek | | De jas: die, глагол в конце.
+t: Соедините через die или dat | Ik zoek een huis. Het huis heeft een tuin. | Ik zoek een huis dat een tuin heeft. | Het huis: dat, heeft в конце.
+t: Соедините через die или dat | Dat is de man. Hij heeft ons geholpen. | Dat is de man die ons heeft geholpen.;Dat is de man die ons geholpen heeft. | De man: die.
+v: Девочка, которая там стоит, моя дочь. | Het meisje dat daar staat, is mijn dochter.;Het meisje dat daar staat is mijn dochter. | Het meisje: dat.
+v: Улица, где я живу, тихая. | De straat waar ik woon, is rustig.;De straat waar ik woon is rustig. | Где: waar.
+
+# zou | ZOU | B1 | Polite: zou, graag, even | Вежливость: zou, graag, even
+rule: Zou и zouden делают просьбу мягче: Zou u me kunnen helpen? Kunt u нейтрально, zou u kunnen очень вежливо.
+rule: Желание: Ik wil graag ... или Ik zou graag ... willen. Просто ik wil звучит резко.
+rule: Совет: Ik zou het doen (на твоём месте). Je zou eens met de huisarts moeten praten.
+rule: Мечта и условие: Als ik tijd had, zou ik vaker sporten.
+rule: Смягчают even, misschien, eventueel, een beetje, toch.
+ex: Zou je het raam even dicht willen doen? = Не мог бы ты закрыть окно?
+ex: Ik zou graag een afspraak willen maken. = Я хотел бы записаться.
+ex: Dat zou leuk zijn! = Это было бы здорово!
+pair: Ik wil koffie. > Ik wil graag koffie. = С graag вежливо, без него требование.
+pair: Als ik tijd zou, ik ga mee. > Als ik tijd had, zou ik meegaan. = Условие: had, потом zou + инфинитив.
+tip: Просите о мелочи: kun je even. О большем: zou je kunnen.
+c: У стойки | Ik ___ graag een nieuwe afvalpas aanvragen. | wil | wilt | zou | Ik wil graag.
+c: Очень вежливо | ___ u dat nog een keer kunnen uitleggen? | Zou | Zal | Wilt | Zou u ... kunnen.
+c: Реакция на приглашение | Dat ___ leuk zijn! | zou | zal wil | wil | Было бы: zou.
+f: Ik zou het niet ___. (doen) | Я бы этого не делал. | doen | Zou + инфинитив.
+f: ___ jullie zaterdag kunnen oppassen? (zullen) | Не могли бы вы посидеть с ребёнком в субботу? | Zouden | Jullie: zouden.
+f: Als ik jou was, ___ ik even bellen. | На твоём месте я бы позвонил. | zou | Als ik jou was, zou ik.
+r: Не могли бы вы говорить помедленнее? | Zou u iets langzamer kunnen praten | | Zou первым, инфинитивы в конце.
+r: Я бы хотел жить у моря. | Ik zou graag aan zee willen wonen | | Graag и инфинитив в конце.
+t: Сделайте вежливее с zou | Kunt u mij helpen? | Zou u mij kunnen helpen?;Zou u me kunnen helpen? | Zou u ... kunnen.
+t: Сделайте вежливее с graag | Ik wil de rekening. | Ik wil graag de rekening. | Graag смягчает.
+v: Это было бы здорово. | Dat zou leuk zijn.;Dat zou geweldig zijn.;Dat zou fijn zijn.;Dat zou super zijn. | Zou ... zijn.
+v: Не могли бы вы мне помочь? | Zou u me kunnen helpen?;Zou u mij kunnen helpen?;Zou u me willen helpen?;Zou je me kunnen helpen? | Zou ... kunnen.
+
+# nu | AANHET | B1 | Right now | Прямо сейчас: aan het, zitten te
+rule: Процесс прямо сейчас: zijn + aan het + инфинитив: Ik ben aan het koken.
+rule: Разговорно с позой: zitten, staan, liggen, lopen + te + инфинитив: Ze zit te lezen.
+rule: В прошлом: Ik was aan het koken toen je belde.
+rule: Дополнение стоит перед aan het: Ik ben de tuin aan het opruimen.
+rule: О привычке обычное настоящее: Ik kook elke dag.
+ex: Wat ben je aan het doen? = Что ты сейчас делаешь?
+ex: Hij ligt te slapen. = Он спит.
+ex: We waren net aan het eten. = Мы как раз ели.
+pair: Ik ben koken. > Ik ben aan het koken. = Нужен aan het.
+pair: Ik ben aan het koken elke dag. > Ik kook elke dag. = Привычка: обычное настоящее.
+tip: Можно добавить «прямо сейчас»? Тогда aan het.
+c: По телефону | Ik ben ___. | aan het rijden | rijden aan | te rijden | Zijn + aan het + инфинитив.
+c: Привычка | Ik ___ elke ochtend koffie. | drink | ben aan het drinken | zit te drinken elke | Привычка: обычное настоящее.
+c: Поза | De baby ___. | ligt te slapen | is slapen | ligt aan slapen | Liggen te + инфинитив.
+f: Stil, ze is aan het ___. (bellen) | Тише, она говорит по телефону. | bellen | Инфинитив.
+f: Wat zit je ___ doen? | Чем ты там занимаешься? | te | Zitten te.
+f: We waren net ___ het eten toen hij aanbelde. | Мы как раз ели, когда он позвонил в дверь. | aan | Waren aan het.
+r: Я сейчас убираю кухню. | Ik ben de keuken aan het schoonmaken | | Дополнение перед aan het.
+r: Дети играют на улице. (прямо сейчас) | De kinderen zijn buiten aan het spelen | | Место перед aan het.
+t: Скажите с aan het | Hij werkt nu. | Hij is aan het werken.;Hij is nu aan het werken. | Is aan het werken.
+t: Скажите с zitten te | Zij leest. | Zij zit te lezen.;Ze zit te lezen. | Zit te lezen.
+v: Что ты делаешь? (сейчас) | Wat ben je aan het doen?;Wat doe je?;Wat ben jij aan het doen? | Aan het doen.
+v: Я готовлю. (сейчас) | Ik ben aan het koken.;Ik ben eten aan het maken.;Ik sta te koken. | Aan het koken.
+
+# vprep | VPREP | B1 | Verbs with prepositions | Глаголы с предлогами
+rule: Предлог учится вместе с глаголом и часто не совпадает с русским: wachten op ждать, denken aan думать о, houden van любить, luisteren naar слушать, kijken naar смотреть на, zoeken naar искать.
+rule: Ещё: praten over говорить о, vragen om просить, zorgen voor заботиться о, rekenen op рассчитывать на, beginnen met начинать, stoppen met бросать.
+rule: Прилагательные: bang voor, trots op, blij met, boos op, benieuwd naar, klaar met, goed in.
+rule: Zin in + существительное: Ik heb zin in pizza.
+rule: Вместо «это» с предлогом: Ik wacht erop. Ik denk eraan. Вопрос: Waar wacht je op?
+ex: Ik wacht op de bus. = Я жду автобус.
+ex: Luister naar de juf! = Слушай учительницу!
+ex: Waar denk je aan? = О чём ты думаешь?
+pair: Ik wacht de bus. > Ik wacht op de bus. = Wachten op.
+pair: Ik denk over jou. > Ik denk aan jou. = Denken aan.
+tip: Записывайте глагол сразу с предлогом и примером.
+c: Ожидание | Op wie ___? | wacht je | je wacht aan | wacht je voor | Wachten op: op wie.
+c: Любовь | Ze houdt ___ dansen. | van | op | over | Houden van.
+c: Страх | Hij is bang ___ honden. | voor | van | over | Bang voor.
+f: Ik heb zin ___ koffie. | Мне хочется кофе. | in | Zin in.
+f: We kijken elke avond ___ het nieuws. | Мы каждый вечер смотрим новости. | naar | Kijken naar.
+f: Hij is gestopt ___ roken. | Он бросил курить. | met | Stoppen met.
+f: Ben je blij ___ je nieuwe fiets? | Ты рад новому велосипеду? | met | Blij met.
+f: Zij is goed ___ talen. | Ей хорошо даются языки. | in | Goed in.
+r: Мы разговариваем об отпуске. | We praten over de vakantie | | Praten over.
+t: Задайте вопрос с waar | Ik wacht op de trein. (je) | Waar wacht je op?;Waar wacht jij op? | Waar ... op.
+v: Я жду тебя. | Ik wacht op je.;Ik wacht op jou. | Wachten op.
+v: Мы гордимся тобой. | We zijn trots op je.;We zijn trots op jou.;Wij zijn trots op je.;Wij zijn trots op jou. | Trots op.
+
+# calq | VOCAB | B1 | False friends and calques | Кальки с русского
+rule: Многие фразы нельзя перевести слово в слово. Погода и самочувствие: Ik heb het koud (мне холодно), Het is koud (холодно).
+rule: Hebben вместо «быть»: Ik heb honger, dorst, haast, gelijk, zin.
+rule: Leren это и учить, и учиться; studeren только в университете. Weten знать факт, kennen знать человека или место, kunnen уметь.
+rule: Ложные друзья: de winkel магазин, het magazijn склад; de termijn срок, de term термин; de advocaat адвокат; de familie родня, het gezin семья; slim умный.
+rule: Zeggen сказать, vertellen рассказать, praten разговаривать, spreken говорить на языке.
+ex: Ik heb het warm. = Мне жарко.
+ex: Ken je Haarlem? = Ты знаешь Харлем?
+ex: Weet je hoe laat het is? = Знаешь, который час?
+pair: Ik ben koud. > Ik heb het koud. = Мне холодно: hebben + het.
+pair: Ik ken zwemmen. > Ik kan zwemmen. = Уметь: kunnen.
+tip: Переводите ситуацию, а не слова.
+c: Мне холодно | Ik ___ koud. | heb het | ben | voel | Hebben + het.
+c: Факт | ___ je waar de sleutel ligt? | Weet | Ken | Kan | Факт: weten.
+c: Человек | ___ je mijn buurman? | Ken | Weet | Kan | Человек: kennen.
+c: Язык | ___ u Engels? | Spreekt | Zegt | Vertelt | Говорить на языке: spreken.
+f: Je hebt ___, het is echt te duur. | Ты прав, это правда слишком дорого. | gelijk | Быть правым: gelijk hebben.
+f: Sorry, ik heb ___, mijn trein gaat zo. | Извини, я спешу, скоро поезд. | haast | Спешить: haast hebben.
+f: Zij ___ goed koken. | Она хорошо готовит. | kan | Уметь: kunnen.
+f: ___ eens over je vakantie! | Расскажи про отпуск! | Vertel | Рассказать: vertellen.
+t: Исправьте кальку | Ik ben 20 minuten te laat, ik ben haast. | Ik ben 20 minuten te laat, ik heb haast. | Haast hebben.
+t: Исправьте кальку | Ik doe een foto. | Ik maak een foto.;Ik neem een foto. | Een foto maken.
+v: Мне жарко. | Ik heb het warm.;Ik heb het heet. | Hebben + het.
+v: Я тебя не расслышал. | Ik heb je niet verstaan.;Ik verstond je niet.;Ik heb je niet gehoord. | Расслышать: verstaan.
