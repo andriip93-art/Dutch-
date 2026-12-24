@@ -194,6 +194,8 @@ textarea.fx-in{font-family:var(--serif);font-size:1.08rem;min-height:72px;resize
 .up{color:var(--ok);font-weight:700}.down{color:var(--primary);font-weight:700}
 .set .seg{flex:none;flex-wrap:nowrap}.eyebrow+.pairx{border-top:0}.btn+.set,.tiles+.set{margin-top:12px;border-top:0}
 [hidden]{display:none!important}.row .lv-sel+.btn{flex:0 0 auto}
+.tile.wide{grid-column:1/-1;min-height:0}.microw{display:flex;gap:8px;align-items:center;margin-top:14px;flex:1;min-width:0}.microw input,.microw textarea{margin-top:0!important;flex:1;min-width:0}.row>.microw{margin-top:0}
+.st-l{font-family:var(--serif);font-size:1.12rem;line-height:1.5;margin:0;padding:8px 6px;border-radius:4px;cursor:pointer}.st-l small{display:block;font-family:var(--sans);font-size:.88rem;color:var(--muted);line-height:1.4}.st-l.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--primary)}
 /* v2 phase 3: Speak & Record */
 .sp-wave{display:block;width:100%;height:56px;margin:14px 0 4px}
 .sp-mic{width:84px;height:84px;border-radius:50%;border:0;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;margin:18px auto 6px}
@@ -390,7 +392,7 @@ function exBuild(key,it){
 /* SAY card, stage 2: produce the key chunk inside the sentence */
 function exCloze(key,it){
   var r=chunkRange(it);if(!r)return exBuild(key,it);var ans=it.nl.substr(r[0],r[1]),hinted=false;
-  app.innerHTML='<div class="eyebrow">Fill the gap · '+esc(sceneName(it.scene))+'</div><div class="card"><div class="cue">'+esc(it.cue_ru)+'</div><div class="nl" style="margin-top:12px">'+esc(it.nl.slice(0,r[0]))+'<span style="color:var(--primary)">'+ans.replace(/\S/g,'_')+'</span>'+esc(it.nl.slice(r[0]+r[1]))+'</div><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Missing words"><div class="row"><button class="btn ghost" id="hint">Hint</button><button class="btn" id="chk">Check</button></div></div>';
+  app.innerHTML='<div class="eyebrow">Fill the gap · '+esc(sceneName(it.scene))+'</div><div class="card"><div class="cue">'+esc(it.cue_ru)+'</div><div class="nl" style="margin-top:12px">'+esc(it.nl.slice(0,r[0]))+'<span style="color:var(--primary)">'+ans.replace(/\S/g,'_')+'</span>'+esc(it.nl.slice(r[0]+r[1]))+'</div><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Missing words" data-gap="'+esc(it.nl.slice(0,r[0])+'[1]'+it.nl.slice(r[0]+r[1]))+'"><div class="row"><button class="btn ghost" id="hint">Hint</button><button class="btn" id="chk">Check</button></div></div>';
   var inp=$('in');setTimeout(function(){inp.focus()},80);
   $('hint').onclick=function(){hinted=true;var w=ans.split(' ');inp.value=w.map(function(x,i){return i===0?x.slice(0,Math.ceil(x.length/2)):''}).join(' ').trim();inp.focus()};
   function check(){var v=squash(inp.value);if(!v)return;var t=squash(ans),d=lev(v,t),sl=v===t?null:smallSlip(inp.value,ans),ok=!sl&&(v===t||d<=(t.length>8?1:0));inp.disabled=true;$('chk').disabled=true;if(sl){toast(slipText(sl));return score(key,it,1)}score(key,it,ok?(hinted||v!==t?2:3):(d<=2?2:1))}
@@ -428,7 +430,7 @@ function gradeBtns(c){return '<div class="grades">'+[[1,'Again'],[2,'Hard'],[3,'
 function bindGrades(key,it){app.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){score(key,it,+b.dataset.g,false)}})}
 /* Dictation (practice): hear, type the whole sentence, see word-level differences */
 function exDictation(it){
-  app.innerHTML='<div class="eyebrow">Dictation</div><div class="card" style="text-align:center"><button class="big-say" id="play" aria-label="Play">'+SAY_ICO+'</button><div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" data-say="'+esc(it.nl)+'" data-slow="1">Slower</button></div><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type what you hear"><div id="res" class="diff" style="text-align:left;margin-top:10px"></div><div class="row"><button class="btn" id="chk">Check</button></div></div>';
+  app.innerHTML='<div class="eyebrow">Dictation</div><div class="card" style="text-align:center"><button class="big-say" id="play" aria-label="Play">'+SAY_ICO+'</button><div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" data-say="'+esc(it.nl)+'" data-slow="1">Slower</button></div><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" data-nomic="1" placeholder="Type what you hear"><div id="res" class="diff" style="text-align:left;margin-top:10px"></div><div class="row"><button class="btn" id="chk">Check</button></div></div>';
   var play=function(){speak(it.nl,$('play'))};$('play').onclick=play;setTimeout(play,250);var inp=$('in');
   function check(){if(!inp.value.trim())return;var got=norm(inp.value).split(' '),bag={};got.forEach(function(w){bag[w]=(bag[w]||0)+1});var tw=it.nl.split(/\s+/),hit=0;
     var html=tw.map(function(w){var n=norm(w);if(bag[n]){bag[n]--;hit++;return '<span class="ok">'+esc(w)+'</span>'}var close=Object.keys(bag).some(function(k){return bag[k]&&lev(k,n)<=1});if(close)hit+=.5;return '<span class="no">'+esc(w)+'</span>'}).join(' ');
@@ -2050,7 +2052,7 @@ function dlgFillHTML(){
   var ctl=F.done?'<div class="note"><b>'+(F.done.ok?'Correct':'Model answer')+'</b><span class="nl" style="font-size:1.05rem">'+dlgLineHTML(l,i)+'</span> '+sayBtn(l.nl)+'<div class="ru">'+esc(l.ru)+'</div>'+(it?'<div class="small muted" style="margin-top:4px">'+esc(it.ru)+'</div>'+gramNote(it):'')+'</div>'+
       '<div class="row"><button class="btn" id="d-fnext">'+(k>=ms.length-1?'Next: recall':'Continue')+'</button></div>'
     :'<p class="small muted" style="margin-top:10px">'+esc(l.ru)+'</p>'+
-      (F.typing?'<input type="text" id="d-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the missing words"><div class="row"><button class="btn ghost" id="d-opts">Show options</button><button class="btn" id="d-chk">Check</button></div>'
+      (F.typing?'<input type="text" id="d-in" data-gap="'+esc(l.nl.slice(0,g.a)+'[1]'+l.nl.slice(g.b))+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the missing words"><div class="row"><button class="btn ghost" id="d-opts">Show options</button><button class="btn" id="d-chk">Check</button></div>'
         :'<div class="opts">'+F.opts.map(function(o){return '<button class="opt" style="font-family:var(--serif)" data-o="'+esc(o)+'">'+esc(o)+'</button>'}).join('')+'</div><div class="row"><button class="btn ghost sm" id="d-type">Type instead</button></div>');
   return '<p class="small muted">Fill the gaps in your lines: '+(k+1)+' of '+ms.length+'.</p><div class="chat'+(DQ.ru?' tr':'')+'" id="dchat">'+ctx+'</div>'+ctl}
 function dlgRecallHTML(){
@@ -2309,7 +2311,7 @@ function fxDrill(){
   else if(d.type==='fill'){var p=d.q.split('___');h+='<div class="nl" style="font-size:1.3rem">'+esc(p[0])+'<span class="dgap'+(D.done?D.done.ok?' ok':' bad':'')+'">'+(D.done?esc(D.done.ok?D.val:D.val||'…'):'___')+'</span>'+esc(p.slice(1).join('___'))+'</div>'+(d.ru?'<div class="ru">'+esc(d.ru)+'</div>':'')}
   else if(d.type==='transform'){h+='<div class="cue">'+esc(d.instr_ru||'Измените предложение')+'</div><div class="nl" style="font-size:1.3rem;margin-top:10px">'+esc(d.q)+' '+sayBtn(d.q)+'</div>'}
   else if(d.type==='translate'){h+='<div class="cue">Переведите на нидерландский:</div><div class="nl" style="font-size:1.3rem;margin-top:8px">'+esc(d.ru)+'</div>'}
-  if(!D.done&&(d.type==='fill'||d.type==='transform'||d.type==='translate'))h+='<input type="text" id="fx-in" lang="nl" autocomplete="off" autocapitalize="'+(d.type==='fill'?'off':'sentences')+'" spellcheck="false" placeholder="'+(d.type==='fill'?'Missing words':'Your Dutch sentence')+'" value="'+esc(D.val)+'"'+(D.busy?' disabled':'')+'>';
+  if(!D.done&&(d.type==='fill'||d.type==='transform'||d.type==='translate'))h+='<input type="text" id="fx-in"'+(d.type==='fill'?' data-gap="'+esc(d.q.replace('___','[1]').replace(/\s*\([^)]*\)/g,''))+'"':'')+' lang="nl" autocomplete="off" autocapitalize="'+(d.type==='fill'?'off':'sentences')+'" spellcheck="false" placeholder="'+(d.type==='fill'?'Missing words':'Your Dutch sentence')+'" value="'+esc(D.val)+'"'+(D.busy?' disabled':'')+'>';
   if(!D.done&&D.nudge)h+='<div class="warnbox">'+esc(D.nudge)+'</div>';
   if(!D.done&&D.help)h+='<div class="note"><b>Hint</b>'+esc(fxHint(d,D.help))+'</div>';
   if(D.done&&(FX.mix||d.mine))h+='<p class="small muted" style="margin:10px 0 0"><span class="tag">'+esc(d.rn||'')+'</span></p>';
@@ -2422,7 +2424,7 @@ function drSpendLine(){var U=store.get(K2.usage,{});if(!U.mo||U.mo!==today().sli
 function drRender(){
   if(CUR[0]!=='drill'||!DR)return;$('title').textContent='AI practice';var ok=aiKeysOk(),sel=store.get('pm2.drillScene','random');
   if(DR.phase==='setup'){setProg(0);var c=drCache();
-    app.innerHTML='<div class="eyebrow">AI practice</div><h2>Oefenen met AI</h2><p class="muted small">6 short tasks for one situation: translate from Russian, answer a Dutch question, complete a sentence. Type the answer or use the dictation key of your phone keyboard. Every answer is checked; mistakes go to My mistakes.</p>'+
+    app.innerHTML='<div class="eyebrow">AI practice</div><h2>Oefenen met AI</h2><p class="muted small">6 short tasks for one situation: translate from Russian, answer a Dutch question, complete a sentence. Type the answer or tap the microphone and say it. Every answer is checked; mistakes go to My mistakes.</p>'+
       '<div class="set" style="display:block"><label>Situation</label><div class="row" style="margin-top:8px"><select id="dr-src" class="lv-sel"><option value="random"'+(sel==='random'?' selected':'')+'>Random situation</option>'+SCENES.filter(function(s){return SC[s.id]&&s.id!=='mine'}).map(function(s){return '<option value="'+s.id+'"'+(sel===s.id?' selected':'')+'>'+esc(s.nl)+' · '+esc(s.ru)+(c[s.id+'|'+today()]?' · ready':'')+'</option>'}).join('')+'</select></div></div>'+
       (ok?'':'<div class="warnbox">AI practice needs AI: connect sync or add a Gemini key in <a href="#" data-go="settings">Settings</a>. My mistakes and saved Fix it lessons work without it.</div>')+
       '<button class="btn red block" id="dr-go" style="margin-top:14px"'+(ok||c[sel+'|'+today()]?'':' disabled')+'>Start</button>'+
@@ -2511,10 +2513,10 @@ function grSave(){store.set('pm2.gs',GS);queueSync()}
 function actMark(f){var t=today(),a=log.act[t]=log.act[t]||{};a[f]=(a[f]||0)+1;markDay()}
 async function dataLoad(){
   var get=async function(f){try{var r=await fetch(f);if(r.ok)return await r.json()}catch(e){}return null};
-  var x=await Promise.all([get('words.json'),get('grammar.json')]);
+  var x=await Promise.all([get('words.json'),get('grammar.json'),get('stories.json')]);if(x[2])STO=x[2];
   if(x[0]){WD=x[0];WID={};WD.items.forEach(function(w){var id='w~'+w.id,m=(w.ex.match(/\*([^*]+)\*/)||[])[1]||w.w;WID[id]={id:id,nl:w.ex.replace(/\*/g,''),ru:w.exru,chunk:m,wd:w,alt:[]}})}
-  if(x[1]){GR=x[1];GU={};GR.units.forEach(function(u,i){u.i=i;GU[u.id]=u;u.tasks.forEach(function(t){t.unit=u.id;t.rn=u.ru;t.code=u.code;t.tip=u.tip})})}
-  if(!S&&/^(home|words|course|unit)$/.test(CUR[0]))go(CUR[0],CUR[1]);
+  if(x[1]){GR=x[1];GU={};GR.units.forEach(function(u,i){u.i=i;GU[u.id]=u;u.tasks.forEach(function(t){t.unit=u.id;t.rn=u.ru;t.code=u.code;t.tip=u.tip})});bankApply()}
+  if(!S&&/^(home|words|course|unit|listen)$/.test(CUR[0]))go(CUR[0],CUR[1]);
 }
 function dataMiss(){return '<div class="empty">Could not load the lesson data.<br><span class="small">Open the app once with a connection; after that it works offline.</span></div><div class="row"><button class="btn" id="d-re">Try again</button></div>'}
 function undoLast(){var u=S&&S.undo;if(!u)return toast('Nothing to undo');S.undo=null;S.ut=(S.ut||0)+1;
@@ -2587,11 +2589,11 @@ async function voxPrune(){if(++voxPruned%25)return;var n=await idb('pm-voice','r
   old.sort(function(a,b){return a[1]-b[1]});await idb('pm-voice','readwrite',function(s){old.slice(0,n-500).forEach(function(x){s.delete(x[0])});return null})}
 async function voxSay(t,btn,rate,who,done){
   voxStop();if(CANSPEAK)try{speechSynthesis.cancel()}catch(e){}
-  var tok=VX.tok,v=who==='me'?(cfg2.vox==='Puck'?'Kore':'Puck'):cfg2.vox||'Kore',dev=function(){if(tok!==VX.tok)return;if(btn){btn.classList.remove('on');VX.btn=null}if(who)dlgSay(t,who,done,true);else speakDev(t,btn,rate)};
+  var rt=rate||Math.min(1,(cfg.rate||.85)+.1),tok=VX.tok,v=who==='me'?(cfg2.vox==='Puck'?'Kore':'Puck'):cfg2.vox||'Kore',dev=function(){if(tok!==VX.tok)return;if(btn){btn.classList.remove('on');VX.btn=null}if(who)dlgSay(t,who,done,true);else speakDev(t,btn,rate)};
   if(btn){btn.classList.add('on');VX.btn=btn}
   var url=await Promise.race([voxGet(t,v),sleep(3500)]);if(tok!==VX.tok)return;if(!url)return dev();
   var e=voxEl(),end=function(){if(tok!==VX.tok)return;if(btn){btn.classList.remove('on');VX.btn=null}if(done)done()};
-  e.onended=end;e.onerror=dev;e.src=url;e.playbackRate=rate||Math.min(1,(cfg.rate||.85)+.1);e.play().catch(function(x){if(x.name!=='AbortError')dev()})}
+  e.onended=end;e.onerror=dev;e.src=url;e.playbackRate=rt;e.play().catch(function(x){if(x.name!=='AbortError')dev()})}
 /* made ahead for a lesson, so the first tap already has the good voice */
 async function voxWarm(list){if(!voxOn()||!navigator.onLine)return;var L=uniq(list).slice(0,24),v=cfg2.vox||'Kore';for(var i=0;i<L.length;i++){if(!voxOn()||!(await voxGet(L[i],v)))return}}
 function voxSetHTML(){var seg=function(id,o,c){return '<div class="seg" id="'+id+'">'+o.map(function(x){return '<button data-v="'+x[0]+'"'+(c===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'};
@@ -2632,17 +2634,20 @@ function voiceJudge(heard,targets){
   var sl=best.d?smallSlip(heard,best.t):null,v=best.d===0||(!sl&&best.d<=Math.max(best.n>5?1:0,Math.floor(best.n/14)))?'right':best.d<=best.n*.4?'close':'wrong';
   return {verdict:v,heard:heard,target:best.t,slip:v==='right'?null:sl}}
 async function micHear(blob,o){
-  var sys='Write down exactly what a learner of Dutch (Russian speaker) says in a short recording. Return JSON only: {"heard":"...","note_ru":"..."}. heard: the Dutch words as spoken, word for word, including wrong words, wrong articles and wrong endings; leave out fillers and repaired false starts; empty if nothing is audible. Never correct the learner and do not be led by the expected answer. note_ru: one short sentence in Russian about the clearest pronunciation problem (g/ch, ui, ij, eu, uu, long or short vowel), empty if it was fine.';
-  var ask=[{inline_data:{mime_type:blob.type||'audio/webm',data:await lvBlob64(blob)}},{text:'The learner was asked to say in Dutch: «'+o.ru+'». Expected answer, for spelling only: '+o.targets[0]}],r;
-  try{r=await gem('',sys,ask,{kind:'chk',temp:0,max:400,think:'low'})}catch(e){if(!/HTTP 400/.test(e.message||''))throw e;ask[0]={inline_data:{mime_type:'audio/wav',data:await lvBlob64(await lvToWav(blob))}};r=await gem('',sys,ask,{kind:'chk',temp:0,max:400,think:'low'})}
-  return Object.assign(voiceJudge(String(r.heard||''),o.targets),{note:String(r.note_ru||'')})}
+  var sys='You write down what a learner of Dutch (native Russian speaker) said. It is an exercise that tests exactly the small mistakes.\n'+
+    '- Write the Dutch words that were really said. NEVER correct articles, prepositions, endings, tenses, word order or word choice, never add a missing word, never complete the sentence.\n- Leave out fillers. If the learner restarts, keep only the last version.\n- If nothing is audible, return empty text. Never guess.\n'+
+    (o.gap?'- The exercise is a sentence with a gap marked [1]. The learner says only the missing words or reads the whole sentence. Return in "gap" only the words said for the gap, without the words already printed around it.\n':'')+
+    '- note_ru: one short sentence in Russian about the clearest pronunciation problem (g/ch, ui, ij, eu, uu, vowel length), empty if it was fine.\nReturn ONLY JSON: {"heard":"...",'+(o.gap?'"gap":"...",':'')+'"note_ru":"..."}';
+  var ask=[{inline_data:{mime_type:blob.type||'audio/webm',data:await lvBlob64(blob)}},{text:o.gap?'Exercise: '+o.gap:'Write down the recording.'}],opt={kind:'chk',temp:0,max:500,think:'low'},r;
+  try{r=await gem('',sys,ask,opt)}catch(e){if(!/HTTP 400/.test(e.message||''))throw e;ask[0]={inline_data:{mime_type:'audio/wav',data:await lvBlob64(await lvToWav(blob))}};r=await gem('',sys,ask,opt)}
+  var h=String((o.gap&&r.gap)||r.heard||'').replace(/\s+/g,' ').trim();return Object.assign(o.targets?voiceJudge(h,o.targets):{heard:h},{note:String(r.note_ru||'')})}
 function micBind(id,o,cb){
   var b=$(id);if(!b)return;
   b.onclick=async function(){
     if(MC.on){clearTimeout(MC.t);if(MC.rec)MC.rec.stop();else if(MC.mr&&MC.mr.state!=='inactive')MC.mr.stop();return}
     if(MC.busy)return;hush();
     if(!aiKeysOk()||!window.MediaRecorder){var r=new WSR(),txt='';MC={on:true,rec:r};r.lang='nl-NL';r.interimResults=false;r.onresult=function(e){txt=Array.from(e.results).map(function(x){return x[0].transcript}).join(' ')};r.onerror=function(e){if(e.error==='not-allowed')toast('Microphone access was blocked.')};
-      r.onend=function(){MC={};b.classList.remove('on');if($(id)!==b)return;if(txt)cb(voiceJudge(txt,o.targets));else toast('Nothing was heard. Try again.')};b.classList.add('on');try{r.start()}catch(e){MC={};b.classList.remove('on')}return}
+      r.onend=function(){MC={};b.classList.remove('on');if($(id)!==b)return;if(txt)cb(o.targets?voiceJudge(txt,o.targets):{heard:txt,note:''});else toast('Nothing was heard. Try again.')};b.classList.add('on');try{r.start()}catch(e){MC={};b.classList.remove('on')}return}
     MC={busy:true};var st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){MC={};return toast('Microphone access was blocked. Allow it for this site.')}
     if($(id)!==b){st.getTracks().forEach(function(t){t.stop()});MC={};return}
     var mime=lvRecMime(),mr=new MediaRecorder(st,mime?{mimeType:mime,audioBitsPerSecond:32000}:{}),ch=[],at=Date.now(),me=MC={on:true,mr:mr,st:st};
@@ -2700,13 +2705,12 @@ function wArt(key,it){var x=it.wd;
   app.innerHTML='<div class="eyebrow">De of het?</div><div class="card" style="text-align:center"><div class="cue">'+esc(x.ru)+'</div><div class="wh" style="margin-top:10px">… '+esc(x.w)+'</div><div class="two">'+['de','het'].map(function(a){return '<button class="opt" data-a="'+a+'">'+a+'</button>'}).join('')+'</div></div>';
   app.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){var ok=b.dataset.a===x.art;b.classList.add(ok?'ok':'bad');S.wnote=artWhy(x);score(key,it,ok?3:1)}})}
 function wCloze(key,it){var x=it.wd,m=it.chunk,hint=0,p=x.ex.split('*');
-  app.innerHTML='<div class="eyebrow">Put the word in</div><div class="card"><div class="cue">'+esc(x.ru)+'</div><div class="wex">'+esc(p[0])+'<b class="art">'+m.replace(/\S/g,'_')+'</b>'+esc(p[2])+'<div class="ru" style="font-family:var(--sans)">'+esc(x.exru)+'</div></div><div class="row"><input type="text" id="in" lang="nl" style="margin-top:0" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Missing word">'+micBtn('w-mic')+'</div><div class="row"><button class="btn ghost" id="hint">Hint</button><button class="btn" id="chk">Check</button></div></div>';
+  app.innerHTML='<div class="eyebrow">Put the word in</div><div class="card"><div class="cue">'+esc(x.ru)+'</div><div class="wex">'+esc(p[0])+'<b class="art">'+m.replace(/\S/g,'_')+'</b>'+esc(p[2])+'<div class="ru" style="font-family:var(--sans)">'+esc(x.exru)+'</div></div><div class="row"><input type="text" id="in" lang="nl" style="margin-top:0" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Missing word" data-gap="'+esc(p[0]+'[1]'+p[2])+'"></div><div class="row"><button class="btn ghost" id="hint">Hint</button><button class="btn" id="chk">Check</button></div></div>';
   var inp=$('in');if(!('ontouchstart' in window))setTimeout(function(){inp.focus()},60);
   var check=function(){var v=squash(inp.value),t=squash(m);if(!v)return;micStop();var d=lev(v,t);score(key,it,v===t?(hint?2:3):d<=1&&t.length>5?2:1)};
-  $('hint').onclick=function(){hint=1;inp.value=m.slice(0,Math.ceil(m.length/3));inp.focus()};$('chk').onclick=check;inp.onkeydown=function(e){if(e.key==='Enter')check()};
-  micBind('w-mic',{targets:[m],ru:x.ru},function(r){inp.value=r.heard.replace(/[.!?]$/,'');if(r.verdict==='right')inp.value=m;check()})}
+  $('hint').onclick=function(){hint=1;inp.value=m.slice(0,Math.ceil(m.length/3));inp.focus()};$('chk').onclick=check;inp.onkeydown=function(e){if(e.key==='Enter')check()};}
 function wType(key,it,perf){var x=it.wd,t=perf?x.aux+' '+x.pp:wSay(x),hint=0,syn=false;
-  app.innerHTML='<div class="eyebrow">'+(perf?'Say it in the perfect':'Say it in Dutch')+'</div><div class="card"><div class="cue">'+esc(x.ru)+'</div><div class="wf">'+(perf?esc(x.w)+': hij …':x.pos==='n'?'with de or het':x.pos==='v'?'verb, infinitive':'')+'</div><div class="row"><input type="text" id="in" lang="nl" style="margin-top:0" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(perf?'heeft … or is …':'In Dutch')+'">'+micBtn('w-mic')+'</div><div id="w-msg"></div><div class="row"><button class="btn ghost" id="hint">Hint</button><button class="btn ghost" id="dk">Don\'t know</button><button class="btn" id="chk">Check</button></div></div>';
+  app.innerHTML='<div class="eyebrow">'+(perf?'Say it in the perfect':'Say it in Dutch')+'</div><div class="card"><div class="cue">'+esc(x.ru)+'</div><div class="wf">'+(perf?esc(x.w)+': hij …':x.pos==='n'?'with de or het':x.pos==='v'?'verb, infinitive':'')+'</div><div class="row"><input type="text" id="in" lang="nl" style="margin-top:0" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(perf?'heeft … or is …':'In Dutch')+'"></div><div id="w-msg"></div><div class="row"><button class="btn ghost" id="hint">Hint</button><button class="btn ghost" id="dk">Don\'t know</button><button class="btn" id="chk">Check</button></div></div>';
   var inp=$('in');if(!('ontouchstart' in window))setTimeout(function(){inp.focus()},60);
   var check=function(){var raw=norm(inp.value);if(!raw)return;micStop();var v=squash(raw),T=squash(t);
     if(v===T)return score(key,it,hint?2:3);
@@ -2714,8 +2718,7 @@ function wType(key,it,perf){var x=it.wd,t=perf?x.aux+' '+x.pp:wSay(x),hint=0,syn
     if(!syn&&!perf){var y=wList().filter(function(o){return o.id!==it.id&&ruShare(o.wd.ru,x.ru)&&(squash(wSay(o.wd))===v||squash(o.wd.w)===v)})[0];if(y){syn=true;hint=1;$('w-msg').innerHTML='<div class="warnbox">«'+esc(wSay(y.wd))+'» fits too. This card wants another word: '+esc(x.w.charAt(0))+'…</div>';inp.value='';inp.focus();return}}
     if(perf&&squash(raw).indexOf(squash(x.pp))>-1){S.wnote='Вспомогательный глагол: '+x.aux;return score(key,it,1)}
     score(key,it,lev(v,T)<=1&&T.length>5&&!smallSlip(raw,t)?2:1)};
-  $('hint').onclick=function(){hint=1;inp.value=t.slice(0,(x.art&&!perf?x.art.length+1:0)+Math.ceil(x.w.length/3));inp.focus()};$('dk').onclick=function(){score(key,it,1)};$('chk').onclick=check;inp.onkeydown=function(e){if(e.key==='Enter')check()};
-  micBind('w-mic',{targets:perf?[t]:[t,x.w],ru:x.ru},function(r){inp.value=r.heard.replace(/[.!?]$/,'');check()})}
+  $('hint').onclick=function(){hint=1;inp.value=t.slice(0,(x.art&&!perf?x.art.length+1:0)+Math.ceil(x.w.length/3));inp.focus()};$('dk').onclick=function(){score(key,it,1)};$('chk').onclick=check;inp.onkeydown=function(e){if(e.key==='Enter')check()};}
 function wRow(it){var x=it.wd;return '<div class="it"><div><div class="w"><span class="dot '+wStat(it)+'"></span>'+wHead(x)+' <span class="small muted" style="font-family:var(--sans);font-weight:400">'+esc(x.pos==='n'?x.pl||'':x.pos==='v'?x.aux+' '+x.pp:'')+'</span></div><div class="e">'+esc(x.ru)+'<br><i>'+wEx(x)+'</i></div></div>'+sayBtn(wSay(x))+'</div>'}
 SCREENS.words=function(t){
   $('title').textContent='Words';if(!WD){app.innerHTML=dataMiss();$('d-re').onclick=dataLoad;return}
@@ -2870,10 +2873,10 @@ function todaySteps(){
       :{h:'Say a dialogue',s:'Read, fill the gaps, say your lines',done:a.s>0,go:function(){go('dialogues')}}]}
 var TODAY_S=[];
 function todayHTML(){var L=TODAY_S=todaySteps(),n=L.filter(function(x){return x.done}).length,k=-1;L.forEach(function(x,i){if(!x.done&&k<0)k=i});
-  return '<div class="plan"><div class="plan-h"><b>Vandaag</b><span class="muted">'+(n===3?'Klaar voor vandaag!':n+' of 3 · about 15 min')+'</span></div>'+L.map(function(x,i){return '<button class="pstep '+(x.done?'done':i===k?'next':'')+'" data-step="'+i+'"><span class="pn">'+(x.done?'✓':i+1)+'</span><span class="pm"><b>'+x.h+'</b><small>'+esc(x.s)+'</small></span><span class="pgo">'+(i===k?'Start':'')+'</span></button>'}).join('')+'</div>'+levelTipHTML()}
+  return '<div class="plan"><div class="plan-h"><b>Vandaag</b><span class="muted">'+(n===3?'Klaar voor vandaag!':n+' of 3 · about 15 min')+'</span></div>'+L.map(function(x,i){return '<button class="pstep '+(x.done?'done':i===k?'next':'')+'" data-step="'+i+'"><span class="pn">'+(x.done?'✓':i+1)+'</span><span class="pm"><b>'+x.h+'</b><small>'+esc(x.s)+'</small></span><span class="pgo">'+(i===k?'Start':'')+'</span></button>'}).join('')+(n===3&&STO?'<button class="pstep next" data-go="listen"'+(stNext()?' data-arg="'+esc(stNext().id)+'"':'')+'><span class="pn">+</span><span class="pm"><b>Extra: a story</b><small>5 minutes of listening</small></span><span class="pgo">Start</span></button>':'')+'</div>'+levelTipHTML()}
 function todayBind(){app.querySelectorAll('[data-step]').forEach(function(b){b.onclick=function(){TODAY_S[+b.dataset.step].go()}});levelBind()}
 function learnHTML(){var all=WD?wList():[],st=all.filter(function(x){return wCard(x,'rec')}).length,ok=GR?GR.units.filter(function(u){return (GS[u.id]||{}).st>=0}).length:0,d=grDue().length,w=WD?wDue().length+wOpen().length:0;
-  return '<div class="eyebrow">Learn</div><div class="tiles"><button class="tile" data-go="words">'+(w?'<span class="badge">'+w+'</span>':'')+'<h3>Words</h3><p>'+(WD?st+' of '+all.length+' · de/het, forms, sentences':'Loading…')+'</p><div class="bar"><i style="width:'+(all.length?100*st/all.length:0)+'%"></i></div></button><button class="tile" data-go="course">'+(d?'<span class="badge">'+d+'</span>':'')+'<h3>Grammar</h3><p>'+(GR?ok+' of '+GR.units.length+' rules · A2 to B1':'Loading…')+'</p><div class="bar"><i style="width:'+(GR?100*ok/GR.units.length:0)+'%"></i></div></button></div><div class="eyebrow">Phrases for situations</div>'}
+  return '<div class="eyebrow">Learn</div><div class="tiles"><button class="tile" data-go="words">'+(w?'<span class="badge">'+w+'</span>':'')+'<h3>Words</h3><p>'+(WD?st+' of '+all.length+' · de/het, forms, sentences':'Loading…')+'</p><div class="bar"><i style="width:'+(all.length?100*st/all.length:0)+'%"></i></div></button><button class="tile" data-go="course">'+(d?'<span class="badge">'+d+'</span>':'')+'<h3>Grammar</h3><p>'+(GR?ok+' of '+GR.units.length+' rules · A2 to B1':'Loading…')+'</p><div class="bar"><i style="width:'+(GR?100*ok/GR.units.length:0)+'%"></i></div></button><button class="tile wide" data-go="listen"><h3>Luisteren</h3><p>'+(STO?stAll().filter(function(s){return stBest(s.id)!=null}).length+' of '+stAll().length+' stories · hear first, read later':'Loading…')+'</p></button></div><div class="eyebrow">Phrases for situations</div>'}
 
 /* ======================= PROGRESS ======================= */
 {var stBase=SCREENS.stats;SCREENS.stats=function(){stBase();
@@ -2891,18 +2894,124 @@ function learnHTML(){var all=WD?wList():[],st=all.filter(function(x){return wCar
 {var v3Back=$('b-back').onclick;$('b-back').onclick=function(e){if(!S&&CUR[0]==='unit')return go('course');if(!S&&CUR[0]==='gram')return go('course');if(!S&&CUR[0]==='words'&&CUR[1])return go('words');if(CUR[0]==='sprint')return go('words');return v3Back.call(this,e)}}
 {var v3Next=next;next=function(){micStop();return v3Next()};$('sh-next').onclick=function(){next()}}
 
+/* ======================= v3.1: LISTENING, THE BANK, VOICE IN EVERY TYPED EXERCISE ======================= */
+/* Luisteren: a short story in four steps: hear it without text > 4 questions > read along > hear a sentence and type the missing word. Then retell it aloud.
+   stories.json ships 12 (tools/stories.txt); "New story from my words" writes one with the words you are learning (kept on this device, 15 newest).
+   Scores live next to the rule states as GS["s~<id>"] = {best,u}, so they sync with the same rows. */
+var STO=null,LS=null,MYST=store.get('pm2.stories',[]),BANK=store.get('pm2.bank',{at:0,rows:[]});
+function stAll(){var ids={},out=[];(STO?STO.stories:[]).concat(bankStories(),MYST).forEach(function(s){if(!ids[s.id]){ids[s.id]=1;out.push(s)}});return out}
+function stById(id){return stAll().filter(function(s){return s.id===id})[0]}
+function stBest(id){var g=GS['s~'+id];return g&&g.best!=null?g.best:null}
+function stNext(){var B1=cfg2.aiLevel!=='A2',L=stAll().filter(function(s){return stBest(s.id)==null});return L.filter(function(s){return B1||s.lvl!=='B1'})[0]||L[0]||null}
+/* the same checks for shipped, AI-written and bank stories */
+function stClean(o,id){
+  if(!o||typeof o!=='object')return null;var T=function(x){return typeof x==='string'?x.trim():''};
+  var L=(Array.isArray(o.lines)?o.lines:[]).map(function(l){return {nl:T(l&&l.nl),ru:T(l&&l.ru)}}).filter(function(l){return l.nl&&l.ru&&!/[а-яё]/i.test(l.nl)}).slice(0,12),n=0;
+  L.forEach(function(l){var c=(l.nl.match(/\*/g)||[]).length;if(c!==2||n>=5)l.nl=l.nl.replace(/\*/g,'');else n++});
+  var Q=(Array.isArray(o.q)?o.q:[]).map(function(q){var op=(Array.isArray(q&&q.options)?q.options:[]).map(T).filter(Boolean),a=+q.answer;return {q:T(q&&q.q),options:op,answer:a,why_ru:T(q&&q.why_ru)}}).filter(function(q){return q.q&&q.options.length===3&&uniq(q.options).length===3&&q.answer>=0&&q.answer<3}).slice(0,5);
+  return L.length>=5&&n>=3&&Q.length>=3&&T(o.title)?{id:id,lvl:/^(A2|B1)$/.test(o.lvl)?o.lvl:'A2',title:T(o.title),ru:T(o.ru),lines:L,q:Q}:null}
+function stWords(){   // due and recent words first, then recent phrases
+  var l=wList().filter(function(x){return wCard(x,'rec')}).sort(function(a,b){return wCard(b,'rec').last-wCard(a,'rec').last}),due=wDue().map(function(k){return WID[k.split(':')[0]]});
+  return uniq(due.concat(l)).slice(0,24)}
+async function stMake(){
+  if(!aiKeysOk())return toast('A new story needs AI: connect sync or add a Gemini key');
+  var w=shuffle(stWords()).slice(0,8).map(function(x){return wSay(x.wd)}),f=focusList()[0];if(w.length<5)return toast('Learn at least 5 words first, then the story can use them');
+  LS={phase:'gen'};go('listen');
+  var sys='You write very short listening stories for an adult Russian-speaking learner of Dutch who lives near Amsterdam. Natural everyday Dutch of the Netherlands, a small plot with a light surprise at the end, no real people or brands. '+lvlRule()+' Return ONLY JSON.';
+  var usr='Use at least 6 of these words the learner is practising, in natural forms: '+w.join(', ')+'.\n'+(f?'Use this pattern two or three times without explaining it: '+f.en+' ('+f.ok+').\n':'')+(MYST.length?'Do not repeat these plots: '+MYST.slice(0,6).map(function(s){return s.title}).join('; ')+'.\n':'')+
+    'Return {"title":"2 to 5 Dutch words","ru":"title in Russian","lvl":"'+(cfg2.aiLevel==='A2'?'A2':'B1')+'","lines":[{"nl":"one sentence, 5 to 14 words","ru":"natural Russian translation"}],"q":[{"q":"question in simple Dutch","options":["right","wrong","wrong"],"answer":0,"why_ru":"one short reason in Russian, quote the story"}]}\n'+
+    '8 to 10 lines. In exactly 4 lines mark one clearly audible content word with *asterisks* (a word the learner can write down by ear). 4 questions about facts or a simple conclusion; wrong options are plausible but clearly wrong by the story.';
+  try{var s=null,r;for(var i=0;i<2&&!s;i++){r=await gem('',sys,usr,{kind:'drillGen',temp:i?1:.8,max:4000,think:'low',run:AIR||aiRun()});s=stClean(r,'my'+Date.now().toString(36))}
+    aiDone();if(!s)throw new Error('The story came back incomplete. Try again.');
+    MYST=[s].concat(MYST).slice(0,15);store.set('pm2.stories',MYST);if(CUR[0]==='listen')stOpen(s.id);else{LS=null;toast('Your story is ready: '+s.title)}
+  }catch(e){aiDone();LS=null;if(CUR[0]==='listen')go('listen');toast(e.stopped?'Stopped.':String(e.message||e))}}
+SCREENS.listen=function(id){
+  $('title').textContent='Luisteren';if(LS&&LS.phase==='gen'){app.innerHTML='<div class="eyebrow">Luisteren</div><h2>Writing your story…</h2><p class="muted">With the words you are learning now.</p>'+aiBusyBar();return}
+  if(id&&LS&&LS.s&&LS.s.id===id)return stRender();
+  if(id&&stById(id))return stOpen(id);
+  LS=null;var A=stAll(),nx=stNext();if(!A.length){app.innerHTML=dataMiss();$('d-re').onclick=dataLoad;return}
+  var row=function(s){var b=stBest(s.id);return '<div class="it" style="cursor:pointer" data-go="listen" data-arg="'+esc(s.id)+'"><div><div class="w"><span class="dot '+(b==null?'':b>=80?'m':'r')+'"></span>'+esc(s.title)+'</div><div class="e">'+esc(s.ru)+' · '+s.lvl+(b==null?'':' · best '+b+'%')+'</div></div><span class="muted">›</span></div>'},own=A.filter(function(s){return /^my/.test(s.id)}),rest=A.filter(function(s){return !/^my/.test(s.id)});
+  app.innerHTML='<div class="eyebrow">Luisteren</div><h2>Short stories to hear first, read later</h2><p class="muted small">Listen without the text, answer four questions, read along, then write down single words by ear. About 5 minutes.</p>'+
+    (nx?'<button class="btn red block" data-go="listen" data-arg="'+esc(nx.id)+'">Start: '+esc(nx.title)+'</button>':'')+'<button class="btn '+(nx?'ghost':'red')+' block" id="st-new" style="margin-top:8px"'+(aiKeysOk()?'':' disabled')+'>New story from my words</button>'+
+    (aiKeysOk()?'':'<p class="small muted" style="margin:6px 0 0">New stories need AI. The ready ones work offline.</p>')+(voxOn()?'':'<p class="small muted" style="margin:10px 0 0">Stories sound much better with the natural voice: <a href="#" data-go="settings">Settings, Audio</a>.</p>')+
+    (own.length?'<div class="eyebrow">From my words</div><div class="list">'+own.map(row).join('')+'</div>':'')+['A2','B1'].map(function(l){var x=rest.filter(function(s){return s.lvl===l});return x.length?'<div class="eyebrow">'+l+'</div><div class="list">'+x.map(row).join('')+'</div>':''}).join('');
+  $('st-new').onclick=stMake};
+function stPlain(l){return l.nl.replace(/\*/g,'')}
+function stOpen(id){var s=stById(id);if(!s)return go('listen');LS={s:s,phase:'hear',heard:0,q:s.q.map(function(q){return {q:q,ord:shuffle(q.options.map(function(_,i){return i})),bad:[]}}),qi:0,gi:0,pts:[],ru:false};voxWarm(s.lines.map(stPlain));CUR=['listen',id];go('listen',id)}
+function stStop(){if(LS)LS.play=null;hush();var b=$('st-play');if(b)b.classList.remove('on');app.querySelectorAll('.st-l.on').forEach(function(x){x.classList.remove('on')})}
+function stPlay(slow){   // the whole story, sentence by sentence
+  if(!CANSPEAK&&!voxOn())return toast('This browser cannot play Dutch audio');if(LS.play)return stStop();
+  var tok=LS.play={},L=LS.s.lines,b=$('st-play'),old=cfg.rate;if(b)b.classList.add('on');
+  (function step(i){if(!LS||LS.play!==tok)return;app.querySelectorAll('.st-l.on').forEach(function(x){x.classList.remove('on')});var p=$('st-pr');if(p)p.style.width=100*i/L.length+'%';
+    if(i>=L.length){LS.play=null;LS.heard++;if(LS.phase==='hear')stRender();else{var z=$('st-play');if(z)z.classList.remove('on')}return}
+    var el=app.querySelector('[data-stl="'+i+'"]');if(el)el.classList.add('on');cfg.rate=slow?Math.min(.7,old):old;dlgSay(stPlain(L[i]),'A',function(){setTimeout(function(){step(i+1)},slow?700:350)});cfg.rate=old})(0)}
+function stRender(){
+  if(CUR[0]!=='listen'||!LS||!LS.s)return;var s=LS.s,P=LS.phase,h='<div class="eyebrow">'+esc(s.lvl)+' · '+({hear:'1 of 4 · Listen',q:'2 of 4 · Questions',read:'3 of 4 · Read along',gap:'4 of 4 · Write what you hear',end:'Done'})[P]+'</div>';$('title').textContent=s.title;
+  if(P==='hear'){setProg(5);h+='<h2>'+esc(s.title)+'</h2><p class="muted">'+(LS.heard?'Listened '+LS.heard+'×. Again, or go to the questions.':'Close your eyes and catch the story. You do not need every word.')+'</p><div class="card" style="text-align:center"><button class="big-say" id="st-play" aria-label="Play or stop">'+SAY_ICO+'</button><div class="track" style="margin-top:16px"><i id="st-pr" style="width:0;background:var(--primary)"></i></div><div class="row" style="justify-content:center"><button class="btn ghost sm" id="st-slow">Slower</button></div></div>'+
+      '<button class="btn '+(LS.heard?'red':'ghost')+' block" id="st-go" style="margin-top:14px">To the questions</button>'}
+  else if(P==='q'){var Q=LS.q[LS.qi];setProg(20+LS.qi/LS.q.length*30);h+='<div class="card"><div class="nl" style="font-size:1.3rem">'+esc(Q.q.q)+' '+sayBtn(Q.q.q)+'</div><div class="opts">'+Q.ord.map(function(i){return '<button class="opt'+(Q.done&&i===Q.q.answer?' ok':Q.bad.indexOf(i)>-1?' bad':'')+'" style="font-family:var(--serif)" data-sq="'+i+'"'+(Q.done||Q.bad.indexOf(i)>-1?' disabled':'')+'>'+esc(Q.q.options[i])+'</button>'}).join('')+'</div>'+
+      (Q.done?(Q.q.why_ru?'<div class="note"><b>Why</b>'+esc(Q.q.why_ru)+'</div>':'')+'<div class="row"><button class="btn" id="st-go">Continue</button></div>':'')+'</div><button class="btn ghost sm" id="st-play" style="margin-top:12px">Hear the story again</button>'}
+  else if(P==='read'){setProg(55);h+='<div class="row" style="margin-top:8px"><button class="btn ghost" id="st-play">Play all</button><button class="btn ghost" id="st-ru">'+(LS.ru?'Hide Russian':'Show Russian')+'</button></div><div class="card">'+s.lines.map(function(l,i){return '<p class="st-l" data-stl="'+i+'">'+esc(stPlain(l))+(LS.ru?'<small>'+esc(l.ru)+'</small>':'')+'</p>'}).join('')+'</div><p class="small muted">Tap a sentence to hear it. Read it aloud together with the voice.</p>';
+    var W=stDeck(s),nw=W.filter(function(x){return !wCard(x,'rec')});if(W.length)h+='<details class="card"><summary style="cursor:pointer;font-weight:600">Words from the deck in this story · '+W.length+'</summary><div class="list">'+W.map(wRow).join('')+'</div></details>';
+    h+='<button class="btn red block" id="st-go" style="margin-top:14px">Next: write what you hear</button>';LS.nw=nw}
+  else if(P==='gap'){var G=stGaps(s),g=G[LS.gi],p=g.nl.split('*'),D=LS.gd||(LS.gd={});setProg(65+LS.gi/G.length*30);
+    h+='<div class="card" style="text-align:center"><button class="big-say" id="st-one" aria-label="Play">'+SAY_ICO+'</button><div class="row" style="justify-content:center"><button class="btn ghost sm" id="st-oslow">Slower</button></div><div class="nl" style="font-size:1.3rem;text-align:left;margin-top:10px">'+esc(p[0])+'<span class="dgap'+(D.done?D.pt?' ok':' bad':'')+'">'+(D.done?esc(p[1]):'____')+'</span>'+esc(p[2])+'</div>'+
+      (D.done?'<div class="ru" style="text-align:left">'+esc(g.ru)+'</div>'+(D.val&&squash(D.val)!==squash(p[1])?'<p class="small muted" style="text-align:left">You wrote: '+esc(D.val)+'</p>':'')+'<div class="row"><button class="btn" id="st-go">'+(LS.gi>=G.length-1?'Finish':'Continue')+'</button></div>'
+        :'<input type="text" id="st-in" data-nomic="1" lang="nl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="The missing word" value="'+esc(D.val||'')+'">'+(D.miss?'<div class="warnbox" style="text-align:left">Not yet. Listen once more, now for half a point.</div>':'')+'<div class="row"><button class="btn ghost" id="st-dk">Answer</button><button class="btn" id="st-chk">Check</button></div>')+'</div>'}
+  else{var pc=stScore();setProg(100);h+='<h2>'+pc+'%</h2><p class="muted">'+(pc>=80?'Отлично: вы поняли историю на слух.':pc>=50?'Хорошо. Послушайте историю ещё раз завтра, без текста.':'Трудная запись. Послушайте медленнее и вернитесь к ней через пару дней.')+'</p>'+
+      '<button class="btn red block" id="st-tell"'+(aiKeysOk()?'':' disabled')+'>Retell it aloud · 1 to 2 min</button><p class="small muted" style="text-align:center;margin:6px 0 0">Your own words are enough: who, what happened, how it ended.</p>'+
+      (LS.nw&&LS.nw.length?'<button class="btn ghost block" id="st-w" style="margin-top:10px">Learn '+Math.min(8,LS.nw.length)+' new word'+(LS.nw.length===1?'':'s')+' from the story</button>':'')+'<div class="row"><button class="btn ghost" data-go="listen">All stories</button><button class="btn ghost" id="st-again">Again</button></div>'}
+  app.innerHTML=h;stBind()}
+function stGaps(s){return s.lines.filter(function(l){return (l.nl.match(/\*/g)||[]).length===2})}
+function stDeck(s){var t={};s.lines.forEach(function(l){norm(stPlain(l)).split(' ').forEach(function(w){t[w]=1})});return wList().filter(function(x){var w=x.wd;return w.pos!=='o'&&[w.w,w.pl,w.pp].some(function(f){return f&&f.indexOf(' ')<0&&t[norm(f)]})}).slice(0,14)}
+function stScore(){var a=LS.q.map(function(Q){return Q.pt||0}).concat(LS.pts);return Math.round(100*a.reduce(function(x,y){return x+y},0)/Math.max(1,a.length))}
+function stBind(){
+  var A=function(id,f){var e=$(id);if(e)e.onclick=f},s=LS.s;
+  A('st-play',function(){stPlay(false)});A('st-slow',function(){stStop();stPlay(true)});A('st-ru',function(){stStop();LS.ru=!LS.ru;stRender()});
+  app.querySelectorAll('.st-l').forEach(function(e){e.onclick=function(){stStop();dlgSay(stPlain(s.lines[+e.dataset.stl]),'A')}});
+  app.querySelectorAll('[data-sq]').forEach(function(b){b.onclick=function(){var Q=LS.q[LS.qi],i=+b.dataset.sq;if(Q.done)return;stStop();if(i===Q.q.answer){Q.done=true;Q.pt=Q.bad.length?.5:1;beep(true)}else{Q.bad.push(i);beep(false);if(Q.bad.length>=2){Q.done=true;Q.pt=0}}stRender()}});
+  A('st-go',function(){stStop();if(LS.phase==='hear')LS.phase='q';else if(LS.phase==='q'){if(LS.qi<LS.q.length-1)LS.qi++;else LS.phase='read'}else if(LS.phase==='read')LS.phase='gap';
+    else{LS.gd=null;if(LS.gi<stGaps(s).length-1)LS.gi++;else{LS.phase='end';var p=stScore(),k='s~'+s.id;grSet(k,{best:Math.max(p,stBest(s.id)||0)});actMark('l');addXP(Math.max(2,Math.round(p/12)))}}
+    stRender();window.scrollTo(0,0);if(LS.phase==='gap')one(0)});
+  var one=function(r){var g=stGaps(s)[LS.gi];if(g)speak(g.nl.replace(/\*/g,''),$('st-one'),r)};
+  A('st-one',function(){one(0)});A('st-oslow',function(){one(.6)});
+  var inp=$('st-in'),chk=function(){var D=LS.gd,v=inp.value.trim(),t=stGaps(s)[LS.gi].nl.split('*')[1];if(!v)return;D.val=v;var ok=squash(v)===squash(t)||(squash(t).length>5&&lev(squash(v),squash(t))<=1);if(ok){D.done=true;D.pt=D.miss?.5:1;beep(true)}else if(!D.miss){D.miss=true;beep(false)}else{D.done=true;D.pt=0;beep(false)}if(D.done)LS.pts.push(D.pt);stRender();if(!D.done)one(.7)};
+  if(inp){inp.onkeydown=function(e){if(e.key==='Enter')chk()};if(!('ontouchstart' in window))inp.focus()}
+  A('st-chk',chk);A('st-dk',function(){LS.gd.done=true;LS.gd.pt=0;LS.pts.push(0);stRender()});
+  A('st-again',function(){stOpen(s.id)});A('st-w',function(){var L=LS.nw.slice(0,8);LS=null;startSession('Words',L.map(function(x){return function(){wIntro(x)}}),false,function(){go('listen')});if(S)S.unit=' words'});
+  A('st-tell',function(){SQ={phase:'ready',kind:'free',topic:'Retell the story: '+s.title};LS=null;go('speak')})}
+{var stGo=go;go=function(v,arg){if(LS&&LS.s){if(LS.play)stStop();if(v!=='listen'||arg!==LS.s.id)LS=null}return stGo(v,arg)}}
+{var stBack=$('b-back').onclick;$('b-back').onclick=function(e){if(!S&&CUR[0]==='listen'&&CUR[1])return go('listen');return stBack.call(this,e)}}
+
+/* ---- The bank: extra tasks and stories from the "Bank" tab of your sheet (id | kind | unit | json), written by a scheduled Claude run from your own mistakes.
+   Read at most every 12 hours. A row that fails the checks is ignored; nothing from the bank replaces a shipped task. ---- */
+function bankTask(d,u,id){var c=fxClean({rule_ru:'x',drills:[d,d,d,d,d,d]});if(!c)return null;var t=c.drills[0];return Object.assign(t,{id:id,unit:u.id,rn:u.ru,code:u.code,tip:u.tip})}
+function bankApply(){if(!GR)return;(BANK.rows||[]).forEach(function(r){if(r.kind!=='task')return;var u=GU[r.unit],o;if(!u||u.tasks.some(function(t){return t.id===r.id}))return;try{o=JSON.parse(r.json)}catch(e){return}var t=bankTask(o,u,r.id);if(t)u.tasks.push(t)})}
+function bankStories(){return (BANK.rows||[]).filter(function(r){return r.kind==='story'}).map(function(r){try{return stClean(JSON.parse(r.json),r.id)}catch(e){return null}}).filter(Boolean)}
+async function bankPull(){if(!syncOn()||Date.now()-(BANK.at||0)<12*3600e3)return;try{var r=await syncPost({action:'bank'});if(r.ok&&Array.isArray(r.rows)){BANK={at:Date.now(),rows:r.rows.slice(0,600)};store.set('pm2.bank',BANK);bankApply()}}catch(e){/* an older script has no bank: try again later */BANK.at=Date.now()-11*3600e3}}
+
+/* ---- One microphone next to every field where you type Dutch: tap, say it, tap again. The words land in the field; nothing is checked until you tap Check.
+   The model never sees the answer or the Russian line. Fields that test hearing or search have data-nomic. ---- */
+var MIC_FIELDS='#in,#fx-in,#dr-in,#d-in,#sp-topic,#lv-free';
+function micMount(){
+  if(!micOk())return;app.querySelectorAll(MIC_FIELDS).forEach(function(inp){
+    if(inp.dataset.nomic||inp.disabled||inp.dataset.mic)return;inp.dataset.mic='1';var w=document.createElement('div');w.className='microw';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+    var id='mic-'+inp.id;w.insertAdjacentHTML('beforeend',micBtn(id));micBind(id,{targets:null,gap:inp.dataset.gap||''},function(r){var v=r.heard.trim();if(inp.dataset.gap)v=v.replace(/[.,!?;:]+$/,'');if(!v)return toast('Nothing was heard. Try again closer to the phone.');
+      if(inp.tagName==='TEXTAREA'&&inp.value.trim()&&!/^#?dr-in$/.test(inp.id))v=inp.value.trim()+' '+v;inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));lvBuzz(15)})})}
+new MutationObserver(micMount).observe(app,{childList:true});
+
 /* handles for tests */
 window.__pm2={dlg:{open:dlgOpen,state:function(){return DQ},prog:function(){return DP},flat:dlgFlat,gap:dlgGap,options:dlgOptions,stars:dlgStars,check:dlgCheck,pass:dlgPass},aiKey:aiKey,aiKeysOk:aiKeysOk,ensureKeys:ensureKeys,gem:gem,gemModels:gemModels,pickModels:pickModels,trackUsage:trackUsage,addUsage:addUsage,usageLine:usageLine,errLog:errLog,errFlush:errFlush,errAll:errAll,syncNow:syncNow,queueSync:queueSync,syncOn:syncOn,cfg2:function(){return cfg2},
   live:{cfg:LVC,state:function(){return LV},screen:function(){return LQ},acoustic:lvAcoustic,clean:lvClean,toWav:lvToWav,blob64:lvBlob64,commit:lvCommit,hist:lvHist,sys:lvSys,coachSys:lvCoachSys,resultHTML:lvResultHTML,judgeAudio:lvJudgeAudio,pickTargets:lvPickTargets,setState:lvSetState},
   speak:{cfg:SPC,screen:function(){return SQ},rec:function(){return SR},start:spRecStart,stop:spRecStop,pause:spRecPause,upload:spUpload,taskFor:spTaskFor,taskOffline:spTaskOffline,coachUser:spCoachUser,analyse:spAnalyse},
   fx:{render:fxRender,errors:fxErrors,groups:fxGroups,code:fxCode,open:fxOpen,clean:fxClean,prompt:fxPrompt,cache:function(){return FXS},state:function(){return FX},newSince:fxNewSince,regen:FX_REGEN,match:fxMatch,tokens:fxTokens},
   drill:{start:drStart,state:function(){return DR},clean:drClean,cache:drCache,prompt:drPrompt}};
-window.__pm3={words:function(){return WD},wstart:wStart,gs:function(){return GS},course:function(){return GR},unit:grStart,mix:grMix,vox:{on:voxOn,fetch:voxFetch,say:voxSay},focus:focusList,slip:smallSlip,judge:voiceJudge,cards:function(){return cards}};
+window.__pm3={listen:function(){return LS},stories:stAll,stClean:stClean,bankPull:bankPull,stMake:stMake,words:function(){return WD},wstart:wStart,gs:function(){return GS},course:function(){return GR},unit:grStart,mix:grMix,vox:{on:voxOn,fetch:voxFetch,say:voxSay},focus:focusList,slip:smallSlip,judge:voiceJudge,cards:function(){return cards}};
 window.__pm={playDialogue:playDialogue,log:function(){return log},nextState:nextState,ivl:ivl,cards:function(){return cards},items:function(){return ITEMS},importMine:importMine,cfg:cfg};
 go('home');dataLoad();takeLoad();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 /* Pull from the sheet on start when configured. */
-if(syncOn()){ensureKeys().then(function(){return syncNow({silent:true})})}
+if(syncOn()){ensureKeys().then(function(){return syncNow({silent:true})}).then(bankPull)}
 })();
 </script>
 </body>

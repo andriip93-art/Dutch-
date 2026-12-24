@@ -1,0 +1,163 @@
+# sleutel | A2 | De verkeerde deur | Не та дверь
+Karin komt *moe* thuis van haar werk. | Карин возвращается с работы уставшая.
+Ze neemt de lift en loopt naar haar deur. | Она едет на лифте и идёт к своей двери.
+De *sleutel* past niet. | Ключ не подходит.
+Ze probeert het nog een keer, maar de deur blijft dicht. | Она пробует ещё раз, но дверь не открывается.
+Dan gaat de deur ineens *open*. | И вдруг дверь открывается.
+Er staat een man met een kopje thee in zijn hand. | Там стоит мужчина с чашкой чая в руке.
+"Goedenavond," zegt hij, "zoekt u iemand?" | «Добрый вечер, — говорит он, — вы кого-то ищете?»
+Karin kijkt naar het nummer en wordt rood. | Карин смотрит на номер и краснеет.
+Ze is op de derde *verdieping*, maar ze woont op de vierde. | Она на третьем этаже, а живёт на четвёртом.
+De man lacht en vraagt: "Wilt u ook een kopje thee?" | Мужчина смеётся и спрашивает: «Хотите тоже чаю?»
+? Waarom past de sleutel niet? | Ze staat voor de verkeerde deur. | De sleutel is kapot. | Ze heeft de sleutel van haar werk. | Она на третьем этаже, а живёт на четвёртом.
+? Wat heeft de man in zijn hand? | Een kopje thee | Een sleutel | Een tas | «Er staat een man met een kopje thee in zijn hand.»
+? Waar woont Karin? | Op de vierde verdieping | Op de derde verdieping | Naast de lift | «... maar ze woont op de vierde.»
+? Hoe reageert de man? | Hij is vriendelijk. | Hij is boos. | Hij belt de politie. | Он смеётся и предлагает чай.
+# markt | A2 | Kaas op zaterdag | Сыр по субботам
+Elke zaterdag gaat Tom met zijn dochter naar de *markt*. | Каждую субботу Том ходит с дочкой на рынок.
+Eerst kopen ze groente en daarna een *brood*. | Сначала они покупают овощи, потом хлеб.
+Bij de kaasboer staat altijd een lange rij. | У продавца сыра всегда длинная очередь.
+"Mag ik een stukje *proeven*?" vraagt het meisje. | «Можно кусочек попробовать?» — спрашивает девочка.
+De kaasboer geeft haar drie stukjes: jong, belegen en oud. | Продавец даёт ей три кусочка: молодой, выдержанный и старый.
+De oude kaas vindt ze *vies*. | Старый сыр ей не нравится.
+Ze nemen een half pond jonge kaas mee. | Они берут двести пятьдесят граммов молодого сыра.
+Thuis eet papa stiekem een boterham met oude kaas. | Дома папа тайком ест бутерброд со старым сыром.
+Die had hij ook gekocht! | Его он тоже купил!
+? Wat kopen ze eerst? | Groente | Brood | Kaas | «Eerst kopen ze groente.»
+? Welke kaas vindt het meisje vies? | De oude kaas | De jonge kaas | De belegen kaas | «De oude kaas vindt ze vies.»
+? Hoeveel stukjes krijgt ze? | Drie | Twee | Een | Молодой, выдержанный и старый: три кусочка.
+? Wat doet papa thuis? | Hij eet oude kaas. | Hij gaat terug naar de markt. | Hij gooit de kaas weg. | Он тайком ест бутерброд со старым сыром.
+# trein | A2 | Een andere trein | Другой поезд
+De trein van kwart over acht rijdt *vandaag* niet. | Поезд в четверть девятого сегодня не идёт.
+Op het station staan veel mensen op hun telefoon te kijken. | На станции много людей смотрят в телефоны.
+Een oude vrouw vraagt aan Samir: "Weet u hoe ik in Utrecht kom?" | Пожилая женщина спрашивает Самира: «Вы не знаете, как мне доехать до Утрехта?»
+"Ja, neem de trein op *spoor* drie en stap over in Amsterdam," zegt hij. | «Да, садитесь на поезд на третьем пути и сделайте пересадку в Амстердаме», — говорит он.
+De vrouw heeft twee zware *koffers*. | У женщины два тяжёлых чемодана.
+Samir moet ook naar Utrecht, dus hij helpt haar. | Самиру тоже нужно в Утрехт, и он ей помогает.
+In de trein vertelt ze over haar kleinkinderen. | В поезде она рассказывает о внуках.
+De reis duurt een half uur langer, maar het is heel *gezellig*. | Поездка длится на полчаса дольше, но им очень хорошо.
+Op zijn werk is Samir te laat, maar hij is blij. | На работу Самир опаздывает, но он рад.
+? Wat is er met de trein van kwart over acht? | Hij rijdt niet. | Hij is te vol. | Hij gaat vroeger weg. | «... rijdt vandaag niet.»
+? Waar moeten ze overstappen? | In Amsterdam | In Utrecht | Op spoor acht | «... stap over in Amsterdam.»
+? Waarom helpt Samir haar? | Hij gaat ook naar Utrecht. | Hij werkt op het station. | Zij is zijn oma. | «Samir moet ook naar Utrecht.»
+? Hoe voelt Samir zich aan het einde? | Blij | Boos | Moe en ziek | «... maar hij is blij.»
+# pakketje | A2 | Het pakketje | Посылка
+Er wordt aangebeld bij de familie De Boer. | В дверь семьи Де Бур звонят.
+"Een *pakketje* voor de buren," zegt de bezorger, "zij zijn niet thuis." | «Посылка для соседей, — говорит курьер, — их нет дома».
+Mevrouw De Boer neemt het aan en zet het in de *gang*. | Госпожа Де Бур берёт её и ставит в коридоре.
+Het is groot en het beweegt een beetje. | Она большая и немного шевелится.
+Haar zoontje hoort ook een zacht *geluid*. | Её сынишка слышит ещё и тихий звук.
+Ze wachten de hele middag op de buurman. | Они весь день ждут соседа.
+Om zes uur komt hij eindelijk thuis. | В шесть часов он наконец приходит домой.
+Hij maakt de doos open: het is een robot die kan stofzuigen. | Он открывает коробку: там робот, который умеет пылесосить.
+Hij stond al *aan*! | Он уже был включён!
+? Voor wie is het pakketje? | Voor de buren | Voor mevrouw De Boer | Voor haar zoontje | «Een pakketje voor de buren.»
+? Wat is er vreemd aan het pakketje? | Het beweegt. | Het is nat. | Het is leeg. | «... het beweegt een beetje.»
+? Hoe laat komt de buurman thuis? | Om zes uur | Om twaalf uur | Om acht uur | «Om zes uur komt hij eindelijk thuis.»
+? Wat zit er in de doos? | Een robot | Een kat | Een lamp | Робот-пылесос.
+# zwemles | A2 | De eerste zwemles | Первый урок плавания
+Vandaag heeft Mila haar eerste *zwemles*. | Сегодня у Милы первый урок плавания.
+Ze heeft een nieuwe badmuts en een grote handdoek. | У неё новая шапочка и большое полотенце.
+Maar bij het water wil ze niet meer. | Но у воды ей уже не хочется.
+"Ik ben *bang*," zegt ze zacht. | «Я боюсь», — тихо говорит она.
+De juf gaat naast haar zitten. | Учительница садится рядом с ней.
+"Eerst doen we alleen onze *voeten* in het water," zegt ze. | «Сначала опустим в воду только ноги», — говорит она.
+Na tien minuten staat Mila tot haar buik in het water. | Через десять минут Мила стоит в воде по пояс.
+Aan het einde van de les wil ze er niet meer uit. | В конце урока она уже не хочет выходить.
+"Mogen we *morgen* weer?" vraagt ze aan papa. | «Можно завтра опять?» — спрашивает она папу.
+? Wat is er bij het water? | Mila is bang. | Mila is ziek. | Mila is haar handdoek kwijt. | «Ik ben bang.»
+? Wat doen ze eerst? | Alleen de voeten in het water | Springen | Onder water kijken | «Eerst doen we alleen onze voeten in het water.»
+? Hoe is het na tien minuten? | Mila staat in het water. | Mila gaat naar huis. | Mila huilt. | Она стоит в воде по пояс.
+? Wat wil Mila aan het einde? | Morgen weer zwemmen | Naar bed | Een andere juf | «Mogen we morgen weer?»
+# verjaardag | A2 | In een kring | Сидя кругом
+Oleg woont nu drie maanden in *Nederland*. | Олег живёт в Нидерландах три месяца.
+Zijn collega Femke is jarig en ze heeft hem uitgenodigd. | У его коллеги Фемке день рождения, и она его пригласила.
+Hij neemt een grote bos *bloemen* mee en heeft veel honger. | Он берёт большой букет и приходит очень голодным.
+In de kamer zitten alle mensen in een kring. | В комнате все сидят кругом.
+Iedereen feliciteert elkaar, ook de moeder van Femke. | Все поздравляют друг друга, и маму Фемке тоже.
+Oleg krijgt koffie en één stuk *taart*. | Олегу дают кофе и один кусок торта.
+Hij wacht op het eten, maar er komt geen eten. | Он ждёт еды, но еды нет.
+Om half elf gaat hij naar huis en bakt hij drie *eieren*. | В половине одиннадцатого он идёт домой и жарит три яйца.
+Volgend jaar eet hij eerst thuis! | В следующем году он сначала поест дома!
+? Wie is er jarig? | Femke | Oleg | De moeder van Femke | «Zijn collega Femke is jarig.»
+? Hoe zitten de mensen? | In een kring | Aan een lange tafel | In de tuin | «... zitten alle mensen in een kring.»
+? Wat krijgt Oleg te eten? | Een stuk taart | Een warme maaltijd | Drie eieren | «... koffie en één stuk taart.»
+? Wat doet hij volgend jaar? | Hij eet eerst thuis. | Hij gaat niet. | Hij neemt geen bloemen mee. | «Volgend jaar eet hij eerst thuis!»
+# fiets | A2 | Waar is mijn fiets? | Где мой велосипед?
+Na het werk loopt Nina naar haar fiets. | После работы Нина идёт к своему велосипеду.
+Maar op die plek staat nu een *blauwe* fiets. | Но на этом месте теперь стоит синий велосипед.
+"O nee, mijn fiets is gestolen!" denkt ze. | «О нет, мой велосипед украли!» — думает она.
+Ze belt haar man en is heel *boos*. | Она звонит мужу и очень сердится.
+"Hoe ben je vanochtend naar je werk gegaan?" vraagt hij. | «Как ты утром добиралась на работу?» — спрашивает он.
+Nina denkt na en is even stil. | Нина задумывается и на миг замолкает.
+Het regende vanochtend, dus ze heeft de *tram* genomen. | Утром шёл дождь, и она поехала на трамвае.
+Haar fiets staat gewoon *thuis* in de schuur. | Её велосипед стоит себе дома в сарае.
+? Wat denkt Nina eerst? | Haar fiets is gestolen. | Haar fiets is kapot. | Haar man heeft haar fiets. | «Mijn fiets is gestolen!»
+? Wie belt ze? | Haar man | De politie | Een collega | «Ze belt haar man.»
+? Hoe ging ze vanochtend naar haar werk? | Met de tram | Met de fiets | Met de auto | «... dus ze heeft de tram genomen.»
+? Waar is de fiets? | Thuis in de schuur | Bij het station | Op haar werk | «... staat gewoon thuis in de schuur.»
+# huisarts | B1 | Bellen met de huisarts | Звонок семейному врачу
+Toen Pavel in Nederland kwam wonen, vond hij de huisarts maar *vreemd*. | Когда Павел переехал в Нидерланды, семейный врач показался ему странным.
+Hij had al drie dagen keelpijn en wilde medicijnen. | У него уже три дня болело горло, и он хотел лекарств.
+De assistente vroeg of hij ook *koorts* had. | Ассистентка спросила, есть ли у него температура.
+"Nee, maar het doet echt pijn," zei Pavel. | «Нет, но болит правда сильно», — сказал Павел.
+Ze zei dat hij thee moest drinken en paracetamol kon nemen. | Она сказала пить чай и что можно принять парацетамол.
+Pavel was teleurgesteld, omdat hij thuis altijd meteen een *recept* kreeg. | Павел расстроился, потому что дома ему всегда сразу выписывали рецепт.
+Maar na twee dagen was de pijn weg. | Но через два дня боль прошла.
+Nu geeft hij zijn vrienden precies hetzelfde *advies*. | Теперь он даёт друзьям точно такой же совет.
+? Wat wilde Pavel? | Medicijnen | Een afspraak voor zijn kind | Een andere huisarts | «... en wilde medicijnen.»
+? Wat vroeg de assistente? | Of hij koorts had | Waar hij woonde | Hoe oud hij was | «... of hij ook koorts had.»
+? Waarom was hij teleurgesteld? | Hij was iets anders gewend. | De assistente was boos. | Hij moest lang wachten. | Дома ему всегда сразу давали рецепт.
+? Hoe liep het af? | Na twee dagen was de pijn weg. | Hij moest naar het ziekenhuis. | Hij kreeg toch een recept. | «Maar na twee dagen was de pijn weg.»
+# taal | B1 | Zullen we Engels praten? | Может, перейдём на английский?
+Als Irina in een winkel Nederlands praat, krijgt ze vaak *antwoord* in het Engels. | Когда Ирина говорит в магазине по-нидерландски, ей часто отвечают по-английски.
+De mensen bedoelen het aardig, maar zij wil juist *oefenen*. | Люди хотят как лучше, но ей-то нужно практиковаться.
+Daarom heeft ze een kaartje gemaakt met één zin erop. | Поэтому она сделала карточку с одной фразой.
+"Ik leer Nederlands, wilt u mij helpen?" staat erop. | На ней написано: «Я учу нидерландский, вы мне поможете?»
+De eerste keer durfde ze het *nauwelijks* te laten zien. | В первый раз она едва решилась её показать.
+De verkoper lachte en begon langzaam te praten. | Продавец улыбнулся и начал говорить медленно.
+Hij vertelde zelfs waar de goedkoopste aardbeien lagen. | Он даже рассказал, где лежит самая дешёвая клубника.
+Het kaartje ligt nu thuis, want ze heeft het niet meer *nodig*. | Карточка теперь лежит дома, потому что больше не нужна.
+? Wat vindt Irina lastig? | Mensen antwoorden in het Engels. | Mensen zijn onaardig. | De winkels zijn te duur. | «... krijgt ze vaak antwoord in het Engels.»
+? Wat staat er op het kaartje? | Dat ze Nederlands leert | Haar adres | Een boodschappenlijst | «Ik leer Nederlands, wilt u mij helpen?»
+? Hoe was de eerste keer? | Ze vond het spannend. | Ze werd boos. | Het lukte niet. | «... durfde ze het nauwelijks te laten zien.»
+? Waarom ligt het kaartje nu thuis? | Ze heeft het niet meer nodig. | Ze is het kwijt. | Ze praat nu weer Engels. | «... want ze heeft het niet meer nodig.»
+# lek | B1 | Water op de vloer | Вода на полу
+Midden in de nacht werd Bas wakker van een *raar* geluid. | Посреди ночи Бас проснулся от странного звука.
+Toen hij de keuken in liep, stond hij met zijn voeten in het water. | Когда он вошёл в кухню, он оказался ногами в воде.
+Het kwam uit de *wasmachine* die ze net hadden gekocht. | Она текла из стиральной машины, которую они только что купили.
+Hij wist niet waar hij de kraan dicht moest draaien. | Он не знал, где перекрыть воду.
+Gelukkig was de onderbuurman ook nog *wakker*. | К счастью, сосед снизу тоже ещё не спал.
+Die had namelijk druppels op zijn televisie gezien. | Он как раз увидел капли на своём телевизоре.
+Samen hebben ze de kraan gevonden en de vloer droog gemaakt. | Вместе они нашли кран и вытерли пол.
+De volgende dag heeft Bas de *verzekering* gebeld en een taart gekocht. | На следующий день Бас позвонил в страховую и купил торт.
+? Waardoor werd Bas wakker? | Door een geluid | Door zijn telefoon | Door de buurman | «... wakker van een raar geluid.»
+? Waar kwam het water vandaan? | Uit de wasmachine | Uit de badkamer | Van buiten | «Het kwam uit de wasmachine.»
+? Hoe wist de buurman het? | Hij zag druppels op zijn televisie. | Bas had hem gebeld. | Hij hoorde de wasmachine. | «... druppels op zijn televisie gezien.»
+? Voor wie is de taart waarschijnlijk? | Voor de buurman | Voor de verzekering | Voor de winkel | Сосед помог ночью, торт в благодарность.
+# sollicitatie | B1 | Een kort gesprek | Короткое собеседование
+Olga had weken geoefend voor haar eerste *sollicitatiegesprek* in het Nederlands. | Ольга неделями готовилась к первому собеседованию на нидерландском.
+Ze kende alle moeilijke woorden uit de vacature. | Она знала все трудные слова из вакансии.
+Maar de eerste vraag was: "Heeft u het makkelijk kunnen *vinden*?" | Но первый вопрос был: «Вы легко нас нашли?»
+Olga dacht dat het over het werk ging en begon over haar ervaring. | Ольга подумала, что речь о работе, и начала рассказывать про опыт.
+De manager glimlachte en zei dat hij de *weg* bedoelde. | Менеджер улыбнулся и сказал, что имел в виду дорогу.
+Ze moesten allebei lachen en daarna was ze niet meer zenuwachtig. | Оба рассмеялись, и больше она не волновалась.
+Het gesprek duurde een half uur en ging heel goed. | Разговор длился полчаса и прошёл очень хорошо.
+Twee dagen later werd ze *gebeld*: ze kon in maart beginnen. | Через два дня ей позвонили: в марте можно выходить на работу.
+? Hoe had Olga zich voorbereid? | Ze had weken geoefend. | Ze had niets gedaan. | Ze had een cursus Engels gevolgd. | «Olga had weken geoefend.»
+? Wat bedoelde de manager met zijn vraag? | De weg naar het kantoor | Haar ervaring | De vacature | «... dat hij de weg bedoelde.»
+? Wat veranderde er door het misverstand? | Ze was niet meer zenuwachtig. | Het gesprek stopte. | De manager werd boos. | «... daarna was ze niet meer zenuwachtig.»
+? Wat was het resultaat? | Ze kreeg de baan. | Ze moest nog een keer komen. | Ze kreeg de baan niet. | «... ze kon in maart beginnen.»
+# vakantie | B1 | Kamperen in de regen | Кемпинг под дождём
+Vorige zomer wilden Lena en Ruud eens iets *anders* dan een hotel. | Прошлым летом Лена и Рууд захотели чего-то другого вместо отеля.
+Ze leenden een tent van vrienden en reden naar Zeeland. | Они одолжили у друзей палатку и поехали в Зеландию.
+Onderweg scheen de zon, maar toen ze aankwamen, begon het te *regenen*. | По дороге светило солнце, но когда они приехали, начался дождь.
+Het duurde twee uur voordat de tent stond. | Прошло два часа, прежде чем палатка стояла.
+Alles was nat, ook de *slaapzakken*. | Всё промокло, даже спальники.
+De buren op de camping zagen het en maakten warme soep voor hen. | Соседи по кемпингу это увидели и сварили им горячий суп.
+Die avond hebben ze tot laat kaartgespeeld en gelachen. | В тот вечер они допоздна играли в карты и смеялись.
+Dit jaar gaan ze weer, maar nu *huren* ze een huisje met een dak. | В этом году они едут снова, но теперь снимут домик с крышей.
+? Van wie was de tent? | Van vrienden | Van de camping | Van de buren | «Ze leenden een tent van vrienden.»
+? Wanneer begon het te regenen? | Toen ze aankwamen | Onderweg | Midden in de nacht | «... maar toen ze aankwamen, begon het te regenen.»
+? Wat deden de buren? | Ze maakten soep. | Ze leenden hun tent uit. | Ze gingen naar huis. | «... maakten warme soep voor hen.»
+? Wat doen ze dit jaar? | Ze huren een huisje. | Ze gaan naar een hotel. | Ze blijven thuis. | «... nu huren ze een huisje.»

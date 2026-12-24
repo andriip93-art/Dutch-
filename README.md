@@ -9,6 +9,7 @@ Spoken Dutch for daily life, from A2 to B1: 671 words, 30 grammar rules with 360
 | `index.html` | The whole app, phrases and dialogues embedded |
 | `words.json` | Word deck, built from `tools/words_*.txt` |
 | `grammar.json` | Grammar course, built from `tools/grammar_a2.txt` and `tools/grammar_b1.txt` |
+| `stories.json` | 12 listening stories, built from `tools/stories.txt` |
 | `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` | Home-screen install |
 | `sw.js` | Offline cache |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
@@ -33,6 +34,18 @@ Ported from the Business English Trainer and rebuilt for everyday Dutch at A2.
 - **AI level**: A2, A2+ or B1. The app suggests a step up after three good sessions in a row.
 - **Progress**: errors per 100 spoken words, mistakes per week and per rule, grammar map, words, activity.
 
+### Luisteren: listening stories
+
+Hear a short story without the text, answer four questions, read along, then type single words by ear. At the end you can retell it aloud. **New story from my words** writes one with the words you are learning (needs AI, kept on this device, the 15 newest). Scores sync with the rule states.
+
+### Voice in typed exercises
+
+A microphone sits next to every field where you type Dutch: tap, speak, tap again. The words land in the field and nothing is checked until you tap Check. The model gets the sentence with a gap mark, never the answer or the Russian line, and is told not to correct you. Dictation and the listening gaps have no microphone, because they test hearing.
+
+### The Bank tab
+
+Optional tab `Bank` in your sheet: `id | kind | unit | json | updated`. `kind` is `task` (then `unit` is a rule id from `grammar.json`) or `story`. The app reads it at most every 12 hours, adds valid rows to the course and ignores the rest. It is meant for a scheduled Claude run that writes tasks from your own mistakes. Needs the current `Code.gs`; with an older one everything else keeps working.
+
 ### Free key first
 
 Every AI call tries the free-tier key, then the paid key. Judging starts with the newest full Flash on the free key. A model that hit its daily cap is skipped until midnight Pacific. A silent model is dropped after seconds, every waiting screen has Stop, and the last recording stays on the device (7 days at most) until it is analysed. Live calls: up to 5 minutes on the free key, 7 on the paid one.
@@ -42,6 +55,7 @@ Every AI call tries the free-tier key, then the paid key. Judging starts with th
 ```
 python3 tools/build_words.py [NT2Lex-CGN-v01.tsv]   # words.json
 python3 tools/build_grammar.py                      # grammar.json, stops on a task that does not parse
+python3 tools/build_stories.py                      # stories.json, same checks
 python3 tools/add_deck.py                           # merges tools/deck_extra.txt into the phrase deck in index.html
 ```
 
