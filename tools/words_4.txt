@@ -1,0 +1,101 @@
+## mens
+de man, mannen | мужчина, муж | Die *man* daar is onze buurman. | Тот мужчина наш сосед.
+de vrouw, vrouwen | женщина, жена | De *vrouw* bij de balie was heel aardig. | Женщина за стойкой была очень любезной.
+de moeder, moeders | мать | Zijn *moeder* spreekt drie talen. | Его мать говорит на трёх языках.
+de vader, vaders | отец | Mijn *vader* wordt morgen zeventig. | Моему отцу завтра исполняется семьдесят.
+de broer, broers | брат | Heb je een *broer* of een zus? | У тебя есть брат или сестра?
+de zus, zussen | сестра | Mijn *zus* komt volgende week. | Моя сестра приедет на следующей неделе.
+de vriend, vrienden | друг | Hij is een goede *vriend* van mij. | Он мой хороший друг.
+de mens, mensen | человек, люди | Er waren veel *mensen* op het strand. | На пляже было много людей.
+heten, heeft geheten | зваться | Hoe *heet* jouw zoontje? | Как зовут твоего сынишку?
+
+## thuis
+de kamer, kamers | комната | De *kamer* is lekker licht. | Комната приятно светлая.
+de tafel, tafels | стол | Zet de borden maar op *tafel*. | Поставь тарелки на стол.
+de muur, muren | стена | De *muur* is net geverfd. | Стену только что покрасили.
+het licht, lichten | свет | Het *licht* is nog aan. | Свет ещё горит.
+de fles, flessen | бутылка | De lege *flessen* moeten naar de glasbak. | Пустые бутылки надо отнести в контейнер для стекла.
+
+## eten
+het water | вода | Mag ik een glas *water*? | Можно стакан воды?
+de koffie | кофе | De *koffie* is klaar. | Кофе готов.
+de thee | чай | Wil je *thee* of koffie? | Хочешь чай или кофе?
+het bier, bieren | пиво | Twee *bier*, alstublieft. | Два пива, пожалуйста.
+
+## winkel
+de winkel, winkels | магазин | De *winkel* gaat om tien uur open. | Магазин открывается в десять.
+de klant, klanten | клиент, покупатель | Er was maar één *klant*. | Был только один покупатель.
+het stuk, stukken | кусок, штука | Ik wil graag een *stuk* kaas. | Мне, пожалуйста, кусок сыра.
+dragen, heeft gedragen | носить, нести | Zal ik die tas *dragen*? | Понести эту сумку?
+
+## kind
+de les, lessen | урок, занятие | De *les* begint om vier uur. | Занятие начинается в четыре.
+schrijven, heeft geschreven | писать | Kun je je naam al *schrijven*? | Ты уже умеешь писать своё имя?
+gooien, heeft gegooid | бросать | Niet met zand *gooien*! | Не кидайся песком!
+rennen, heeft gerend | бегать, бежать | Niet *rennen* op de trap! | Не бегай по лестнице!
+klimmen, heeft geklommen | лазить | Hij *klimt* overal op. | Он залезает на всё подряд.
+springen, heeft gesprongen | прыгать | Ze *springt* op de trampoline. | Она прыгает на батуте.
+durven, heeft gedurfd | решаться, не бояться | Hij *durft* niet alleen te slapen. | Он боится спать один.
+voorzichtig | осторожный | Doe *voorzichtig* met dat glas. | Осторожнее с этим стаканом.
+
+## reis
+de auto, auto's | машина | De *auto* staat om de hoek. | Машина стоит за углом.
+het land, landen | страна | Uit welk *land* kom je? | Из какой ты страны?
+de wereld, werelden | мир | Er komen mensen uit de hele *wereld*. | Приезжают люди со всего мира.
+de plek, plekken | место | Is deze *plek* vrij? | Это место свободно?
+
+## stad
+de kerk, kerken | церковь | De *kerk* staat midden in het dorp. | Церковь стоит в центре деревни.
+de rivier, rivieren | река | We picknicken bij de *rivier*. | Мы устраиваем пикник у реки.
+de kant, kanten | сторона | Welke *kant* moet ik op? | В какую мне сторону?
+
+## werk
+het plan, plannen | план | Wat is het *plan* voor vandaag? | Какой план на сегодня?
+de informatie | информация | De *informatie* staat op de website. | Информация есть на сайте.
+de kans, kansen | шанс, возможность | Dit is een mooie *kans*. | Это хорошая возможность.
+volgen, heeft gevolgd | следовать; посещать (курс) | Ik *volg* een cursus Nederlands. | Я хожу на курс нидерландского.
+
+## tijd
+de dag, dagen | день | Het was een lange *dag*. | Это был долгий день.
+de nacht, nachten | ночь | Het was een korte *nacht*. | Ночь была короткой.
+de minuut, minuten | минута | Nog vijf *minuten*, dan gaan we. | Ещё пять минут, и идём.
+de keer, keren | раз | Dit is de eerste *keer*. | Это первый раз.
+het moment, momenten | момент | Op dit *moment* ben ik bezig. | В данный момент я занят.
+vannacht | сегодня ночью | Ik heb *vannacht* slecht geslapen. | Я плохо спал сегодня ночью.
+geleden | тому назад | Dat is al een jaar *geleden*. | Это было уже год назад.
+daarna | после этого | We eten eerst, *daarna* gaan we spelen. | Сначала поедим, потом поиграем.
+ineens | вдруг | *Ineens* ging het licht uit. | Вдруг погас свет.
+steeds | всё время, каждый раз | Hij vraagt *steeds* hetzelfde. | Он всё время спрашивает одно и то же.
+ooit | когда-нибудь | Ben je *ooit* in Oekraïne geweest? | Ты когда-нибудь был в Украине?
+voorbij | прошёл, мимо | De vakantie is alweer *voorbij*. | Отпуск уже закончился.
+
+## doen
+halen, heeft gehaald | принести, сходить за | Ik *haal* even brood. | Я схожу за хлебом.
+trekken, heeft getrokken | тянуть | Je moet aan de deur *trekken*. | Дверь надо тянуть на себя.
+kloppen, heeft geklopt | быть верным; стучать | Dat *klopt* helemaal. | Совершенно верно.
+klinken, heeft geklonken | звучать | Dat *klinkt* goed! | Звучит хорошо!
+merken, heeft gemerkt | замечать | Heb je iets *gemerkt*? | Ты что-нибудь заметил?
+letten op, heeft gelet op | следить за | Kun jij even *op* de kinderen *letten*? | Можешь присмотреть за детьми?
+noemen, heeft genoemd | называть | Ze *noemen* hem Sam. | Они зовут его Сэм.
+hoeven, heeft gehoeven | (не) быть нужным | Je *hoeft* niet te wachten. | Тебе не нужно ждать.
+laten, heeft gelaten | оставлять; позволять | *Laat* maar, ik doe het zelf. | Оставь, я сам сделаю.
+bestaan, heeft bestaan | существовать | Dat woord *bestaat* niet. | Такого слова нет.
+
+## hoe
+lang | длинный, долго | Het duurt niet *lang*. | Это ненадолго.
+kort | короткий | Die broek is te *kort*. | Эти брюки слишком короткие.
+hoog | высокий | De trap is erg *hoog*. | Лестница очень высокая.
+laag | низкий | De prijs is nu heel *laag*. | Цена сейчас очень низкая.
+sterk | крепкий, сильный | Deze koffie is wel erg *sterk*. | Этот кофе очень крепкий.
+vreemd | странный | Wat *vreemd*, hij neemt niet op. | Странно, он не берёт трубку.
+prachtig | великолепный | Het uitzicht is *prachtig*. | Вид великолепный.
+vreselijk | ужасный | Ik vind het *vreselijk*. | Мне это ужасно не нравится.
+dezelfde | тот же самый | We hebben *dezelfde* tas. | У нас одинаковые сумки.
+
+## klein
+helemaal | совсем, полностью | Ik ben het er *helemaal* mee eens. | Я полностью с этим согласен.
+precies | точно | *Precies*, dat bedoel ik. | Именно, это я и имею в виду.
+allemaal | все | We gaan *allemaal* mee. | Мы все поедем вместе.
+zelfs | даже | *Zelfs* opa kwam dansen. | Даже дедушка пришёл танцевать.
+zelf | сам | Heb je dat *zelf* gemaakt? | Ты сделал это сам?
+juist | как раз, наоборот; верный | Dat vind ik *juist* leuk. | А мне это как раз нравится.

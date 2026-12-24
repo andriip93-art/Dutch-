@@ -1,0 +1,198 @@
+## reis | Travel & transport | Транспорт и дорога
+de fiets, fietsen | велосипед | Mijn *fiets* staat bij het station. | Мой велосипед стоит у станции.
+de trein, treinen | поезд | De *trein* vertrekt van spoor vijf. | Поезд отправляется с пятого пути.
+de bus, bussen | автобус | De *bus* komt over drie minuten. | Автобус придёт через три минуты.
+het vliegtuig, vliegtuigen | самолёт | Het *vliegtuig* heeft een uur vertraging. | Самолёт задерживается на час.
+het vliegveld, vliegvelden | аэропорт | We gaan met de taxi naar het *vliegveld*. | Мы едем в аэропорт на такси.
+het station, stations | вокзал, станция | Het *station* is tien minuten lopen. | До станции десять минут пешком.
+de halte, haltes | остановка | Bij welke *halte* moet ik uitstappen? | На какой остановке мне выходить?
+het spoor, sporen | путь (железнодорожный) | De trein staat op *spoor* twee. | Поезд стоит на втором пути.
+het kaartje, kaartjes | билет | Heb je al een *kaartje* gekocht? | Ты уже купил билет?
+de reis, reizen | поездка, путешествие | De *reis* duurt drie uur. | Поездка длится три часа.
+de vertraging, vertragingen | задержка | Door de *vertraging* mis ik mijn overstap. | Из-за задержки я не успеваю на пересадку.
+de file, files | пробка | Er staat een *file* op de A9. | На трассе A9 пробка.
+de weg, wegen | дорога | Deze *weg* is afgesloten. | Эта дорога перекрыта.
+het verkeer | движение, транспорт | Er is veel *verkeer* vandaag. | Сегодня большое движение.
+het stoplicht, stoplichten | светофор | Ga bij het *stoplicht* naar rechts. | На светофоре направо.
+het rijbewijs, rijbewijzen | водительские права | Mijn *rijbewijs* is nog een jaar geldig. | Мои права действительны ещё год.
+de koffer, koffers | чемодан | Hoeveel *koffers* nemen we mee? | Сколько чемоданов мы берём?
+het paspoort, paspoorten | паспорт | Vergeet je *paspoort* niet. | Не забудь паспорт.
+reizen, heeft gereisd | путешествовать, ездить | Ik *reis* elke dag met de trein. | Я каждый день езжу на поезде.
+vertrekken, is vertrokken | отправляться, уезжать | Hoe laat *vertrekt* de bus? | Во сколько отправляется автобус?
+aankomen, is aangekomen | прибывать | We zijn veilig *aangekomen*. | Мы благополучно добрались.
+instappen, is ingestapt | садиться в транспорт | Je kunt hier *instappen*. | Здесь можно сесть.
+uitstappen, is uitgestapt | выходить из транспорта | Wij moeten hier *uitstappen*. | Нам здесь выходить.
+overstappen, is overgestapt | пересаживаться | In Utrecht moet u *overstappen*. | В Утрехте нужно пересесть.
+missen, heeft gemist | опоздать на, скучать по | Ik heb de trein *gemist*. | Я опоздал на поезд.
+rijden, heeft gereden | ехать, вести машину | Mijn vrouw *rijdt* liever niet. | Моя жена предпочитает не водить.
+fietsen, heeft gefietst | ехать на велосипеде | We *fietsen* vaak langs het water. | Мы часто катаемся на велосипеде вдоль воды.
+vliegen, is gevlogen | летать | We zijn naar Griekenland *gevlogen*. | Мы летали в Грецию.
+lopen, heeft gelopen | идти пешком | Het is maar vijf minuten *lopen*. | Идти всего пять минут.
+parkeren, heeft geparkeerd | парковать | Hier mag je niet *parkeren*. | Здесь нельзя парковаться.
+rechtdoor | прямо | Ga hier *rechtdoor*. | Идите здесь прямо.
+linksaf | налево | Bij de kerk gaat u *linksaf*. | У церкви поверните налево.
+dichtbij | близко | De halte is heel *dichtbij*. | Остановка совсем близко.
+ver | далеко | Is het nog *ver*? | Ещё далеко?
+
+## stad | Town & neighbourhood | Город и район
+de stad, steden | город | Amsterdam is een drukke *stad*. | Амстердам оживлённый город.
+het dorp, dorpen | деревня, посёлок | Zij wonen in een klein *dorp*. | Они живут в маленькой деревне.
+de buurt, buurten | район, округа | Het is een rustige *buurt*. | Это тихий район.
+de straat, straten | улица | De kinderen spelen op *straat*. | Дети играют на улице.
+het plein, pleinen | площадь | Op het *plein* is een markt. | На площади рынок.
+de brug, bruggen | мост | De *brug* is open, we moeten wachten. | Мост разведён, надо ждать.
+de gracht, grachten | канал в городе | We hebben langs de *grachten* gewandeld. | Мы гуляли вдоль каналов.
+het park, parken | парк | In het *park* is een speeltuin. | В парке есть детская площадка.
+het gebouw, gebouwen | здание | Dat hoge *gebouw* is een hotel. | То высокое здание это отель.
+de ingang, ingangen | вход | De *ingang* is aan de achterkant. | Вход сзади.
+de uitgang, uitgangen | выход | Waar is de *uitgang*? | Где выход?
+de hoek, hoeken | угол | De bakker zit op de *hoek*. | Пекарня на углу.
+de bibliotheek, bibliotheken | библиотека | Kinderen zijn gratis lid van de *bibliotheek*. | Для детей библиотека бесплатна.
+het gemeentehuis, gemeentehuizen | администрация, мэрия | Ik moet naar het *gemeentehuis*. | Мне нужно в мэрию.
+de politie | полиция | We hebben de *politie* gebeld. | Мы вызвали полицию.
+de brandweer | пожарная служба | De *brandweer* was er snel. | Пожарные быстро приехали.
+de overkant | противоположная сторона | De winkel is aan de *overkant*. | Магазин на другой стороне.
+het centrum, centra | центр | In het *centrum* mag je niet rijden. | В центре нельзя ездить на машине.
+wonen, heeft gewoond | жить, проживать | We *wonen* hier met plezier. | Нам нравится здесь жить.
+oversteken, is overgestoken | переходить дорогу | Kijk goed voordat je gaat *oversteken*. | Внимательно посмотри, прежде чем переходить дорогу.
+zoeken, heeft gezocht | искать | Ik *zoek* de ingang van het station. | Я ищу вход на станцию.
+vinden, heeft gevonden | находить, считать | Heb je je sleutels *gevonden*? | Ты нашёл ключи?
+druk | оживлённый, занятой | Het is hier altijd zo *druk*. | Здесь всегда так людно.
+rustig | спокойный, тихий | Op zondag is het hier *rustig*. | По воскресеньям здесь тихо.
+veilig | безопасный | Is het hier 's avonds *veilig*? | Здесь безопасно вечером?
+gevaarlijk | опасный | Die weg is *gevaarlijk* voor fietsers. | Эта дорога опасна для велосипедистов.
+de afstand, afstanden | расстояние | De *afstand* is te groot om te lopen. | Слишком далеко, чтобы идти пешком.
+
+## werk | Work | Работа
+het werk | работа | Ik ga op de fiets naar mijn *werk*. | Я езжу на работу на велосипеде.
+de baan, banen | работа, должность | Ze zoekt een nieuwe *baan*. | Она ищет новую работу.
+het bedrijf, bedrijven | компания | Hij werkt bij een groot *bedrijf*. | Он работает в большой компании.
+het kantoor, kantoren | офис | Ik ben drie dagen op *kantoor*. | Я три дня в неделю в офисе.
+de collega, collega's | коллега | Mijn *collega* komt uit Spanje. | Мой коллега из Испании.
+de baas, bazen | начальник | Mijn *baas* is op vakantie. | Мой начальник в отпуске.
+de vergadering, vergaderingen | совещание | De *vergadering* duurt een uur. | Совещание длится час.
+de sollicitatie, sollicitaties | заявка на работу | Hoe ging je *sollicitatie*? | Как прошло твоё собеседование?
+solliciteren, heeft gesolliciteerd | подавать заявку на работу | Ze heeft bij een bank *gesolliciteerd*. | Она подала заявку на работу в банк.
+het gesprek, gesprekken | разговор, беседа | We hadden een goed *gesprek*. | У нас был хороший разговор.
+de opleiding, opleidingen | образование, курс | Zij volgt een *opleiding* in Amsterdam. | Она проходит обучение в Амстердаме.
+de ervaring, ervaringen | опыт | Heeft u *ervaring* met dit werk? | У вас есть опыт такой работы?
+het salaris, salarissen | зарплата | Het *salaris* komt aan het eind van de maand. | Зарплата приходит в конце месяца.
+de pauze, pauzes | перерыв | We hebben om twaalf uur *pauze*. | В двенадцать у нас перерыв.
+de taak, taken | задача | Dat is niet mijn *taak*. | Это не моя задача.
+het probleem, problemen | проблема | Er is een klein *probleem*. | Есть небольшая проблема.
+de oplossing, oplossingen | решение | Heb jij een *oplossing*? | У тебя есть решение?
+werken, heeft gewerkt | работать | Zij *werkt* vier dagen per week. | Она работает четыре дня в неделю.
+verdienen, heeft verdiend | зарабатывать | Hoeveel *verdien* je per uur? | Сколько ты зарабатываешь в час?
+beginnen, is begonnen | начинать | Ik *begin* meestal om negen uur. | Я обычно начинаю в девять.
+stoppen, is gestopt | прекращать, останавливаться | Hij is *gestopt* met roken. | Он бросил курить.
+proberen, heeft geprobeerd | пробовать, пытаться | Ik zal het *proberen*. | Я попробую.
+lukken, is gelukt | удаваться | Het is eindelijk *gelukt*! | Наконец-то получилось!
+helpen, heeft geholpen | помогать | Kun je me even *helpen*? | Можешь мне помочь?
+veranderen, is veranderd | менять, меняться | Er is veel *veranderd*. | Многое изменилось.
+regelen, heeft geregeld | организовать, уладить | Ik heb alles al *geregeld*. | Я уже всё уладил.
+bezig | занят делом | Ik ben nog even *bezig*. | Я ещё немного занят.
+klaar | готов, закончил | Ben je al *klaar*? | Ты уже закончил?
+vrij | свободный | Ben je vrijdag *vrij*? | Ты свободен в пятницу?
+
+## tijd | Time & plans | Время и планы
+de tijd, tijden | время | Ik heb nu geen *tijd*. | У меня сейчас нет времени.
+het uur, uren | час | We hebben een *uur* gewacht. | Мы ждали час.
+het kwartier, kwartieren | четверть часа | Ik ben er over een *kwartier*. | Я буду через пятнадцать минут.
+de week, weken | неделя | Volgende *week* ben ik vrij. | На следующей неделе я свободен.
+de maand, maanden | месяц | Deze *maand* is het erg druk. | В этом месяце очень много дел.
+het jaar, jaren | год | We wonen hier nu een *jaar*. | Мы живём здесь уже год.
+de ochtend, ochtenden | утро | In de *ochtend* ben ik thuis. | Утром я дома.
+de middag, middagen | время после полудня | Vanaf drie uur in de *middag* kan ik. | С трёх часов дня я могу.
+de avond, avonden | вечер | Dinsdag is een goede *avond* voor mij. | Вечер вторника мне подходит.
+het weekend, weekenden | выходные | Wat doen jullie dit *weekend*? | Что вы делаете в эти выходные?
+de afspraak, afspraken | встреча, запись | Ik heb morgen een *afspraak* bij de tandarts. | У меня завтра запись к стоматологу.
+de datum, data | дата | Welke *datum* is het vandaag? | Какое сегодня число?
+het begin | начало | In het *begin* was het moeilijk. | В начале было трудно.
+het einde | конец | Aan het *einde* van de straat is een park. | В конце улицы парк.
+afspreken, heeft afgesproken | договариваться о встрече | Zullen we voor zaterdag *afspreken*? | Договоримся на субботу?
+afzeggen, heeft afgezegd | отменять | Ik moet onze afspraak helaas *afzeggen*. | К сожалению, мне придётся отменить нашу встречу.
+wachten, heeft gewacht | ждать | Ik *wacht* bij de ingang. | Я жду у входа.
+duren, heeft geduurd | длиться | Hoe lang *duurt* de film? | Сколько длится фильм?
+vandaag | сегодня | *Vandaag* werk ik thuis. | Сегодня я работаю из дома.
+gisteren | вчера | *Gisteren* waren we in Haarlem. | Вчера мы были в Харлеме.
+overmorgen | послезавтра | *Overmorgen* ga ik naar de kapper. | Послезавтра я иду в парикмахерскую.
+vanavond | сегодня вечером | Wat eten we *vanavond*? | Что мы едим сегодня вечером?
+straks | чуть позже, скоро | Ik bel je *straks* terug. | Я перезвоню тебе чуть позже.
+meteen | сразу | Ik kom *meteen*. | Я сейчас же приду.
+altijd | всегда | Hij komt *altijd* te laat. | Он всегда опаздывает.
+vaak | часто | Wij gaan *vaak* naar het strand. | Мы часто ездим на пляж.
+soms | иногда | *Soms* mis ik mijn familie. | Иногда я скучаю по родным.
+nooit | никогда | Ik heb nog *nooit* geschaatst. | Я ещё никогда не катался на коньках.
+meestal | обычно, чаще всего | We eten *meestal* om zes uur. | Мы обычно ужинаем в шесть.
+vroeg | рано | Morgen moet ik *vroeg* op. | Завтра мне рано вставать.
+laat | поздно | Het is al *laat*. | Уже поздно.
+eerder | раньше | Kun je iets *eerder* komen? | Можешь прийти чуть раньше?
+bijna | почти | We zijn er *bijna*. | Мы почти на месте.
+eindelijk | наконец | *Eindelijk* schijnt de zon. | Наконец светит солнце.
+pas | только, лишь (о времени) | Het is *pas* acht uur. | Ещё только восемь часов.
+al | уже | Ben je er *al*? | Ты уже там?
+
+## weer | Weather & nature | Погода и природа
+het weer | погода | Het *weer* wordt morgen beter. | Завтра погода улучшится.
+de zon | солнце | De *zon* schijnt, we gaan naar buiten. | Светит солнце, мы идём на улицу.
+de regen | дождь | Door de *regen* is alles nat. | Из-за дождя всё мокрое.
+de wind | ветер | Er staat veel *wind* vandaag. | Сегодня сильный ветер.
+de sneeuw | снег | De kinderen spelen in de *sneeuw*. | Дети играют в снегу.
+de storm, stormen | шторм, буря | Er komt een *storm* aan. | Надвигается шторм.
+de wolk, wolken | облако | Er is geen *wolk* te zien. | Ни облачка.
+de graad, graden | градус | Het is twintig *graden*. | Двадцать градусов.
+het seizoen, seizoenen | время года | Herfst is mijn favoriete *seizoen*. | Осень моё любимое время года.
+de lente | весна | In de *lente* bloeien de tulpen. | Весной цветут тюльпаны.
+de zomer, zomers | лето | De *zomer* was heel warm. | Лето было очень тёплым.
+de herfst | осень | In de *herfst* regent het veel. | Осенью часто идёт дождь.
+de winter, winters | зима | In de *winter* is het vroeg donker. | Зимой рано темнеет.
+het strand, stranden | пляж | We gaan zondag naar het *strand*. | В воскресенье мы едем на пляж.
+de zee, zeeën | море | De *zee* is nog te koud. | Море ещё слишком холодное.
+het bos, bossen | лес | We wandelen graag in het *bos*. | Мы любим гулять в лесу.
+de boom, bomen | дерево | Er staat een grote *boom* in de tuin. | В саду стоит большое дерево.
+de bloem, bloemen | цветок | Ik neem *bloemen* mee. | Я принесу цветы.
+het dier, dieren | животное | Welk *dier* vind jij het leukst? | Какое животное тебе нравится больше всего?
+de hond, honden | собака | De *hond* moet nog uit. | Собаку ещё надо выгулять.
+de vogel, vogels | птица | Hoor je die *vogel*? | Слышишь эту птицу?
+de lucht | воздух, небо | De *lucht* is helemaal blauw. | Небо совершенно голубое.
+regenen, heeft geregend | идти (о дожде) | Het heeft de hele dag *geregend*. | Весь день шёл дождь.
+schijnen, heeft geschenen | светить | De zon *schijnt* eindelijk. | Солнце наконец светит.
+sneeuwen, heeft gesneeuwd | идти (о снеге) | Het gaat vannacht *sneeuwen*. | Ночью пойдёт снег.
+vriezen, heeft gevroren | морозить | Het heeft vannacht *gevroren*. | Ночью был мороз.
+koud | холодный | Heb je het *koud*? | Тебе холодно?
+warm | тёплый, жаркий | Het is hier lekker *warm*. | Здесь приятно тепло.
+nat | мокрый | Je schoenen zijn *nat*. | У тебя мокрые ботинки.
+droog | сухой | Blijft het vandaag *droog*? | Сегодня обойдётся без дождя?
+donker | тёмный | Het wordt al *donker*. | Уже темнеет.
+nat worden, is nat geworden | промокать | We zijn helemaal *nat geworden*. | Мы совсем промокли.
+
+## vrij | Free time | Свободное время
+de hobby, hobby's | хобби | Mijn *hobby* is fotograferen. | Моё хобби фотография.
+de muziek | музыка | Wat voor *muziek* luister je? | Какую музыку ты слушаешь?
+de film, films | фильм | Die *film* vond ik saai. | Этот фильм показался мне скучным.
+het boek, boeken | книга | Ik lees een *boek* in het Nederlands. | Я читаю книгу на нидерландском.
+het spelletje, spelletjes | игра (настольная) | Zullen we een *spelletje* doen? | Сыграем во что-нибудь?
+de wedstrijd, wedstrijden | матч, соревнование | De *wedstrijd* begint om acht uur. | Матч начинается в восемь.
+het zwembad, zwembaden | бассейн | Het *zwembad* is 's ochtends rustig. | Утром в бассейне спокойно.
+de sportschool, sportscholen | спортзал | Ik ga drie keer per week naar de *sportschool*. | Я хожу в спортзал три раза в неделю.
+het museum, musea | музей | Het *museum* is op maandag dicht. | По понедельникам музей закрыт.
+het feest, feesten | праздник, вечеринка | Het *feest* was heel gezellig. | Вечеринка была очень душевной.
+de foto, foto's | фотография | Zal ik een *foto* van jullie maken? | Сфотографировать вас?
+sporten, heeft gesport | заниматься спортом | Ik *sport* meestal 's avonds. | Я обычно занимаюсь спортом вечером.
+zwemmen, heeft gezwommen | плавать | De kinderen willen elke dag *zwemmen*. | Дети хотят плавать каждый день.
+hardlopen, heeft hardgelopen | бегать | Zondag ga ik *hardlopen* in het bos. | В воскресенье я пойду бегать в лес.
+wandelen, heeft gewandeld | гулять | We hebben twee uur *gewandeld*. | Мы гуляли два часа.
+lezen, heeft gelezen | читать | Heb je dit boek al *gelezen*? | Ты уже читал эту книгу?
+dansen, heeft gedanst | танцевать | We hebben de hele avond *gedanst*. | Мы танцевали весь вечер.
+zingen, heeft gezongen | петь | De kinderen *zingen* een liedje. | Дети поют песенку.
+winnen, heeft gewonnen | выигрывать | Wie heeft er *gewonnen*? | Кто выиграл?
+verliezen, heeft verloren | проигрывать, терять | We hebben helaas *verloren*. | К сожалению, мы проиграли.
+genieten van, heeft genoten van | наслаждаться | We *genieten van* het mooie weer. | Мы наслаждаемся хорошей погодой.
+zich vervelen, heeft zich verveeld | скучать от безделья | De kinderen *vervelen zich*. | Детям скучно.
+uitnodigen, heeft uitgenodigd | приглашать | We willen jullie graag *uitnodigen*. | Мы хотели бы вас пригласить.
+vieren, heeft gevierd | праздновать | Hoe *vieren* jullie Kerst? | Как вы празднуете Рождество?
+leuk | приятный, классный | Dat lijkt me *leuk*. | По-моему, звучит классно.
+gezellig | уютный, душевный | Het was erg *gezellig* bij jullie. | У вас было очень душевно.
+saai | скучный | Ik vind voetbal een beetje *saai*. | По-моему, футбол немного скучный.
+spannend | захватывающий, волнительный | Dat was een *spannend* boek. | Это была захватывающая книга.
+de zin | желание, настроение; предложение | Ik heb *zin* in koffie. | Мне хочется кофе.
